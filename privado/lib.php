@@ -1,0 +1,141 @@
+<?php
+// Medpedia: utilidades comunes del servidor (base de datos, sesión, correo, bancos de preguntas).
+// Las claves viven en medpedia-config.php, FUERA de public_html y fuera del repositorio.
+declare(strict_types=1);
+
+const ACCESS_MONTHS = 12;
+
+function cfg(?string $key = null) {
+    static $c = null;
+    if ($c === null) {
+        $file = getenv('MEDPEDIA_CONFIG') ?: dirname(__DIR__, 2) . '/medpedia-config.php';
+        if (!is_file($file)) { http_response_code(503); exit('Medpedia: falta la configuración del servidor.'); }
+        $c = require $file;
+    }
+    return $key === null ? $c : ($c[$key] ?? null);
+}
+
+function db(): PDO {
+    static $pdo = null;
+    if ($pdo === null) {
+        $d = cfg('db');
+        $pdo = new PDO($d['dsn'], $d['user'] ?? null, $d['pass'] ?? null, [
+            PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES => false,
+        ]);
+    }
+    return $pdo;
+}
+
+function q(string $sql, array $args = []): PDOStatement { $s = db()->prepare($sql); $s->execute($args); return $s; }
+function one(string $sql, array $args = []): ?array { $r = q($sql, $args)->fetch(); return $r ?: null; }
+function now(): string { return gmdate('Y-m-d H:i:s'); }
+
+// ---------- Respuestas JSON ----------
+function out($data, int $code = 200): void {
+    http_response_code($code);
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    echo json_encode($data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+    exit;
+}
+function fail(string $code, int $http = 400): void { out(['error' => $code], $http); }
+function body(): array {
+    $j = json_decode(file_get_contents('php://input') ?: '[]', true);
+    return is_array($j) ? $j : [];
+}
+
+// ---------- Sesión ----------
+function start_session(): void {
+    if (session_status() === PHP_SESSION_ACTIVE) return;
+    $https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') || (($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https');
+    session_name('mpsid');
+    session_set_cookie_params(['lifetime' => 0, 'path' => '/', 'secure' => $https, 'httponly' => true, 'samesite' => 'Lax']);
+    ini_set('session.use_strict_mode', '1');
+    session_start();
+    if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(24));
+}
+function check_csrf(): void {
+    $h = $_SERVER['HTTP_X_CSRF_TOKEN'] ?? '';
+    if (!is_string($h) || !hash_equals($_SESSION['csrf'] ?? '', $h)) fail('csrf', 403);
+}
+function current_user(): ?array {
+    if (empty($_SESSION['uid'])) return null;
+    return one('SELECT * FROM users WHERE id = ?', [$_SESSION['uid']]);
+}
+function require_user(): array { $u = current_user(); if (!$u) fail('login', 401); return $u; }
+function has_access(array $u): bool {
+    if (in_array(strtolower($u['email']), array_map('strtolower', cfg('free_emails') ?? []), true) && $u['verified_at']) return true;
+    return $u['verified_at'] && $u['access_until'] && $u['access_until'] > now();
+}
+function public_user(array $u): array {
+    return ['email' => $u['email'], 'name' => $u['name'], 'profile' => $u['profile'], 'lang' => $u['lang'],
+        'verified' => (bool)$u['verified_at'], 'access_until' => $u['access_until'], 'access' => has_access($u),
+        'last_payment' => one('SELECT MAX(created_at) AS m FROM payments WHERE user_id = ?', [$u['id']])['m'] ?? null];
+}
+
+// ---------- Límite de intentos ----------
+function throttle(string $key, int $max, int $seconds): void {
+    $since = gmdate('Y-m-d H:i:s', time() - $seconds);
+    $n = (int)one('SELECT COUNT(*) AS n FROM throttle WHERE k = ? AND at > ?', [$key, $since])['n'];
+    if ($n >= $max) fail('too_many', 429);
+}
+function hit(string $key): void {
+    q('INSERT INTO throttle (k, at) VALUES (?, ?)', [$key, now()]);
+    if (random_int(1, 50) === 1) q('DELETE FROM throttle WHERE at < ?', [gmdate('Y-m-d H:i:s', time() - 86400)]);
+}
+function ip(): string { return substr($_SERVER['REMOTE_ADDR'] ?? '0', 0, 64); }
+
+// ---------- Tokens ----------
+function new_token(): array { $t = bin2hex(random_bytes(24)); return [$t, hash('sha256', $t)]; }
+
+// ---------- Correo ----------
+function send_mail(string $to, string $subject, string $html, string $text): bool {
+    $from = cfg('mail_from'); $name = cfg('mail_name') ?: 'Medpedia';
+    if (cfg('dev')) {
+        file_put_contents(sys_get_temp_dir() . '/medpedia-mail.log',
+            "=== " . now() . "\nTo: $to\nSubject: $subject\n\n$text\n\n", FILE_APPEND);
+        file_put_contents(sys_get_temp_dir() . '/medpedia-mail-last.html', $html);
+        return true;
+    }
+    $b = 'mp' . bin2hex(random_bytes(8));
+    $headers = [
+        'From: =?UTF-8?B?' . base64_encode($name) . "?= <$from>",
+        "Reply-To: $from",
+        'MIME-Version: 1.0',
+        "Content-Type: multipart/alternative; boundary=\"$b\"",
+    ];
+    $msg = "--$b\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+        . chunk_split(base64_encode($text)) . "--$b\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
+        . chunk_split(base64_encode($html)) . "--$b--";
+    return mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $msg, implode("\r\n", $headers), '-f' . $from);
+}
+function h(?string $s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
+function mail_layout(string $title, string $inner): string {
+    return '<!doctype html><html><body style="margin:0;background:#f4f1ea;font-family:Georgia,serif;color:#173b44">'
+        . '<div style="max-width:620px;margin:0 auto;padding:28px 22px"><p style="font:700 20px Georgia,serif;margin:0 0 18px">med<span style="color:#006f70">pedia</span></p>'
+        . '<div style="background:#fff;border:1px solid #ddd6c8;border-radius:10px;padding:24px">'
+        . '<h1 style="font:600 22px Georgia,serif;margin:0 0 14px">' . h($title) . '</h1>' . $inner . '</div>'
+        . '<p style="font:12px system-ui,sans-serif;color:#5b6b69;margin-top:16px">Medpedia.net · Autoevaluación educativa. No sustituye el juicio clínico. / Educational self-assessment. It does not replace clinical judgement.</p>'
+        . '</div></body></html>';
+}
+function site_url(string $path = ''): string { return rtrim(cfg('site'), '/') . '/' . ltrim($path, '/'); }
+
+// ---------- Bancos de preguntas ----------
+function banks(): array {
+    static $b = null;
+    if ($b === null) {
+        $b = [];
+        foreach (glob(__DIR__ . '/banco/*.json') as $f) {
+            $d = json_decode(file_get_contents($f), true);
+            $byId = [];
+            foreach ($d['questions'] as $qq) $byId[$qq['id']] = $qq;
+            $d['byId'] = $byId;
+            $b[$d['id']] = $d;
+        }
+        ksort($b);
+    }
+    return $b;
+}
+function lang_of($l): string { return $l === 'en' ? 'en' : 'es'; }

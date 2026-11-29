@@ -1,0 +1,36 @@
+"""Convierte las preguntas q*.txt de una pedia en el banco privado de medpedia.
+
+Uso: python3 build_banco.py <carpeta-preguntas> <web-clonada> <dominio> <id> <nombre> <cats.json> <salida.json>
+cats.json: {"clave": ["Nombre ES", "Name EN"], ...}
+Las respuestas correctas solo viven en privado/banco/, que el servidor no deja descargar.
+"""
+import sys, os, re, json, html, hashlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))
+from parse import load
+
+src, site, dom, sid, name, cats_f, out = sys.argv[1:8]
+cats = json.load(open(cats_f, encoding="utf-8"))
+
+def page(rel):
+    p = os.path.join(site, rel, "index.html")
+    if not os.path.exists(p): return None, None
+    s = open(p, encoding="utf-8").read()
+    t = re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
+    en = re.search(r'hreflang="en" href="' + re.escape(dom) + r'/([^"]*)"', s)
+    return (re.sub(r"<[^>]+>", "", html.unescape(t.group(1))).strip() if t else rel), (en.group(1) if en else None)
+
+qs = []
+for q in load(src):
+    t_es, en = page(q["ref"])
+    t_en = page(en)[0] if en else None
+    qid = hashlib.sha1((sid + q["es"]["q"]).encode()).hexdigest()[:10]
+    item = {"id": qid, "cat": q["cat"], "lvl": q["lvl"]}
+    for L in ("es", "en"):
+        item[L] = {"q": q[L]["q"], "o": q[L]["o"], "x": q[L]["x"]}  # o[0] es la correcta
+    item["es"]["url"] = dom + "/" + q["ref"]; item["es"]["t"] = t_es or q["ref"]
+    item["en"]["url"] = dom + "/" + (en or q["ref"]); item["en"]["t"] = t_en or t_es or q["ref"]
+    qs.append(item)
+assert len({q["id"] for q in qs}) == len(qs), "ids repetidos"
+json.dump({"id": sid, "name": name.split("|"), "site": dom, "cats": cats, "questions": qs},
+          open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+print(out, len(qs))

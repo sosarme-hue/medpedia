@@ -1,0 +1,42 @@
+{
+ "bases": [
+  "Bases y epidemiología",
+  "Basics and epidemiology"
+ ],
+ "prevencion": [
+  "Prevención y cribado",
+  "Prevention and screening"
+ ],
+ "diagnostico": [
+  "Diagnóstico",
+  "Diagnosis"
+ ],
+ "tratamiento": [
+  "Tratamientos",
+  "Treatments"
+ ],
+ "solidos": [
+  "Tumores sólidos",
+  "Solid tumours"
+ ],
+ "hemato": [
+  "Cánceres de la sangre",
+  "Blood cancers"
+ ],
+ "infantil": [
+  "Cáncer infantil",
+  "Childhood cancer"
+ ],
+ "vivir": [
+  "Vivir con cáncer y psicooncología",
+  "Living with cancer and psycho-oncology"
+ ],
+ "historia": [
+  "Historia y personajes",
+  "History and people"
+ ],
+ "investigacion": [
+  "Investigación",
+  "Research"
+ ]
+}
