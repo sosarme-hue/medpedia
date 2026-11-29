@@ -1,0 +1,10 @@
+{
+ "cardio": ["Cardiovascular y sangre", "Cardiovascular and blood"],
+ "snc": ["Dolor y sistema nervioso", "Pain and nervous system"],
+ "mental": ["Salud mental y sueño", "Mental health and sleep"],
+ "infec": ["Infecciones", "Infections"],
+ "digresp": ["Digestivo, respiratorio y alergia", "Digestive, respiratory and allergy"],
+ "endo": ["Endocrinología, metabolismo y hueso", "Endocrinology, metabolism and bone"],
+ "inmuno": ["Oncología, inmunología y reumatología", "Oncology, immunology and rheumatology"],
+ "otras": ["Piel, ojos, urología y salud de la mujer", "Skin, eyes, urology and women's health"]
+}
