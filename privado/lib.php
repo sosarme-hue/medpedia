@@ -164,10 +164,14 @@ function banks(): array {
             $byId = [];
             foreach ($d['questions'] as $qq) $byId[$qq['id']] = $qq;
             $d['byId'] = $byId;
+            // Varios exámenes completos por especialidad: <esp>.json es el examen 1 y <esp>-lN.json el examen N.
+            $d['spec'] = $d['spec'] ?? preg_replace('/-l\d+$/', '', $d['id']);
+            $d['lot'] = (int)($d['lot'] ?? (preg_match('/-l(\d+)$/', $d['id'], $m) ? $m[1] : 1));
             $b[$d['id']] = $d;
         }
         ksort($b);
     }
     return $b;
 }
+function pdf_path(string $bank, string $kind, string $lang): string { return __DIR__ . '/pdf/' . $bank . '-' . $kind . '-' . $lang . '.pdf'; }
 function lang_of($l): string { return $l === 'en' ? 'en' : 'es'; }

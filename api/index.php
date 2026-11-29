@@ -155,10 +155,28 @@ case 'catalog':
         $cats = [];
         foreach ($b['cats'] as $k => $names) $cats[$k] = ['name' => $names, 'est' => 0, 'pro' => 0];
         foreach ($b['questions'] as $qq) if (empty($qq['retired'])) $cats[$qq['cat']][$qq['lvl']]++;
-        $list[] = ['id' => $b['id'], 'name' => $b['name'], 'site' => $b['site'], 'total' => count(array_filter($b['questions'], fn($x) => empty($x['retired']))),
+        $list[] = ['id' => $b['id'], 'spec' => $b['spec'], 'lot' => $b['lot'], 'pdf' => is_file(pdf_path($b['id'], 'examen', 'es')), 'name' => $b['name'], 'site' => $b['site'], 'total' => count(array_filter($b['questions'], fn($x) => empty($x['retired']))),
             'cats' => $cats, 'version' => $b['version'] ?? '', 'reviewer' => $b['reviewer'] ?? ''];
     }
     out(['banks' => $list]);
+
+case 'pdf': // descarga del examen completo o de sus respuestas en PDF (solo suscriptores)
+    $u = require_user();
+    if (!has_access($u)) fail('access', 402);
+    $b = banks()[$_GET['bank'] ?? ''] ?? null;
+    $kind = $_GET['kind'] ?? '';
+    if (!$b || !in_array($kind, ['examen', 'respuestas'], true)) fail('bank');
+    $lang = lang_of($_GET['lang'] ?? $u['lang']);
+    $f = pdf_path($b['id'], $kind, $lang);
+    if (!is_file($f)) fail('pdf', 404);
+    $name = 'medpedia-' . $b['spec'] . '-' . ($lang === 'en' ? 'exam' : 'examen') . $b['lot'] . ($kind === 'respuestas' ? ($lang === 'en' ? '-answers' : '-respuestas') : '') . '-' . $lang . '.pdf';
+    header('Content-Type: application/pdf');
+    header('Content-Disposition: attachment; filename="' . $name . '"');
+    header('Content-Length: ' . filesize($f));
+    header('Cache-Control: private, no-store');
+    header('X-Content-Type-Options: nosniff');
+    readfile($f);
+    exit;
 
 case 'start':
     if (!$post) fail('method', 405);
