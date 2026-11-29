@@ -1,0 +1,12 @@
+{
+ "corazon": ["El corazón: anatomía y fisiología", "The heart: anatomy and physiology"],
+ "prevencion": ["Factores de riesgo y prevención", "Risk factors and prevention"],
+ "diagnostico": ["Diagnóstico", "Diagnosis"],
+ "coronaria": ["Cardiopatía isquémica", "Coronary heart disease"],
+ "arritmias": ["Arritmias, síncope y muerte súbita", "Arrhythmias, syncope and sudden death"],
+ "ic": ["Insuficiencia cardiaca y miocardiopatías", "Heart failure and cardiomyopathies"],
+ "valvulas": ["Válvulas, pericardio y cardiopatías congénitas", "Valves, pericardium and congenital heart disease"],
+ "vascular": ["Aorta, venas y circulación pulmonar", "Aorta, veins and pulmonary circulation"],
+ "farmacos": ["Fármacos y tratamientos", "Drugs and treatments"],
+ "historia": ["Historia y personajes", "History and people"]
+}
