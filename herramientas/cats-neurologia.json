@@ -1,0 +1,12 @@
+{
+ "anatomia": ["Anatomía y funciones del cerebro", "Brain anatomy and function"],
+ "diagnostico": ["Diagnóstico", "Diagnosis"],
+ "vascular": ["Ictus y enfermedad cerebrovascular", "Stroke and cerebrovascular disease"],
+ "demencias": ["Demencias y deterioro cognitivo", "Dementia and cognitive impairment"],
+ "movimiento": ["Trastornos del movimiento", "Movement disorders"],
+ "epilepsia": ["Epilepsia, cefaleas y sueño", "Epilepsy, headache and sleep"],
+ "neuromuscular": ["Neuroinmunología, nervio y músculo", "Neuroimmunology, nerve and muscle"],
+ "otras": ["Infecciones, tumores, traumatismos y vértigo", "Infections, tumours, trauma and vertigo"],
+ "cuidar": ["Cuidar el cerebro", "Brain health"],
+ "historia": ["Historia y personajes", "History and people"]
+}
