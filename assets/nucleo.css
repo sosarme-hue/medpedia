@@ -1,0 +1,118 @@
+/* Vista previa: medpedia.net con el sistema de diseño Núcleo (acento azul). Se carga después de medpedia.css. */
+:root{--n-bg:#fafaf9;--n-surface:#fff;--n-sunken:#f3f3f1;--n-inverse:#0f0f0f;--n-line:#ebebe8;--n-line-strong:#dcdcd8;--n-control:#8e8e89;--n-ink:#0f0f0f;--n-muted:#5c5c58;--n-subtle:#6e6e69;--n-accent:#1f4fc4;--n-accent-soft:#ebf0fd;--n-accent-ink:#183f9e;
+--ink:var(--n-ink);--teal:var(--n-accent);--mint:var(--n-accent-soft);--paper:var(--n-bg);--muted:var(--n-muted);--line:var(--n-line);--gold:#fafaf9;--white:#fff;
+--serif:Newsreader,"Iowan Old Style",Georgia,serif;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+body{font-family:var(--sans);font-size:15px;line-height:24px;-webkit-font-smoothing:antialiased;background:var(--n-bg)}
+:focus-visible{outline:2px solid var(--n-accent);outline-offset:2px}
+h1,h2,.panel-title,.access-card h3,.price,.flow-footer strong,.step .n,dialog h2{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(42px,5vw,64px);line-height:1.06;letter-spacing:-.025em}
+h2{font-size:clamp(30px,3.4vw,48px);line-height:1.08;letter-spacing:-.02em}
+h3{font-weight:600;letter-spacing:-.01em}
+.eyebrow,.overline,.hero-panel .eyebrow,.pricing .eyebrow,.access-card.paid .eyebrow{font-family:var(--mono);font-size:11px;line-height:16px;font-weight:500;letter-spacing:.06em;color:var(--n-subtle)}
+.pricing .eyebrow,.access-card.paid .eyebrow,.hero-panel .eyebrow{color:#a3a3a0}
+/* Barra */
+header{background:#fffffff2;border-bottom:1px solid var(--n-line)}
+.bar{min-height:64px}
+.brand{font:600 18px/1 var(--sans);letter-spacing:-.01em;color:var(--n-ink);padding-left:30px;background:none;position:relative}
+.brand:before{content:"";position:absolute;left:0;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:6px;background:var(--n-accent)}
+.brand span{color:var(--n-ink)}
+.brand small{font:500 10px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--n-subtle);margin-top:3px}
+footer .brand{background:none;color:#fafaf9}footer .brand span{color:#fafaf9}
+nav{gap:2px}
+nav a{font-size:14px;font-weight:500;color:var(--n-muted);padding:6px 10px;border-radius:6px}
+nav a:hover{color:var(--n-ink);background:var(--n-sunken)}
+nav .btn{margin-left:8px}
+.lang{border-color:var(--n-line-strong);border-radius:10px}
+.lang button{border-radius:7px;font-weight:500;font-size:12px;color:var(--n-muted)}
+.lang button[aria-pressed=true]{background:var(--n-sunken);color:var(--n-ink)}
+/* Botones */
+.btn{height:38px;padding:0 16px;border-radius:10px;font-weight:500;font-size:14px;border-color:var(--n-line-strong);background:#fff;color:var(--n-ink);box-shadow:0 1px 2px rgba(15,15,15,.05)}
+.btn:hover{background:var(--n-sunken)}
+.btn.primary{background:var(--n-inverse);border-color:var(--n-inverse);color:#fafaf9;box-shadow:none}
+.btn.primary:hover{opacity:.88;background:var(--n-inverse)}
+.btn.dark{background:var(--n-inverse);border-color:var(--n-inverse)}
+.btn.soft{background:var(--n-accent-soft);border-color:transparent;color:var(--n-accent-ink)}
+.hero .actions .btn,.price-card .btn{height:46px;padding:0 24px;font-size:15px}
+/* Aviso */
+.notice{background:var(--n-accent-soft);border-bottom:1px solid #d6e0fa;color:var(--n-accent-ink);font-size:13px}
+/* Hero */
+.hero{background:var(--n-bg);border-bottom:1px solid var(--n-line)}
+.lead{color:var(--n-muted);font-size:17px;line-height:28px}
+.hero-panel{background:var(--n-surface);color:var(--n-ink);border:1px solid var(--n-line);border-radius:14px;box-shadow:none}
+.hero-panel .eyebrow{color:var(--n-subtle)}
+.panel-line{border-bottom:1px solid var(--n-line)}
+.panel-line b{background:var(--n-sunken);color:var(--n-ink);border-radius:6px;font-family:var(--mono);font-weight:500}
+.flow-footer strong{color:var(--n-ink)}
+.flow-footer small{color:var(--n-subtle)}
+.hero-end{border-top:1px solid var(--n-line)}
+.hero-end div{color:var(--n-subtle)}
+.hero-end b{color:var(--n-ink);font-weight:600}
+/* Secciones */
+section{border-bottom:1px solid var(--n-line)}
+.top p{color:var(--n-muted)}
+.searchbox{border:1px solid var(--n-line-strong);border-radius:14px;box-shadow:0 1px 2px rgba(15,15,15,.05);padding:6px 16px;min-height:48px}
+.searchbox:focus-within{border-color:var(--n-control);box-shadow:0 0 0 4px var(--n-accent-soft)}
+.searchbox input{font-size:15px}
+select{border:1px solid var(--n-line-strong);border-radius:10px;padding:12px}
+.count{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--n-subtle)}
+.suggest{border-color:var(--n-line);border-radius:14px;box-shadow:0 2px 4px rgba(15,15,15,.04),0 24px 64px rgba(15,15,15,.14);padding:6px}
+.suggest a{border-radius:6px}
+.suggest a.on,.suggest a:hover{background:var(--n-sunken)}
+.suggest mark{background:var(--n-accent-soft);color:var(--n-accent-ink)}
+/* Tarjetas de webs */
+.specialty{border:1px solid var(--n-line);border-radius:14px;transition:border-color .15s,box-shadow .15s}
+.specialty:hover{transform:none;border-color:var(--n-line-strong);box-shadow:0 1px 2px rgba(15,15,15,.04),0 8px 24px rgba(15,15,15,.06)}
+.specialty .num{font:500 11px var(--mono);letter-spacing:.06em;color:var(--n-subtle)}
+.specialty h3{font-size:17px;font-weight:600;letter-spacing:-.015em}
+.specialty p{font-size:14px;line-height:21px;color:var(--n-muted)}
+.specialty a.domain{font-size:14px;font-weight:500;color:var(--n-ink)}
+.specialty .examready{font-size:13px;font-weight:500;color:var(--n-accent-ink)}
+.tag{background:var(--n-sunken);color:var(--n-muted);border-radius:999px;font-weight:500}
+.tag.planned{background:#fcf3e1;color:#8a4d00}
+/* Acceso y precio */
+.access-card{border:1px solid var(--n-line);border-radius:14px}
+.access-card.paid{background:var(--n-inverse);border-color:var(--n-inverse)}
+.access-card.paid p{color:#a3a3a0}
+.clean li:before{color:var(--n-accent)}
+.paid .clean li:before{color:#8eb0ff}
+.exams{background:var(--n-surface)}
+.feature{border-bottom:1px solid var(--n-line)}
+.quiz{border:1px solid var(--n-line);border-radius:14px;box-shadow:none}
+.answer{border-color:var(--n-line-strong);border-radius:10px}
+.answer:has(input:checked){background:var(--n-accent-soft);border-color:var(--n-accent)}
+.answer input{accent-color:var(--n-accent)}
+.quiz-feedback{background:var(--n-sunken);border-radius:10px}
+.step{border-top:1px solid var(--n-ink)}
+.step .n{color:var(--n-ink)}
+.pricing{background:var(--n-inverse)}
+.pricing .lead{color:#a3a3a0}
+.price-card{border-radius:14px}
+details{border:1px solid var(--n-line);border-radius:14px}
+summary{font-weight:500;font-size:15px}
+.principles div{background:var(--n-surface);border:1px solid var(--n-line);border-radius:14px}
+footer{background:var(--n-inverse);color:#a3a3a0}
+footer a,.footer-links a,.footer-links button{color:#fafaf9}
+.footer-bottom{border-top-color:rgba(127,127,127,.3)}
+dialog{border-radius:14px;box-shadow:0 2px 4px rgba(15,15,15,.04),0 24px 64px rgba(15,15,15,.14)}
+dialog::backdrop{background:rgba(15,15,15,.55)}
+.close{background:var(--n-sunken)}
+.modal-note{background:#fcf3e1;color:#8a4d00!important}
+@media(max-width:760px){.bar{min-height:56px}nav{top:56px}.brand{font-size:17px}h1{font-size:40px}}
+/* Área de cuenta y exámenes */
+.card{border:1px solid var(--n-line);border-radius:14px}
+.card.dark{background:var(--n-inverse);border-color:var(--n-inverse)}
+.card.dark .minor,.card.dark p,.big-price small{color:#a3a3a0}
+.big-price,.bank h3,.score{font-family:var(--serif);font-weight:400}
+.big-price{color:#fafaf9}
+.big-price small{font-family:var(--sans)}
+.score{color:var(--n-ink)}
+.tabs{border-bottom:1px solid var(--n-line)}
+.tabs button{font-weight:500;border-bottom:2px solid transparent}
+.tabs button[aria-selected=true]{color:var(--n-ink);border-color:var(--n-ink)}
+.field{font-weight:500}
+.field input,.field select{border:1px solid var(--n-line-strong);border-radius:10px}
+.field input:focus,.field select:focus{border-color:var(--n-control);box-shadow:0 0 0 4px var(--n-accent-soft);outline:none}
+.msg{border-radius:10px}
+.msg.ok{background:var(--n-accent-soft);color:var(--n-accent-ink)}
+.msg.err{background:#fcedea;color:#b42d1b}
+.explain{background:var(--n-sunken);border-radius:10px}
