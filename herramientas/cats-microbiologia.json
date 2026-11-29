@@ -1,0 +1,42 @@
+{
+ "mundo": [
+  "El mundo microbiano",
+  "The microbial world"
+ ],
+ "bacterias": [
+  "Bacterias",
+  "Bacteria"
+ ],
+ "virus": [
+  "Virus",
+  "Viruses"
+ ],
+ "hongos": [
+  "Hongos",
+  "Fungi"
+ ],
+ "parasitos": [
+  "Parásitos",
+  "Parasites"
+ ],
+ "diagnostico": [
+  "Diagnóstico microbiológico",
+  "Microbiological diagnosis"
+ ],
+ "enfermedades": [
+  "Enfermedades infecciosas",
+  "Infectious diseases"
+ ],
+ "tratamiento": [
+  "Antimicrobianos y tratamientos",
+  "Antimicrobials and treatments"
+ ],
+ "prevencion": [
+  "Prevención y vacunas",
+  "Prevention and vaccines"
+ ],
+ "historia": [
+  "Historia y personajes",
+  "History and people"
+ ]
+}
