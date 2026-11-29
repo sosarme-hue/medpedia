@@ -1,0 +1,38 @@
+{
+ "rinon": [
+  "El riñón y la vía urinaria",
+  "The kidney and urinary tract"
+ ],
+ "erc": [
+  "Enfermedad renal crónica, diálisis y trasplante",
+  "Chronic kidney disease, dialysis and transplant"
+ ],
+ "glomerulo": [
+  "Glomerulopatías, lesión renal aguda y enfermedades genéticas",
+  "Glomerular disease, acute kidney injury and genetic disease"
+ ],
+ "iones": [
+  "Agua, electrolitos e hipertensión",
+  "Water, electrolytes and hypertension"
+ ],
+ "infeccion": [
+  "Infecciones urinarias y cálculos",
+  "Urinary infections and stones"
+ ],
+ "vejiga": [
+  "Próstata, vejiga y suelo pélvico",
+  "Prostate, bladder and pelvic floor"
+ ],
+ "cancer": [
+  "Cáncer urológico y onconefrología",
+  "Urological cancer and onco-nephrology"
+ ],
+ "andro": [
+  "Andrología y urología pediátrica",
+  "Andrology and paediatric urology"
+ ],
+ "historia": [
+  "Historia y personajes",
+  "History and people"
+ ]
+}
