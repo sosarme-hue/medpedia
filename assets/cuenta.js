@@ -16,8 +16,8 @@ es: {brandline:"MEDICINA CONECTADA",home:"Inicio",specialties:"Especialidades",l
  notVerified:"Confirma tu correo para activar la cuenta. Te hemos enviado un enlace a",resend:"Reenviar el correo",resent:"Correo reenviado.",
  accTitle:"Tu cuenta",accEmail:"Correo autorizado",accProfile:"Perfil",accStatus:"Acceso",accActive:"Activo hasta el",accNone:"Sin suscripción",
  subTitle:"Suscripción anual",subLead:"Un único pago de 45 € por 12 meses de acceso a todos los exámenes. Renovación manual, sin cobros automáticos.",
- subExtend:"Ampliar 12 meses",subTerms:"Acepto las condiciones de contratación: pago único de 45 € (IVA incluido) por 12 meses de acceso, sin renovación automática.",
- pay:"Pagar 45 € con Stripe",payVerify:"Confirma tu correo antes de pagar.",payOff:"El pago todavía no está activado en el servidor.",preparing:"Preparando el pago…",
+ subExtend:"Ampliar 12 meses",subTerms:"Acepto las condiciones de contratación: pago único de 45 € (impuestos incluidos) por 12 meses de acceso, sin renovación automática.",immediate:"Quiero acceder de inmediato y acepto que, una vez empezado el acceso, pierdo el derecho de desistimiento de 14 días (contenido digital).",receipts:"Pagos",receiptLine:"%1 · 45 € · acceso hasta el %2",target:"Objetivo orientativo: 7 de 10 (70 %).",reached:"Objetivo alcanzado.",notReached:"Aún por debajo del objetivo: repasa las fichas de las preguntas falladas.",lockedReview:"Tu suscripción ha caducado. Se conserva tu nota, pero las preguntas y explicaciones son para suscriptores. Renueva para volver a verlas.",version:"Versión del banco",
+ pay:"Suscribirme por 45 € al año",payVerify:"Confirma tu correo antes de pagar.",payOff:"El pago todavía no está activado en el servidor.",preparing:"Preparando el pago…",
  payOk:"Pago recibido. Estamos activando tu acceso…",payActive:"¡Listo! Tu acceso está activo.",payWait:"Stripe aún no ha confirmado el pago. Si has pagado, se activará en unos minutos; recarga la página.",payCancel:"Has cancelado el pago. No se ha cobrado nada.",
  examsTitle:"Exámenes",examsLead:"Elige especialidad, bloque, nivel y número de preguntas. Al terminar verás la corrección y te llegará el resultado por correo.",
  block:"Bloque",allBlocks:"Todos los bloques",level:"Nivel",allLevels:"Todos los niveles",est:"Estudiantes",pro:"Profesionales",count:"Preguntas",questions:"preguntas",
@@ -43,8 +43,8 @@ en: {brandline:"CONNECTED MEDICINE",home:"Home",specialties:"Specialties",logout
  notVerified:"Confirm your email to activate your account. We sent a link to",resend:"Resend email",resent:"Email sent again.",
  accTitle:"Your account",accEmail:"Authorised email",accProfile:"Profile",accStatus:"Access",accActive:"Active until",accNone:"No membership",
  subTitle:"Annual membership",subLead:"A single €45 payment for 12 months of access to every exam. Manual renewal, no automatic charges.",
- subExtend:"Extend by 12 months",subTerms:"I accept the purchase terms: a single €45 payment (VAT included) for 12 months of access, with no automatic renewal.",
- pay:"Pay €45 with Stripe",payVerify:"Confirm your email before paying.",payOff:"Payment is not enabled on the server yet.",preparing:"Preparing payment…",
+ subExtend:"Extend by 12 months",subTerms:"I accept the purchase terms: a single €45 payment (taxes included) for 12 months of access, with no automatic renewal.",immediate:"I want immediate access and accept that, once access begins, I lose the 14-day right of withdrawal (digital content).",receipts:"Payments",receiptLine:"%1 · €45 · access until %2",target:"Learning target: 7 out of 10 (70%).",reached:"Target reached.",notReached:"Still below target: review the articles for the questions you missed.",lockedReview:"Your membership has expired. Your score is kept, but questions and explanations are for members. Renew to see them again.",version:"Question bank version",
+ pay:"Subscribe for €45 a year",payVerify:"Confirm your email before paying.",payOff:"Payment is not enabled on the server yet.",preparing:"Preparing payment…",
  payOk:"Payment received. Activating your access…",payActive:"Done! Your access is active.",payWait:"Stripe has not confirmed the payment yet. If you paid, it will activate within minutes; reload the page.",payCancel:"You cancelled the payment. Nothing was charged.",
  examsTitle:"Exams",examsLead:"Choose specialty, block, level and number of questions. When you finish you will see the review and receive your result by email.",
  block:"Block",allBlocks:"All blocks",level:"Level",allLevels:"All levels",est:"Students",pro:"Professionals",count:"Questions",questions:"questions",
@@ -139,7 +139,7 @@ function priceCard(withPay) {
   if (withPay) {
     if (!u.verified) h += '<div class="msg warn">' + t("payVerify") + "</div>";
     else if (!S.checkout) h += '<div class="msg warn">' + t("payOff") + "</div>";
-    else h += '<label class="check"><input type="checkbox" id="accept"><span>' + t("subTerms") + '</span></label><button class="btn primary" id="pay" disabled style="width:100%">' + (active ? t("subExtend") + " · 45 €" : t("pay")) + '</button><p id="paymsg" class="minor" role="status"></p>';
+    else h += '<label class="check"><input type="checkbox" id="accept"><span>' + t("subTerms") + '</span></label><label class="check"><input type="checkbox" id="accept2"><span>' + t("immediate") + '</span></label><button class="btn primary" id="pay" disabled style="width:100%">' + (active ? t("subExtend") + " · 45 €" : t("pay")) + '</button><p id="paymsg" class="minor" role="status"></p>';
   }
   return h + "</div>";
 }
@@ -155,19 +155,20 @@ function renderHome() {
   h += '</div><div><div class="card"><h2>' + t("accTitle") + "</h2>" +
     '<div class="status-line"><span>' + t("accEmail") + "</span><b>" + esc(u.email) + "</b></div>" +
     '<div class="status-line"><span>' + t("accProfile") + "</span><b>" + t({medico: "pMedico", estudiante: "pEst", otro: "pOtro"}[u.profile] || "pOtro") + "</b></div>" +
-    '<div class="status-line"><span>' + t("accStatus") + "</span><b>" + (u.access ? (u.access_until ? t("accActive") + " " + fdate(u.access_until) : "✓") : t("accNone")) + "</b></div></div>" +
-    priceCard(true) + "</div></div>";
+    '<div class="status-line"><span>' + t("accStatus") + "</span><b>" + (u.access ? (u.access_until ? t("accActive") + " " + fdate(u.access_until) : "✓") : t("accNone")) + "</b></div>" +
+    ((u.payments || []).length ? '<p class="eyebrow" style="margin:18px 0 6px">' + t("receipts") + "</p>" + u.payments.map(p => '<div class="status-line"><span>' + esc(fmt(t("receiptLine"), fdate(p.created_at), fdate(p.granted_until))) + "</span></div>").join("") : "") +
+    "</div>" + priceCard(true) + "</div></div>";
   app(h);
   if ($("#resend")) $("#resend").onclick = async e => { e.target.disabled = true; try { await api("resend", {}); e.target.textContent = t("resent"); } catch (c) { e.target.textContent = errText(c); } };
-  const acc = $("#accept"), pay = $("#pay");
-  if (acc) { acc.onchange = () => pay.disabled = !acc.checked; pay.onclick = checkout; }
+  const acc = $("#accept"), acc2 = $("#accept2"), pay = $("#pay");
+  if (acc) { acc.onchange = acc2.onchange = () => pay.disabled = !(acc.checked && acc2.checked); pay.onclick = checkout; }
   loadCatalog(); loadHistory();
   if (params.get("comprar") && !u.access) setTimeout(() => $("#sub").scrollIntoView({behavior: "smooth"}), 50);
 }
 async function checkout() {
   const pay = $("#pay"), out = $("#paymsg"); pay.disabled = true; out.textContent = t("preparing");
   try {
-    const r = await api("checkout", {terms: true, locale: lang});
+    const r = await api("checkout", {terms: true, immediate: true, locale: lang});
     const u = new URL(r.url); if (u.protocol !== "https:" || u.hostname !== "checkout.stripe.com") throw "stripe";
     location.assign(u.href);
   } catch (c) { out.textContent = errText(c); pay.disabled = false; }
@@ -185,7 +186,7 @@ async function loadCatalog() {
     return '<form class="bank" data-bank="' + esc(b.id) + '"><h3>' + esc(b.name[li]) + '</h3><p class="minor" style="margin:0 0 14px">' + b.total + " " + t("questions") + ' · <a href="' + esc(b.site) + '" target="_blank" rel="noopener">' + esc(b.site.replace("https://", "")) + "</a></p>" +
       '<div class="row"><label class="field">' + t("block") + '<select name="cat"><option value="all">' + t("allBlocks") + "</option>" + cats.map(([k, c]) => '<option value="' + esc(k) + '">' + esc(c.name[li]) + " (" + (c.est + c.pro) + ")</option>").join("") + "</select></label>" +
       '<label class="field">' + t("level") + '<select name="lvl"><option value="all">' + t("allLevels") + '</option><option value="est">' + t("est") + '</option><option value="pro">' + t("pro") + "</option></select></label>" +
-      '<label class="field">' + t("count") + '<select name="n"><option>10</option><option selected>20</option><option>40</option><option>60</option></select></label></div>' +
+      '<label class="field">' + t("count") + '<select name="n"><option selected>10</option><option>20</option><option>40</option></select></label></div>' +
       '<button class="btn primary">' + t("start") + '</button><p class="minor fmsg" role="alert"></p></form>';
   }).join("");
   document.querySelectorAll("form.bank").forEach(f => f.onsubmit = async e => {
@@ -234,13 +235,13 @@ function renderReview() {
   const list = R.questions.map((q, i) => [q, i]).filter(([q]) => !S.onlyWrong || !q.ok);
   app('<button class="linkbtn" id="back">← ' + t("back") + '</button><p class="eyebrow" style="margin-top:20px">' + esc(R.bank) + (R.cat ? " · " + esc(R.cat) : "") + "</p>" +
     '<div class="card"><p class="minor" style="margin:0">' + t("yourScore") + '</p><div class="score">' + R.score + " / " + R.total + ' <small style="font-size:28px">(' + pct + " %)</small></div>" +
-    '<p class="minor">' + (R.mailed ? t("mailed") + " <b>" + esc(R.email) + "</b>." : t("notMailed")) + '</p><button class="btn" id="filter">' + (S.onlyWrong ? t("showAll") : t("onlyWrong")) + "</button></div>" +
+    '<p class="minor">' + t("target") + " <b>" + (pct >= 70 ? t("reached") : t("notReached")) + '</b></p><p class="minor">' + (R.locked ? t("lockedReview") + "</p><p class=\"minor\">" : "") + (R.mailed ? t("mailed") + " <b>" + esc(R.email) + "</b>." : t("notMailed")) + "</p>" + (R.version ? '<p class="minor">' + t("version") + ": " + esc(R.version) + "</p>" : "") + (R.locked ? "" : '<button class="btn" id="filter">' + (S.onlyWrong ? t("showAll") : t("onlyWrong")) + "</button>") + "</div>" +
     list.map(([q, i]) => '<div class="exam-q"><p class="qn">' + fmt(t("qOf"), i + 1, R.total) + "</p><h3>" + esc(q.q) + "</h3>" +
       q.o.map((o, k) => '<div class="answer' + (k === q.correct ? " right" : (k === q.answer ? " wrong" : "")) + '"><span>' + (k === q.correct ? "✓ " : (k === q.answer ? "✗ " : "")) + esc(o) + "</span></div>").join("") +
       (q.answer === null ? '<p class="minor">' + t("blank") + "</p>" : "") +
       '<div class="explain">' + esc(q.x) + '<br><a href="' + esc(q.url) + '" target="_blank" rel="noopener">' + t("read") + " " + esc(q.t) + " →</a></div></div>").join(""));
   $("#back").onclick = () => { S.view = "home"; S.review = null; clearParams(); render(); };
-  $("#filter").onclick = () => { S.onlyWrong = !S.onlyWrong; render(); };
+  if ($("#filter")) $("#filter").onclick = () => { S.onlyWrong = !S.onlyWrong; render(); };
 }
 
 function renderReset() {

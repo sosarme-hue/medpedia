@@ -1,6 +1,6 @@
 """Convierte las preguntas q*.txt de una pedia en el banco privado de medpedia.
 
-Uso: python3 build_banco.py <carpeta-preguntas> <web-clonada> <dominio> <id> <nombre> <cats.json> <salida.json>
+Uso: python3 build_banco.py <carpeta-preguntas> <web-clonada> <dominio> <id> <nombre> <cats.json> <salida.json> [versión]
 cats.json: {"clave": ["Nombre ES", "Name EN"], ...}
 Las respuestas correctas solo viven en privado/banco/, que el servidor no deja descargar.
 """
@@ -9,6 +9,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(sys.argv[0])))
 from parse import load
 
 src, site, dom, sid, name, cats_f, out = sys.argv[1:8]
+version = sys.argv[8] if len(sys.argv) > 8 else __import__("datetime").date.today().isoformat()
+# Las preguntas marcadas "retired": true en el banco anterior siguen retiradas (no salen en intentos nuevos,
+# pero se conservan para poder reproducir la corrección de intentos antiguos).
+old = json.load(open(out, encoding="utf-8")) if os.path.exists(out) else {"questions": []}
+retired = {q["id"] for q in old["questions"] if q.get("retired")}
+kept = {q["id"]: q for q in old["questions"]}
 cats = json.load(open(cats_f, encoding="utf-8"))
 
 def page(rel):
@@ -31,6 +37,11 @@ for q in load(src):
     item["en"]["url"] = dom + "/" + (en or q["ref"]); item["en"]["t"] = t_en or t_es or q["ref"]
     qs.append(item)
 assert len({q["id"] for q in qs}) == len(qs), "ids repetidos"
-json.dump({"id": sid, "name": name.split("|"), "site": dom, "cats": cats, "questions": qs},
+ids = {q["id"] for q in qs}
+for q in qs:
+    if q["id"] in retired: q["retired"] = True
+for qid, q in kept.items():  # una pregunta que desaparece del origen queda retirada, no borrada
+    if qid not in ids: q["retired"] = True; qs.append(q)
+json.dump({"id": sid, "version": version, "name": name.split("|"), "site": dom, "cats": cats, "questions": qs},
           open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 print(out, len(qs))

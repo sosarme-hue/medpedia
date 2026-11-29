@@ -34,7 +34,9 @@ switch ($a) {
 
 case 'me':
     $u = current_user();
-    out(['csrf' => $_SESSION['csrf'], 'user' => $u ? public_user($u) : null,
+    $pub = $u ? public_user($u) : null;
+    if ($u) $pub['payments'] = q('SELECT amount, currency, granted_until, created_at FROM payments WHERE user_id = ? ORDER BY id DESC', [$u['id']])->fetchAll();
+    out(['csrf' => $_SESSION['csrf'], 'user' => $pub,
          'price' => cfg('stripe')['amount'] ?? 4500, 'checkout' => !empty(cfg('stripe')['secret'])]);
 
 case 'register':
@@ -124,7 +126,7 @@ case 'checkout':
     if (!$post) fail('method', 405);
     $u = require_user();
     if (!$u['verified_at']) fail('verify', 403);
-    if (empty($in['terms'])) fail('terms');
+    if (empty($in['terms']) || empty($in['immediate'])) fail('terms');
     $s = cfg('stripe');
     if (empty($s['secret']) || empty($s['price'])) fail('checkout_off', 503);
     throttle('checkout:' . $u['id'], 10, 3600); hit('checkout:' . $u['id']);
@@ -136,7 +138,7 @@ case 'checkout':
             'line_items' => [['price' => $s['price'], 'quantity' => 1]],
             'customer_email' => $u['email'],
             'client_reference_id' => (string)$u['id'],
-            'metadata' => ['user_id' => (string)$u['id'], 'plan' => 'annual_45'],
+            'metadata' => ['user_id' => (string)$u['id'], 'plan' => 'annual_45', 'terms_accepted_at' => now(), 'immediate_access_consent' => 'yes'],
             'payment_intent_data' => ['metadata' => ['user_id' => (string)$u['id']], 'description' => 'Medpedia · 12 meses'],
             'locale' => $lang,
             'success_url' => site_url('cuenta/?pago=ok'),
@@ -166,9 +168,9 @@ case 'start':
     $cat = (string)($in['cat'] ?? 'all'); $lvl = (string)($in['lvl'] ?? 'all');
     if ($cat !== 'all' && !isset($b['cats'][$cat])) fail('cat');
     if (!in_array($lvl, ['all', 'est', 'pro'], true)) fail('lvl');
-    $n = max(5, min(100, (int)($in['n'] ?? 20)));
+    $n = max(5, min(100, (int)($in['n'] ?? 10)));
     $lang = lang_of($in['lang'] ?? $u['lang']);
-    $pool = array_values(array_filter($b['questions'], fn($x) => ($cat === 'all' || $x['cat'] === $cat) && ($lvl === 'all' || $x['lvl'] === $lvl)));
+    $pool = array_values(array_filter($b['questions'], fn($x) => empty($x['retired']) && ($cat === 'all' || $x['cat'] === $cat) && ($lvl === 'all' || $x['lvl'] === $lvl)));
     if (!$pool) fail('empty');
     shuffle($pool);
     $pool = array_slice($pool, 0, $n);
@@ -178,8 +180,8 @@ case 'start':
         $items[] = [$x['id'], $perm];
         $qs[] = ['q' => $x[$lang]['q'], 'o' => array_map(fn($i) => $x[$lang]['o'][$i], $perm), 'cat' => $b['cats'][$x['cat']][$lang === 'es' ? 0 : 1]];
     }
-    q('INSERT INTO attempts (user_id, bank, cat, lvl, lang, items, total, started_at) VALUES (?,?,?,?,?,?,?,?)',
-        [$u['id'], $b['id'], $cat, $lvl, $lang, json_encode($items), count($items), now()]);
+    q('INSERT INTO attempts (user_id, bank, version, cat, lvl, lang, items, total, started_at) VALUES (?,?,?,?,?,?,?,?,?)',
+        [$u['id'], $b['id'], (string)($b['version'] ?? ''), $cat, $lvl, $lang, json_encode($items), count($items), now()]);
     out(['attempt' => (int)db()->lastInsertId(), 'questions' => $qs]);
 
 case 'submit':
@@ -211,11 +213,13 @@ case 'attempt':
     $u = require_user();
     $at = one('SELECT * FROM attempts WHERE id = ? AND user_id = ? AND finished_at IS NOT NULL', [(int)($_GET['id'] ?? 0), $u['id']]);
     if (!$at) fail('attempt', 404);
-    out(review($at, $u));
+    $r = review($at, $u);
+    if (!has_access($u)) { $r['questions'] = []; $r['locked'] = true; } // al caducar: solo la nota
+    out($r);
 
 case 'history':
     $u = require_user();
-    $rows = q('SELECT id, bank, cat, lvl, lang, score, total, finished_at FROM attempts WHERE user_id = ? AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 100', [$u['id']])->fetchAll();
+    $rows = q('SELECT id, bank, version, cat, lvl, lang, score, total, finished_at FROM attempts WHERE user_id = ? AND finished_at IS NOT NULL ORDER BY id DESC LIMIT 100', [$u['id']])->fetchAll();
     $bk = banks();
     foreach ($rows as &$r) {
         $b = $bk[$r['bank']] ?? null;
@@ -251,7 +255,7 @@ function review(array $at, array $u): array {
     }
     $li = $L === 'en' ? 1 : 0;
     return ['attempt' => (int)$at['id'], 'bank' => $b['name'][$li], 'cat' => $at['cat'] === 'all' ? null : $b['cats'][$at['cat']][$li],
-        'lvl' => $at['lvl'], 'lang' => $L, 'score' => (int)$at['score'], 'total' => (int)$at['total'],
+        'lvl' => $at['lvl'], 'lang' => $L, 'version' => $at['version'] ?? '', 'score' => (int)$at['score'], 'total' => (int)$at['total'],
         'finished_at' => $at['finished_at'], 'mailed' => (bool)$at['mailed_at'], 'email' => $u['email'], 'questions' => $qs];
 }
 
@@ -261,8 +265,10 @@ function mail_result(array $r, array $u): bool {
     $scope = $r['bank'] . ($r['cat'] ? ' · ' . $r['cat'] : '');
     $lvlName = ['all' => $es ? 'Todos los niveles' : 'All levels', 'est' => $es ? 'Estudiantes' : 'Students', 'pro' => $es ? 'Profesionales' : 'Professionals'][$r['lvl']] ?? '';
     $title = $es ? "Tu resultado: {$r['score']} de {$r['total']} ($pct %)" : "Your result: {$r['score']} out of {$r['total']} ($pct%)";
-    $html = '<p style="font:15px system-ui,sans-serif">' . h($scope) . ' · ' . h($lvlName) . '</p>';
-    $text = "$title\n$scope · $lvlName\n\n";
+    $goal = $es ? ('Objetivo orientativo: 7 de 10 (70 %). ' . ($pct >= 70 ? 'Objetivo alcanzado.' : 'Aún por debajo del objetivo.'))
+                : ('Learning target: 7 out of 10 (70%). ' . ($pct >= 70 ? 'Target reached.' : 'Still below target.'));
+    $html = '<p style="font:15px system-ui,sans-serif">' . h($scope) . ' · ' . h($lvlName) . '</p><p style="font:14px system-ui,sans-serif;color:#506970">' . h($goal) . '</p>';
+    $text = "$title\n$scope · $lvlName\n$goal\n\n";
     $wrong = array_filter($r['questions'], fn($x) => !$x['ok']);
     if ($wrong) {
         $html .= '<h2 style="font:600 17px Georgia,serif;margin:22px 0 8px">' . ($es ? 'Preguntas para repasar' : 'Questions to review') . '</h2>';
