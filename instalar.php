@@ -6,8 +6,12 @@ declare(strict_types=1);
 const INSTALL_KEY_SHA256 = '857f4f46847c9db9b23023c0fb38c29facff5a34d244c3433d880a8c5cb01da1';
 
 $cfgFile = getenv('MEDPEDIA_CONFIG') ?: dirname(__DIR__) . '/medpedia-config.php';
-header('Cache-Control: no-store');
-header('X-Robots-Tag: noindex');
+// Desde la terminal o una tarea cron: php instalar.php clave=... db_name=... db_user=... db_pass=...
+if (PHP_SAPI === 'cli') {
+    foreach (array_slice($argv, 1) as $arg) { [$k, $v] = array_pad(explode('=', $arg, 2), 2, ''); $_POST[$k] = $v; }
+    $_SERVER['REQUEST_METHOD'] = 'POST'; $_POST['format'] = 'json';
+}
+if (PHP_SAPI !== 'cli') { header('Cache-Control: no-store'); header('X-Robots-Tag: noindex'); }
 $exists = is_file($cfgFile);
 $cfg = $exists ? require $cfgFile : null;
 $msg = '';
@@ -26,7 +30,7 @@ function write_cfg(string $file, array $c): void {
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $key = (string)($_POST['clave'] ?? '');
-    usleep(400000);
+    if (PHP_SAPI !== 'cli') usleep(400000);
     if (!ok_key($key, $cfg)) { http_response_code(403); $msg = 'Clave incorrecta.'; }
     else try {
         $c = $cfg ?: ['site' => 'https://medpedia.net', 'mail_from' => 'info@medpedia.net', 'mail_name' => 'Medpedia', 'free_emails' => [],
@@ -49,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $cfg = $c; $exists = true;
         $msg = 'Guardado. Base de datos lista. Pago con Stripe: ' . (!empty($c['stripe']['secret']) && !empty($c['stripe']['price']) && !empty($c['stripe']['webhook_secret']) ? 'ACTIVO.' : 'todavía sin activar.');
     } catch (Throwable $e) { http_response_code(500); $msg = 'Error: ' . $e->getMessage(); }
-    if (($_POST['format'] ?? '') === 'json') { header('Content-Type: application/json'); echo json_encode(['msg' => $msg]); exit; }
+    if (($_POST['format'] ?? '') === 'json') { if (PHP_SAPI !== 'cli') header('Content-Type: application/json'); echo json_encode(['msg' => $msg]), "\n"; exit; }
 }
 $st = $cfg['stripe'] ?? [];
 $mask = fn($v) => $v ? substr($v, 0, 8) . '…' : '—';
