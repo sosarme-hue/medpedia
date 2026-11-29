@@ -4,3 +4,4 @@
 .footer-links a{color:#c5e5d8;font-size:12px}
 .brand{padding-left:46px;background:url(/assets/simbolo.svg) left center/38px no-repeat}footer .brand{background-image:url(/assets/simbolo-claro.svg)}footer .brand span{color:#5fd1c1}@media(max-width:760px){.brand{padding-left:38px;background-size:31px}}
 .specialty p{min-height:0}.specialty a.domain{display:block;font-size:16px;font-weight:700;color:var(--teal);margin:10px 0 0;padding:0;text-decoration:none;overflow-wrap:anywhere}.specialty a.domain:hover{text-decoration:underline}.specialty .tag{margin:12px 0 0}.specialty .examready,.specialty button{margin-top:auto!important;padding-top:16px}
+.sp-head{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:12px}.sp-head .num{margin:0}.sp-logo{width:52px;height:52px;display:block}
