@@ -1,18 +1,18 @@
 """Genera aviso-legal/, condiciones/ y privacidad/ (ES/EN) con la cabecera y el pie de medpedia."""
 import os, sys
 ROOT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..")
-T = {"name": "Alejandro Rosàs Navarro", "nif": "35056148P", "mail": "info@medpedia.net", "date": "29/11/2026", "date_en": "29 November 2026"}
+T = {"name": "Alejandro Rosàs Navarro", "nif": "35056148P", "mail": "info@medpedia.net", "addr": "Calle Blaumar nº 19, bajos 1ª, 08812 Sant Pere de Ribes (Barcelona), España", "addr_en": "Calle Blaumar 19, bajos 1ª, 08812 Sant Pere de Ribes (Barcelona), Spain", "date": "29/11/2026", "date_en": "29 November 2026"}
 
 PAGES = {
 "aviso-legal": ("Aviso legal", "Legal notice", """
-<p><b>Titular:</b> {name} · <b>NIF:</b> {nif} · <b>Correo:</b> <a href="mailto:{mail}">{mail}</a></p>
+<p><b>Titular:</b> {name} · <b>NIF:</b> {nif} · <b>Domicilio:</b> {addr} · <b>Correo:</b> <a href="mailto:{mail}">{mail}</a></p>
 <p>Medpedia.net es un portal que reúne las enciclopedias médicas de la red «pedia» y ofrece, mediante suscripción, exámenes de autoevaluación para médicos, estudiantes de Medicina y otros profesionales sanitarios.</p>
 <p>Los contenidos son educativos e informativos. No sustituyen la valoración médica individual ni constituyen acreditación profesional ni créditos oficiales de formación.</p>
 <p>Los textos, preguntas y explicaciones son obra de su titular, salvo que se indique otra cosa. Las enciclopedias enlazadas tienen sus propias condiciones editoriales.</p>
 <p>Ver también: <a href="/condiciones/">Condiciones de contratación</a> · <a href="/privacidad/">Privacidad y cookies</a>.</p>
 <p class="minor">Última actualización: {date}.</p>
 """, """
-<p><b>Owner:</b> {name} · <b>Tax ID (NIF):</b> {nif} · <b>Email:</b> <a href="mailto:{mail}">{mail}</a></p>
+<p><b>Owner:</b> {name} · <b>Tax ID (NIF):</b> {nif} · <b>Address:</b> {addr_en} · <b>Email:</b> <a href="mailto:{mail}">{mail}</a></p>
 <p>Medpedia.net brings together the medical encyclopedias of the «pedia» network and offers, by membership, self-assessment exams for doctors, medical students and other health professionals.</p>
 <p>Content is educational and informative. It does not replace individual medical assessment, nor does it provide professional accreditation or official training credits.</p>
 <p>Texts, questions and explanations belong to their owner unless stated otherwise. The linked encyclopedias have their own editorial terms.</p>
@@ -21,7 +21,7 @@ PAGES = {
 """),
 "condiciones": ("Condiciones de contratación", "Terms of purchase", """
 <h2>1. Quién vende</h2>
-<p>{name}, NIF {nif}, correo <a href="mailto:{mail}">{mail}</a> (en adelante, «Medpedia»).</p>
+<p>{name}, NIF {nif}, con domicilio en {addr}, correo <a href="mailto:{mail}">{mail}</a> (en adelante, «Medpedia»).</p>
 <h2>2. Qué se contrata</h2>
 <p>Una suscripción personal que da acceso durante <b>12 meses</b> a los exámenes de autoevaluación y recursos reservados que el catálogo de Medpedia muestre como disponibles en cada momento. Cada examen tiene 200 preguntas tipo test con cuatro opciones (o todas las disponibles si el bloque elegido tiene menos), con corrección explicada, historial en tu cuenta y envío del resultado a tu correo confirmado. Las especialidades marcadas «en preparación» no forman parte de lo contratado hasta que se publiquen.</p>
 <h2>3. Precio y pago</h2>
@@ -39,7 +39,7 @@ PAGES = {
 <p class="minor">Última actualización: {date}.</p>
 """, """
 <h2>1. Seller</h2>
-<p>{name}, Tax ID (NIF) {nif}, email <a href="mailto:{mail}">{mail}</a> ("Medpedia").</p>
+<p>{name}, Tax ID (NIF) {nif}, {addr_en}, email <a href="mailto:{mail}">{mail}</a> ("Medpedia").</p>
 <h2>2. What you buy</h2>
 <p>A personal membership giving access for <b>12 months</b> to the self-assessment exams and subscriber resources that Medpedia's catalogue shows as available at any time. Each exam has 200 multiple-choice questions with four options (or all available questions if the chosen block has fewer), with explained answers, history in your account and your result sent to your confirmed email. Specialties marked "in preparation" are not included until published.</p>
 <h2>3. Price and payment</h2>
@@ -58,7 +58,7 @@ PAGES = {
 """),
 "privacidad": ("Privacidad y cookies", "Privacy and cookies", """
 <h2>Responsable</h2>
-<p>{name}, NIF {nif}, <a href="mailto:{mail}">{mail}</a>.</p>
+<p>{name}, NIF {nif}, {addr}, <a href="mailto:{mail}">{mail}</a>.</p>
 <h2>Qué datos tratamos y para qué</h2>
 <ul><li><b>Cuenta:</b> correo, nombre (opcional), perfil (médico, estudiante u otro), idioma y contraseña (guardada cifrada, nunca en claro). Para crear y gestionar tu cuenta y confirmar tu correo.</li>
 <li><b>Exámenes:</b> preguntas asignadas, tus respuestas, nota y fechas. Para corregir, guardar tu historial y enviarte el resultado a tu correo.</li>
@@ -77,7 +77,7 @@ PAGES = {
 <p class="minor">Última actualización: {date}.</p>
 """, """
 <h2>Controller</h2>
-<p>{name}, Tax ID (NIF) {nif}, <a href="mailto:{mail}">{mail}</a>.</p>
+<p>{name}, Tax ID (NIF) {nif}, {addr_en}, <a href="mailto:{mail}">{mail}</a>.</p>
 <h2>What we process and why</h2>
 <ul><li><b>Account:</b> email, name (optional), profile, language and password (stored hashed, never in plain text), to create and manage your account and confirm your email.</li>
 <li><b>Exams:</b> assigned questions, your answers, score and dates, to mark them, keep your history and email you the result.</li>
