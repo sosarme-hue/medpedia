@@ -1,0 +1,10 @@
+{
+ "historia": ["Historia, escuelas y figuras", "History, schools and people"],
+ "metodos": ["Métodos y evaluación", "Methods and assessment"],
+ "biologia": ["Bases biológicas y neuropsicología", "Biological bases and neuropsychology"],
+ "cognicion": ["Percepción, atención, memoria y aprendizaje", "Perception, attention, memory and learning"],
+ "social": ["Pensamiento, decisiones y psicología social", "Thinking, decisions and social psychology"],
+ "desarrollo": ["Desarrollo, personalidad e inteligencia", "Development, personality and intelligence"],
+ "psicopatologia": ["Psicopatología y clasificación", "Psychopathology and classification"],
+ "tratamiento": ["Tratamiento, salud y bienestar", "Treatment, health and well-being"]
+}
