@@ -1,0 +1,42 @@
+{
+ "bases": [
+  "Bases del ADN y los genes",
+  "DNA and gene basics"
+ ],
+ "herencia": [
+  "Herencia",
+  "Heredity"
+ ],
+ "diagnostico": [
+  "Pruebas y diagnóstico genético",
+  "Genetic testing and diagnosis"
+ ],
+ "reproduccion": [
+  "Embarazo y reproducción",
+  "Pregnancy and reproduction"
+ ],
+ "enfermedades": [
+  "Enfermedades genéticas",
+  "Genetic diseases"
+ ],
+ "cancer": [
+  "Genética y cáncer",
+  "Genetics and cancer"
+ ],
+ "tratamientos": [
+  "Tratamientos y edición genética",
+  "Treatments and gene editing"
+ ],
+ "sociedad": [
+  "Genética forense, sociedad y enfermedades raras",
+  "Forensics, society and rare diseases"
+ ],
+ "evolucion": [
+  "Evolución, plantas, animales y rasgos",
+  "Evolution, plants, animals and traits"
+ ],
+ "historia": [
+  "Historia y personajes",
+  "History and people"
+ ]
+}
