@@ -111,7 +111,37 @@ function send_mail(string $to, string $subject, string $html, string $text): boo
     $msg = "--$b\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
         . chunk_split(base64_encode($text)) . "--$b\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n"
         . chunk_split(base64_encode($html)) . "--$b--";
-    return mail($to, '=?UTF-8?B?' . base64_encode($subject) . '?=', $msg, implode("\r\n", $headers), '-f' . $from);
+    $subj = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+    $smtp = cfg('smtp');
+    if (!empty($smtp['pass'])) return smtp_send($smtp, $from, $to, $subj, $headers, $msg);
+    return mail($to, $subj, $msg, implode("\r\n", $headers), '-f' . $from);
+}
+
+// Envío autenticado por SMTP (buzón del dominio en Hostinger). Sin dependencias externas.
+function smtp_send(array $c, string $from, string $to, string $subj, array $headers, string $body): bool {
+    $host = $c['host'] ?? 'smtp.hostinger.com'; $port = (int)($c['port'] ?? 465); $user = $c['user'] ?? $from;
+    $fp = @stream_socket_client("ssl://$host:$port", $errno, $errstr, 20);
+    if (!$fp) { error_log("Medpedia SMTP: $errstr"); return false; }
+    stream_set_timeout($fp, 20);
+    $read = function () use ($fp) { $r = ''; while (($l = fgets($fp, 1024)) !== false) { $r .= $l; if (isset($l[3]) && $l[3] === ' ') break; } return $r; };
+    $cmd = function (string $c, string $ok) use ($fp, $read) { if ($c !== '') fwrite($fp, $c . "\r\n"); $r = $read(); if (strpos($r, $ok) !== 0) throw new RuntimeException(trim($r)); return $r; };
+    try {
+        $cmd('', '220');
+        $cmd('EHLO medpedia.net', '250');
+        $cmd('AUTH LOGIN', '334');
+        $cmd(base64_encode($user), '334');
+        $cmd(base64_encode((string)$c['pass']), '235');
+        $cmd("MAIL FROM:<$from>", '250');
+        $cmd("RCPT TO:<$to>", '25');
+        $cmd('DATA', '354');
+        $data = implode("\r\n", array_merge(["To: <$to>", "Subject: $subj", 'Date: ' . date('r'),
+            'Message-ID: <' . bin2hex(random_bytes(12)) . '@medpedia.net>'], $headers)) . "\r\n\r\n" . $body;
+        $data = preg_replace('/^\./m', '..', str_replace(["\r\n", "\n"], ["\n", "\r\n"], $data));
+        $cmd($data . "\r\n.", '250');
+        $cmd('QUIT', '221');
+        fclose($fp);
+        return true;
+    } catch (Throwable $e) { error_log('Medpedia SMTP: ' . $e->getMessage()); @fclose($fp); return false; }
 }
 function h(?string $s): string { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); }
 function mail_layout(string $title, string $inner): string {
