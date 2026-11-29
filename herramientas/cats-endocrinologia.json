@@ -1,0 +1,42 @@
+{
+ "glandulas": [
+  "Glándulas y sistema endocrino",
+  "Glands and the endocrine system"
+ ],
+ "hormonas": [
+  "Hormonas",
+  "Hormones"
+ ],
+ "diabetes": [
+  "Diabetes, obesidad y metabolismo",
+  "Diabetes, obesity and metabolism"
+ ],
+ "tiroides": [
+  "Tiroides",
+  "Thyroid"
+ ],
+ "otras": [
+  "Hipófisis, suprarrenales y gónadas",
+  "Pituitary, adrenals and gonads"
+ ],
+ "diagnostico": [
+  "Diagnóstico y análisis",
+  "Diagnosis and lab tests"
+ ],
+ "hueso": [
+  "Hueso y minerales",
+  "Bone and minerals"
+ ],
+ "tratamientos": [
+  "Tratamientos",
+  "Treatments"
+ ],
+ "vida": [
+  "Hormonas en la vida diaria",
+  "Hormones in daily life"
+ ],
+ "historia": [
+  "Historia y personajes",
+  "History and people"
+ ]
+}
