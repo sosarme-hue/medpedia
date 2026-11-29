@@ -1,6 +1,6 @@
 """Convierte las preguntas q*.txt de una pedia en el banco privado de medpedia.
 
-Uso: python3 build_banco.py <carpeta-preguntas> <web-clonada> <dominio> <id> <nombre> <cats.json> <salida.json> [versión]
+Uso: python3 build_banco.py <carpeta-preguntas> <web-clonada> <dominio> <id> <nombre> <cats.json> <salida.json> [versión] [revisor]
 cats.json: {"clave": ["Nombre ES", "Name EN"], ...}
 Las respuestas correctas solo viven en privado/banco/, que el servidor no deja descargar.
 """
@@ -10,6 +10,7 @@ from parse import load
 
 src, site, dom, sid, name, cats_f, out = sys.argv[1:8]
 version = sys.argv[8] if len(sys.argv) > 8 else __import__("datetime").date.today().isoformat()
+reviewer = sys.argv[9] if len(sys.argv) > 9 else ""   # revisión editorial: nombre de quien revisa; la fecha es la versión
 # Las preguntas marcadas "retired": true en el banco anterior siguen retiradas (no salen en intentos nuevos,
 # pero se conservan para poder reproducir la corrección de intentos antiguos).
 old = json.load(open(out, encoding="utf-8")) if os.path.exists(out) else {"questions": []}
@@ -42,6 +43,6 @@ for q in qs:
     if q["id"] in retired: q["retired"] = True
 for qid, q in kept.items():  # una pregunta que desaparece del origen queda retirada, no borrada
     if qid not in ids: q["retired"] = True; qs.append(q)
-json.dump({"id": sid, "version": version, "name": name.split("|"), "site": dom, "cats": cats, "questions": qs},
+json.dump({"id": sid, "version": version, "reviewer": reviewer, "name": name.split("|"), "site": dom, "cats": cats, "questions": qs},
           open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 print(out, len(qs))

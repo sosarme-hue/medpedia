@@ -4,6 +4,8 @@
 declare(strict_types=1);
 
 const ACCESS_MONTHS = 12;
+const EXAM_SIZE = 200;   // preguntas por examen (o todas las disponibles si el bloque tiene menos)
+const TARGET_PCT = 70;   // objetivo orientativo de aciertos
 
 function cfg(?string $key = null) {
     static $c = null;

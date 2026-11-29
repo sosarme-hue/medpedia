@@ -9,17 +9,17 @@ es: {brandline:"MEDICINA CONECTADA",home:"Inicio",specialties:"Especialidades",l
  tabLogin:"Entrar",tabRegister:"Crear cuenta",tabForgot:"He olvidado la contraseña",
  email:"Correo electrónico",password:"Contraseña",password8:"Contraseña (mínimo 8 caracteres)",name:"Nombre",profile:"Perfil",
  pMedico:"Médico/a",pEst:"Estudiante de Medicina",pOtro:"Otro profesional sanitario",
- terms:"Acepto las condiciones de uso y la política de privacidad de Medpedia.",
+ terms:"Acepto las <a href=\"/condiciones/\" target=\"_blank\">condiciones</a> y la <a href=\"/privacidad/\" target=\"_blank\">política de privacidad</a> de Medpedia.",
  doLogin:"Entrar",doRegister:"Crear cuenta",doForgot:"Enviarme un enlace",forgotSent:"Si el correo está registrado, te hemos enviado un enlace para elegir una contraseña nueva. Caduca en una hora.",
  newPass:"Elige una contraseña nueva",doReset:"Guardar contraseña",resetOk:"Contraseña cambiada. Ya has entrado en tu cuenta.",
  verified:"Correo confirmado. Gracias.",hello:"Hola",
  notVerified:"Confirma tu correo para activar la cuenta. Te hemos enviado un enlace a",resend:"Reenviar el correo",resent:"Correo reenviado.",
  accTitle:"Tu cuenta",accEmail:"Correo autorizado",accProfile:"Perfil",accStatus:"Acceso",accActive:"Activo hasta el",accNone:"Sin suscripción",
  subTitle:"Suscripción anual",subLead:"Un único pago de 45 € por 12 meses de acceso a todos los exámenes. Renovación manual, sin cobros automáticos.",
- subExtend:"Ampliar 12 meses",subTerms:"Acepto las condiciones de contratación: pago único de 45 € (impuestos incluidos) por 12 meses de acceso, sin renovación automática.",immediate:"Quiero acceder de inmediato y acepto que, una vez empezado el acceso, pierdo el derecho de desistimiento de 14 días (contenido digital).",receipts:"Pagos",receiptLine:"%1 · 45 € · acceso hasta el %2",target:"Objetivo orientativo: 7 de 10 (70 %).",reached:"Objetivo alcanzado.",notReached:"Aún por debajo del objetivo: repasa las fichas de las preguntas falladas.",lockedReview:"Tu suscripción ha caducado. Se conserva tu nota, pero las preguntas y explicaciones son para suscriptores. Renueva para volver a verlas.",version:"Versión del banco",
+ subExtend:"Ampliar 12 meses",subTerms:"Acepto las <a href=\"/condiciones/\" target=\"_blank\" style=\"color:var(--gold)\">condiciones de contratación</a>: pago único de 45 € (impuestos incluidos) por 12 meses de acceso, sin renovación automática.",immediate:"Quiero acceder de inmediato y acepto que, una vez empezado el acceso, pierdo el derecho de desistimiento de 14 días (contenido digital).",receipts:"Pagos",receiptLine:"%1 · 45 € · acceso hasta el %2",target:"Objetivo orientativo: 70 % de aciertos.",examSize:"Cada examen tiene 200 preguntas tipo test con 4 opciones. Si el bloque elegido tiene menos, entran todas las disponibles.",resumeT:"Tienes un examen sin terminar:",resumeB:"Continuar examen",nextBlank:"Ir a la siguiente sin responder",autosave:"Tus respuestas se guardan en este navegador mientras haces el examen.",reached:"Objetivo alcanzado.",notReached:"Aún por debajo del objetivo: repasa las fichas de las preguntas falladas.",lockedReview:"Tu suscripción ha caducado. Se conserva tu nota, pero las preguntas y explicaciones son para suscriptores. Renueva para volver a verlas.",version:"Versión del banco",reviewed:"Revisión",
  pay:"Suscribirme por 45 € al año",payVerify:"Confirma tu correo antes de pagar.",payOff:"El pago todavía no está activado en el servidor.",preparing:"Preparando el pago…",
  payOk:"Pago recibido. Estamos activando tu acceso…",payActive:"¡Listo! Tu acceso está activo.",payWait:"Stripe aún no ha confirmado el pago. Si has pagado, se activará en unos minutos; recarga la página.",payCancel:"Has cancelado el pago. No se ha cobrado nada.",
- examsTitle:"Exámenes",examsLead:"Elige especialidad, bloque, nivel y número de preguntas. Al terminar verás la corrección y te llegará el resultado por correo.",
+ examsTitle:"Exámenes",examsLead:"Elige especialidad, bloque y nivel. Al terminar verás la corrección y te llegará el resultado por correo.",
  block:"Bloque",allBlocks:"Todos los bloques",level:"Nivel",allLevels:"Todos los niveles",est:"Estudiantes",pro:"Profesionales",count:"Preguntas",questions:"preguntas",
  start:"Empezar examen",locked:"Los exámenes son para suscriptores.",lockedSub:"Suscríbete por 45 € al año",
  histTitle:"Tus resultados",histNone:"Todavía no has hecho ningún examen.",date:"Fecha",exam:"Examen",result:"Resultado",see:"Ver",
@@ -36,17 +36,17 @@ en: {brandline:"CONNECTED MEDICINE",home:"Home",specialties:"Specialties",logout
  tabLogin:"Sign in",tabRegister:"Create account",tabForgot:"Forgot password",
  email:"Email",password:"Password",password8:"Password (at least 8 characters)",name:"Name",profile:"Profile",
  pMedico:"Doctor",pEst:"Medical student",pOtro:"Other health professional",
- terms:"I accept Medpedia's terms of use and privacy policy.",
+ terms:"I accept Medpedia's <a href=\"/condiciones/\" target=\"_blank\">terms</a> and <a href=\"/privacidad/\" target=\"_blank\">privacy policy</a>.",
  doLogin:"Sign in",doRegister:"Create account",doForgot:"Send me a link",forgotSent:"If the email is registered, we have sent you a link to choose a new password. It expires in one hour.",
  newPass:"Choose a new password",doReset:"Save password",resetOk:"Password changed. You are signed in.",
  verified:"Email confirmed. Thank you.",hello:"Hello",
  notVerified:"Confirm your email to activate your account. We sent a link to",resend:"Resend email",resent:"Email sent again.",
  accTitle:"Your account",accEmail:"Authorised email",accProfile:"Profile",accStatus:"Access",accActive:"Active until",accNone:"No membership",
  subTitle:"Annual membership",subLead:"A single €45 payment for 12 months of access to every exam. Manual renewal, no automatic charges.",
- subExtend:"Extend by 12 months",subTerms:"I accept the purchase terms: a single €45 payment (taxes included) for 12 months of access, with no automatic renewal.",immediate:"I want immediate access and accept that, once access begins, I lose the 14-day right of withdrawal (digital content).",receipts:"Payments",receiptLine:"%1 · €45 · access until %2",target:"Learning target: 7 out of 10 (70%).",reached:"Target reached.",notReached:"Still below target: review the articles for the questions you missed.",lockedReview:"Your membership has expired. Your score is kept, but questions and explanations are for members. Renew to see them again.",version:"Question bank version",
+ subExtend:"Extend by 12 months",subTerms:"I accept the <a href=\"/condiciones/\" target=\"_blank\" style=\"color:var(--gold)\">purchase terms</a>: a single €45 payment (taxes included) for 12 months of access, with no automatic renewal.",immediate:"I want immediate access and accept that, once access begins, I lose the 14-day right of withdrawal (digital content).",receipts:"Payments",receiptLine:"%1 · €45 · access until %2",target:"Learning target: 70% correct.",examSize:"Each exam has 200 multiple-choice questions with 4 options. If the chosen block has fewer, all available questions are included.",resumeT:"You have an unfinished exam:",resumeB:"Resume exam",nextBlank:"Go to next unanswered",autosave:"Your answers are saved in this browser while you take the exam.",reached:"Target reached.",notReached:"Still below target: review the articles for the questions you missed.",lockedReview:"Your membership has expired. Your score is kept, but questions and explanations are for members. Renew to see them again.",version:"Question bank version",reviewed:"Reviewed by",
  pay:"Subscribe for €45 a year",payVerify:"Confirm your email before paying.",payOff:"Payment is not enabled on the server yet.",preparing:"Preparing payment…",
  payOk:"Payment received. Activating your access…",payActive:"Done! Your access is active.",payWait:"Stripe has not confirmed the payment yet. If you paid, it will activate within minutes; reload the page.",payCancel:"You cancelled the payment. Nothing was charged.",
- examsTitle:"Exams",examsLead:"Choose specialty, block, level and number of questions. When you finish you will see the review and receive your result by email.",
+ examsTitle:"Exams",examsLead:"Choose specialty, block and level. When you finish you will see the review and receive your result by email.",
  block:"Block",allBlocks:"All blocks",level:"Level",allLevels:"All levels",est:"Students",pro:"Professionals",count:"Questions",questions:"questions",
  start:"Start exam",locked:"Exams are for members.",lockedSub:"Join for €45 a year",
  histTitle:"Your results",histNone:"You have not taken any exams yet.",date:"Date",exam:"Exam",result:"Result",see:"View",
@@ -69,7 +69,7 @@ const t = k => T[lang][k];
 const fmt = (s, ...a) => a.reduce((x, v, i) => x.replace("%" + (i + 1), v), s);
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const errText = c => T[lang].err[c] || T[lang].err.def;
-const fdate = s => { if (!s) return ""; const d = new Date(s.replace(" ", "T") + "Z"); return d.toLocaleDateString(lang === "es" ? "es-ES" : "en-GB", {day: "numeric", month: "long", year: "numeric"}); };
+const fdate = s => { if (!s) return ""; const d = new Date((s.length === 10 ? s + "T12:00:00" : s.replace(" ", "T")) + "Z"); return d.toLocaleDateString(lang === "es" ? "es-ES" : "en-GB", {day: "numeric", month: "long", year: "numeric"}); };
 
 async function api(a, data, get) {
   let r;
@@ -181,23 +181,31 @@ async function loadCatalog() {
       '<div class="msg warn">' + t("locked") + ' <a href="#sub" id="golock">' + t("lockedSub") + "</a></div>";
     return;
   }
-  $("#catalog").innerHTML = S.catalog.map(b => {
+  $("#catalog").innerHTML = '<div id="resume"></div><p class="minor" style="margin:0 0 14px">' + t("examSize") + "</p>" + S.catalog.map(b => {
     const cats = Object.entries(b.cats);
-    return '<form class="bank" data-bank="' + esc(b.id) + '"><h3>' + esc(b.name[li]) + '</h3><p class="minor" style="margin:0 0 14px">' + b.total + " " + t("questions") + ' · <a href="' + esc(b.site) + '" target="_blank" rel="noopener">' + esc(b.site.replace("https://", "")) + "</a></p>" +
-      '<div class="row"><label class="field">' + t("block") + '<select name="cat"><option value="all">' + t("allBlocks") + "</option>" + cats.map(([k, c]) => '<option value="' + esc(k) + '">' + esc(c.name[li]) + " (" + (c.est + c.pro) + ")</option>").join("") + "</select></label>" +
+    return '<form class="bank" data-bank="' + esc(b.id) + '"><h3>' + esc(b.name[li]) + '</h3><p class="minor" style="margin:0 0 14px">' + b.total + " " + t("questions") + (b.reviewer ? " · " + t("reviewed") + ": " + esc(b.reviewer) + " (" + fdate(b.version) + ")" : "") + ' · <a href="' + esc(b.site) + '" target="_blank" rel="noopener">' + esc(b.site.replace("https://", "")) + "</a></p>" +
+      '<div class="row" style="grid-template-columns:1fr 1fr"><label class="field">' + t("block") + '<select name="cat"><option value="all">' + t("allBlocks") + "</option>" + cats.map(([k, c]) => '<option value="' + esc(k) + '">' + esc(c.name[li]) + " (" + (c.est + c.pro) + ")</option>").join("") + "</select></label>" +
       '<label class="field">' + t("level") + '<select name="lvl"><option value="all">' + t("allLevels") + '</option><option value="est">' + t("est") + '</option><option value="pro">' + t("pro") + "</option></select></label>" +
-      '<label class="field">' + t("count") + '<select name="n"><option selected>10</option><option>20</option><option>40</option></select></label></div>' +
+      "</div>" +
       '<button class="btn primary">' + t("start") + '</button><p class="minor fmsg" role="alert"></p></form>';
   }).join("");
   document.querySelectorAll("form.bank").forEach(f => f.onsubmit = async e => {
     e.preventDefault(); const btn = f.querySelector("button"); btn.disabled = true;
     const fd = Object.fromEntries(new FormData(f));
-    try { const r = await api("start", {bank: f.dataset.bank, cat: fd.cat, lvl: fd.lvl, n: +fd.n, lang});
-      S.exam = {id: r.attempt, qs: r.questions, ans: r.questions.map(() => null), warned: false}; S.view = "exam"; render();
+    try { openExam(await api("start", {bank: f.dataset.bank, cat: fd.cat, lvl: fd.lvl, lang}));
     } catch (c) { f.querySelector(".fmsg").textContent = errText(c); btn.disabled = false; }
   });
+  try { const o = (await api("open")).exam;
+    if (o && $("#resume")) { const done = loadAns(o).filter(x => x !== null).length;
+      $("#resume").innerHTML = '<div class="msg warn">' + t("resumeT") + " " + esc(o.bank) + (o.cat ? " · " + esc(o.cat) : "") + " (" + fmt(t("answered"), done, o.questions.length) + '). <button class="btn primary" id="resumeB" style="margin-left:8px">' + t("resumeB") + "</button></div>";
+      $("#resumeB").onclick = () => openExam(o); } } catch (e) {}
   if (want) { const f = document.querySelector('form.bank[data-bank="' + CSS.escape(want) + '"]'); if (f) f.scrollIntoView({behavior: "smooth"}); }
 }
+function ansKey(id) { return "mp_ans_" + id; }
+function loadAns(o) { let a = null; try { a = JSON.parse(localStorage.getItem(ansKey(o.attempt)) || "null"); } catch (e) {}
+  return Array.isArray(a) && a.length === o.questions.length ? a : o.questions.map(() => null); }
+function saveAns() { try { localStorage.setItem(ansKey(S.exam.id), JSON.stringify(S.exam.ans)); } catch (e) {} }
+function openExam(o) { S.exam = {id: o.attempt, qs: o.questions, ans: loadAns(o), warned: false}; S.view = "exam"; render(); }
 async function loadHistory() {
   let rows; try { rows = (await api("history")).attempts; } catch (c) { $("#hist").textContent = errText(c); return; }
   if (!rows.length) { $("#hist").innerHTML = '<p class="minor">' + t("histNone") + "</p>"; return; }
@@ -213,18 +221,19 @@ async function openAttempt(id) {
 // ---------- Examen ----------
 function renderExam() {
   const E = S.exam, n = E.qs.length;
-  app('<p class="eyebrow">' + esc(t("examsTitle")) + "</p><h2>" + fmt(t("answered"), E.ans.filter(x => x !== null).length, n) + '</h2><form id="exam">' +
-    E.qs.map((q, i) => '<fieldset class="exam-q" style="border:0;padding:22px 0;margin:0"><p class="qn">' + fmt(t("qOf"), i + 1, n) + " · " + esc(q.cat) + "</p><legend class='sr'>" + esc(q.q) + "</legend><h3>" + esc(q.q) + "</h3>" +
+  app('<p class="eyebrow">' + esc(t("examsTitle")) + "</p><h2>" + fmt(t("answered"), E.ans.filter(x => x !== null).length, n) + '</h2><p class="minor">' + t("autosave") + '</p><form id="exam">' +
+    E.qs.map((q, i) => '<fieldset class="exam-q" id="eq' + i + '" style="border:0;padding:22px 0;margin:0"><p class="qn">' + fmt(t("qOf"), i + 1, n) + " · " + esc(q.cat) + "</p><legend class='sr'>" + esc(q.q) + "</legend><h3>" + esc(q.q) + "</h3>" +
       q.o.map((o, k) => '<label class="answer"><input type="radio" name="q' + i + '" value="' + k + '"' + (E.ans[i] === k ? " checked" : "") + "><span>" + esc(o) + "</span></label>").join("") + "</fieldset>").join("") +
-    '<div class="sticky-bar"><span id="cnt" class="minor" style="margin:0"></span><button class="btn primary" id="send">' + t("submit") + '</button></div><p id="emsg" class="msg err hidden" role="alert"></p></form>');
+    '<div class="sticky-bar"><span id="cnt" class="minor" style="margin:0"></span><button type="button" class="btn" id="nextBlank">' + t("nextBlank") + '</button><button class="btn primary" id="send">' + t("submit") + '</button></div><p id="emsg" class="msg err hidden" role="alert"></p></form>');
   const upd = () => { $("#cnt").textContent = fmt(t("answered"), E.ans.filter(x => x !== null).length, n); };
   upd();
-  $("#exam").onchange = e => { const m = /^q(\d+)$/.exec(e.target.name); if (m) { E.ans[+m[1]] = +e.target.value; upd(); } };
+  $("#exam").onchange = e => { const m = /^q(\d+)$/.exec(e.target.name); if (m) { E.ans[+m[1]] = +e.target.value; upd(); saveAns(); } };
+  $("#nextBlank").onclick = () => { const i = E.ans.indexOf(null); if (i >= 0) $("#eq" + i).scrollIntoView({behavior: "smooth", block: "center"}); };
   $("#exam").onsubmit = async e => {
     e.preventDefault();
     if (E.ans.includes(null) && !E.warned) { E.warned = true; $("#emsg").textContent = t("confirmBlank"); $("#emsg").classList.remove("hidden"); return; }
     $("#send").disabled = true;
-    try { S.review = await api("submit", {attempt: E.id, answers: E.ans}); S.exam = null; S.view = "review"; S.onlyWrong = false; render(); }
+    try { S.review = await api("submit", {attempt: E.id, answers: E.ans}); try { localStorage.removeItem(ansKey(E.id)); } catch (e) {} S.exam = null; S.view = "review"; S.onlyWrong = false; render(); }
     catch (c) { $("#emsg").textContent = errText(c); $("#emsg").classList.remove("hidden"); $("#send").disabled = false; }
   };
 }
@@ -235,7 +244,7 @@ function renderReview() {
   const list = R.questions.map((q, i) => [q, i]).filter(([q]) => !S.onlyWrong || !q.ok);
   app('<button class="linkbtn" id="back">← ' + t("back") + '</button><p class="eyebrow" style="margin-top:20px">' + esc(R.bank) + (R.cat ? " · " + esc(R.cat) : "") + "</p>" +
     '<div class="card"><p class="minor" style="margin:0">' + t("yourScore") + '</p><div class="score">' + R.score + " / " + R.total + ' <small style="font-size:28px">(' + pct + " %)</small></div>" +
-    '<p class="minor">' + t("target") + " <b>" + (pct >= 70 ? t("reached") : t("notReached")) + '</b></p><p class="minor">' + (R.locked ? t("lockedReview") + "</p><p class=\"minor\">" : "") + (R.mailed ? t("mailed") + " <b>" + esc(R.email) + "</b>." : t("notMailed")) + "</p>" + (R.version ? '<p class="minor">' + t("version") + ": " + esc(R.version) + "</p>" : "") + (R.locked ? "" : '<button class="btn" id="filter">' + (S.onlyWrong ? t("showAll") : t("onlyWrong")) + "</button>") + "</div>" +
+    '<p class="minor">' + t("target") + " <b>" + (pct >= 70 ? t("reached") : t("notReached")) + '</b></p><p class="minor">' + (R.locked ? t("lockedReview") + "</p><p class=\"minor\">" : "") + (R.mailed ? t("mailed") + " <b>" + esc(R.email) + "</b>." : t("notMailed")) + "</p>" + (R.version ? '<p class="minor">' + (R.reviewer ? t("reviewed") + ": " + esc(R.reviewer) + " · " : "") + t("version") + ": " + fdate(R.version) + "</p>" : "") + (R.locked ? "" : '<button class="btn" id="filter">' + (S.onlyWrong ? t("showAll") : t("onlyWrong")) + "</button>") + "</div>" +
     list.map(([q, i]) => '<div class="exam-q"><p class="qn">' + fmt(t("qOf"), i + 1, R.total) + "</p><h3>" + esc(q.q) + "</h3>" +
       q.o.map((o, k) => '<div class="answer' + (k === q.correct ? " right" : (k === q.answer ? " wrong" : "")) + '"><span>' + (k === q.correct ? "✓ " : (k === q.answer ? "✗ " : "")) + esc(o) + "</span></div>").join("") +
       (q.answer === null ? '<p class="minor">' + t("blank") + "</p>" : "") +

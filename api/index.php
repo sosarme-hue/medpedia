@@ -154,8 +154,9 @@ case 'catalog':
     foreach (banks() as $b) {
         $cats = [];
         foreach ($b['cats'] as $k => $names) $cats[$k] = ['name' => $names, 'est' => 0, 'pro' => 0];
-        foreach ($b['questions'] as $qq) $cats[$qq['cat']][$qq['lvl']]++;
-        $list[] = ['id' => $b['id'], 'name' => $b['name'], 'site' => $b['site'], 'total' => count($b['questions']), 'cats' => $cats];
+        foreach ($b['questions'] as $qq) if (empty($qq['retired'])) $cats[$qq['cat']][$qq['lvl']]++;
+        $list[] = ['id' => $b['id'], 'name' => $b['name'], 'site' => $b['site'], 'total' => count(array_filter($b['questions'], fn($x) => empty($x['retired']))),
+            'cats' => $cats, 'version' => $b['version'] ?? '', 'reviewer' => $b['reviewer'] ?? ''];
     }
     out(['banks' => $list]);
 
@@ -168,21 +169,24 @@ case 'start':
     $cat = (string)($in['cat'] ?? 'all'); $lvl = (string)($in['lvl'] ?? 'all');
     if ($cat !== 'all' && !isset($b['cats'][$cat])) fail('cat');
     if (!in_array($lvl, ['all', 'est', 'pro'], true)) fail('lvl');
-    $n = max(5, min(100, (int)($in['n'] ?? 10)));
+    $n = EXAM_SIZE;
     $lang = lang_of($in['lang'] ?? $u['lang']);
     $pool = array_values(array_filter($b['questions'], fn($x) => empty($x['retired']) && ($cat === 'all' || $x['cat'] === $cat) && ($lvl === 'all' || $x['lvl'] === $lvl)));
     if (!$pool) fail('empty');
     shuffle($pool);
     $pool = array_slice($pool, 0, $n);
-    $items = []; $qs = [];
-    foreach ($pool as $x) {
-        $perm = [0, 1, 2, 3]; shuffle($perm);
-        $items[] = [$x['id'], $perm];
-        $qs[] = ['q' => $x[$lang]['q'], 'o' => array_map(fn($i) => $x[$lang]['o'][$i], $perm), 'cat' => $b['cats'][$x['cat']][$lang === 'es' ? 0 : 1]];
-    }
+    $items = [];
+    foreach ($pool as $x) { $perm = [0, 1, 2, 3]; shuffle($perm); $items[] = [$x['id'], $perm]; }
     q('INSERT INTO attempts (user_id, bank, version, cat, lvl, lang, items, total, started_at) VALUES (?,?,?,?,?,?,?,?,?)',
         [$u['id'], $b['id'], (string)($b['version'] ?? ''), $cat, $lvl, $lang, json_encode($items), count($items), now()]);
-    out(['attempt' => (int)db()->lastInsertId(), 'questions' => $qs]);
+    $at = one('SELECT * FROM attempts WHERE id = ?', [(int)db()->lastInsertId()]);
+    out(open_exam($at));
+
+case 'open': // examen empezado y sin terminar (últimos 7 días), para continuarlo
+    $u = require_user();
+    $at = one('SELECT * FROM attempts WHERE user_id = ? AND finished_at IS NULL AND started_at > ? ORDER BY id DESC LIMIT 1',
+        [$u['id'], gmdate('Y-m-d H:i:s', time() - 7 * 86400)]);
+    out(['exam' => ($at && has_access($u)) ? open_exam($at) : null]);
 
 case 'submit':
     if (!$post) fail('method', 405);
@@ -233,6 +237,18 @@ default:
     fail('unknown', 404);
 }
 
+// Preguntas de un intento sin las respuestas correctas (las opciones van en el orden barajado del intento).
+function open_exam(array $at): array {
+    $b = banks()[$at['bank']]; $L = $at['lang']; $li = $L === 'en' ? 1 : 0;
+    $qs = [];
+    foreach (json_decode($at['items'], true) as [$qid, $perm]) {
+        $x = $b['byId'][$qid];
+        $qs[] = ['q' => $x[$L]['q'], 'o' => array_map(fn($i) => $x[$L]['o'][$i], $perm), 'cat' => $b['cats'][$x['cat']][$li]];
+    }
+    return ['attempt' => (int)$at['id'], 'bank' => $b['name'][$li], 'cat' => $at['cat'] === 'all' ? null : $b['cats'][$at['cat']][$li],
+        'started_at' => $at['started_at'], 'questions' => $qs];
+}
+
 // Corrección completa de un intento terminado (solo para su dueño).
 function review(array $at, array $u): array {
     $b = banks()[$at['bank']];
@@ -255,7 +271,7 @@ function review(array $at, array $u): array {
     }
     $li = $L === 'en' ? 1 : 0;
     return ['attempt' => (int)$at['id'], 'bank' => $b['name'][$li], 'cat' => $at['cat'] === 'all' ? null : $b['cats'][$at['cat']][$li],
-        'lvl' => $at['lvl'], 'lang' => $L, 'version' => $at['version'] ?? '', 'score' => (int)$at['score'], 'total' => (int)$at['total'],
+        'lvl' => $at['lvl'], 'lang' => $L, 'version' => $at['version'] ?? '', 'reviewer' => $b['reviewer'] ?? '', 'score' => (int)$at['score'], 'total' => (int)$at['total'],
         'finished_at' => $at['finished_at'], 'mailed' => (bool)$at['mailed_at'], 'email' => $u['email'], 'questions' => $qs];
 }
 
@@ -265,9 +281,10 @@ function mail_result(array $r, array $u): bool {
     $scope = $r['bank'] . ($r['cat'] ? ' · ' . $r['cat'] : '');
     $lvlName = ['all' => $es ? 'Todos los niveles' : 'All levels', 'est' => $es ? 'Estudiantes' : 'Students', 'pro' => $es ? 'Profesionales' : 'Professionals'][$r['lvl']] ?? '';
     $title = $es ? "Tu resultado: {$r['score']} de {$r['total']} ($pct %)" : "Your result: {$r['score']} out of {$r['total']} ($pct%)";
-    $goal = $es ? ('Objetivo orientativo: 7 de 10 (70 %). ' . ($pct >= 70 ? 'Objetivo alcanzado.' : 'Aún por debajo del objetivo.'))
-                : ('Learning target: 7 out of 10 (70%). ' . ($pct >= 70 ? 'Target reached.' : 'Still below target.'));
-    $html = '<p style="font:15px system-ui,sans-serif">' . h($scope) . ' · ' . h($lvlName) . '</p><p style="font:14px system-ui,sans-serif;color:#506970">' . h($goal) . '</p>';
+    $goal = $es ? ('Objetivo orientativo: ' . TARGET_PCT . ' % de aciertos. ' . ($pct >= TARGET_PCT ? 'Objetivo alcanzado.' : 'Aún por debajo del objetivo.'))
+                : ('Learning target: ' . TARGET_PCT . '% correct. ' . ($pct >= TARGET_PCT ? 'Target reached.' : 'Still below target.'));
+    $rev = $r['reviewer'] ? ($es ? 'Revisión: ' : 'Reviewed by: ') . $r['reviewer'] . ' · ' . $r['version'] : '';
+    $html = '<p style="font:15px system-ui,sans-serif">' . h($scope) . ' · ' . h($lvlName) . ($rev ? '<br><span style="font-size:13px;color:#506970">' . h($rev) . '</span>' : '') . '</p><p style="font:14px system-ui,sans-serif;color:#506970">' . h($goal) . '</p>';
     $text = "$title\n$scope · $lvlName\n$goal\n\n";
     $wrong = array_filter($r['questions'], fn($x) => !$x['ok']);
     if ($wrong) {

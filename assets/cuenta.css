@@ -44,3 +44,6 @@ table.hist td,table.hist th{text-align:left;padding:9px 6px;border-bottom:1px so
 table.hist th{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
 @media(max-width:860px){.acc-grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}.acc-nav a{display:none}.acc-nav{margin-left:auto}}
 @media(max-width:760px){.acc-nav{position:static;display:flex;padding:0;border:0;background:none;width:auto}.brand small{display:none}.bar{gap:12px}}
+.sticky-bar #cnt{margin-right:auto!important}
+@media(max-width:600px){.sticky-bar{flex-wrap:wrap}.sticky-bar .btn{flex:1;padding:10px}}
+.footer-links a{color:#c5e5d8;font-size:12px}

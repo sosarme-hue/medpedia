@@ -17,7 +17,7 @@ Portal de las enciclopedias médicas «pedia» con suscripción anual (45 €, p
   'site' => 'https://medpedia.net',
   'db' => ['dsn' => 'mysql:host=localhost;dbname=...;charset=utf8mb4', 'user' => '...', 'pass' => '...'],
   'stripe' => ['secret' => 'sk_live_...', 'webhook_secret' => 'whsec_...', 'price' => 'price_...', 'amount' => 4500],
-  'mail_from' => 'examenes@medpedia.net', 'mail_name' => 'Medpedia',
+  'mail_from' => 'info@medpedia.net', 'mail_name' => 'Medpedia',
   'free_emails' => [],   // correos con acceso sin pago (pruebas)
 ];
 ```

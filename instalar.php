@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     usleep(400000);
     if (!ok_key($key, $cfg)) { http_response_code(403); $msg = 'Clave incorrecta.'; }
     else try {
-        $c = $cfg ?: ['site' => 'https://medpedia.net', 'mail_from' => 'examenes@medpedia.net', 'mail_name' => 'Medpedia', 'free_emails' => [],
+        $c = $cfg ?: ['site' => 'https://medpedia.net', 'mail_from' => 'info@medpedia.net', 'mail_name' => 'Medpedia', 'free_emails' => [],
                       'stripe' => ['secret' => '', 'webhook_secret' => '', 'price' => '', 'amount' => 4500]];
         if (!empty($_POST['db_name'])) {
             $c['db'] = ['dsn' => 'mysql:host=localhost;dbname=' . preg_replace('/[^A-Za-z0-9_]/', '', $_POST['db_name']) . ';charset=utf8mb4',
