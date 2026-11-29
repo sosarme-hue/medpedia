@@ -1,0 +1,42 @@
+{
+ "fisiologia": [
+  "El pulmón: anatomía y fisiología",
+  "The lungs: anatomy and physiology"
+ ],
+ "diagnostico": [
+  "Pruebas diagnósticas",
+  "Diagnostic tests"
+ ],
+ "obstructivas": [
+  "Asma, EPOC y bronquiectasias",
+  "Asthma, COPD and bronchiectasis"
+ ],
+ "infecciones": [
+  "Infecciones respiratorias",
+  "Respiratory infections"
+ ],
+ "intersticiales": [
+  "Enfermedades intersticiales y laborales",
+  "Interstitial and occupational lung disease"
+ ],
+ "vascular": [
+  "Circulación pulmonar y pleura",
+  "Pulmonary circulation and pleura"
+ ],
+ "cancer": [
+  "Cáncer de pulmón y tumores torácicos",
+  "Lung cancer and chest tumours"
+ ],
+ "sueno": [
+  "Sueño, insuficiencia respiratoria y críticos",
+  "Sleep, respiratory failure and critical care"
+ ],
+ "tabaco": [
+  "Tabaco y salud pulmonar",
+  "Smoking and lung health"
+ ],
+ "historia": [
+  "Historia y personajes",
+  "History and people"
+ ]
+}
