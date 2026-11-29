@@ -1,3 +1,6 @@
 .DS_Store
 medpedia-config.php
 __pycache__/
+privado/banco/
+privado/pdf/
+datos/

@@ -155,19 +155,29 @@ function mail_layout(string $title, string $inner): string {
 function site_url(string $path = ''): string { return rtrim(cfg('site'), '/') . '/' . ltrim($path, '/'); }
 
 // ---------- Bancos de preguntas ----------
+// Los bancos (con las respuestas) y los PDF viven en un repositorio privado aparte, clonado en public_html/datos/
+// (carpeta con .htaccess que deniega el acceso web). Si no existe, se usan privado/banco y privado/pdf (desarrollo).
+function data_dir(): string {
+    $d = dirname(__DIR__) . '/datos/medpedia';
+    return is_dir($d . '/banco') ? $d : __DIR__;
+}
 function banks(): array {
     static $b = null;
     if ($b === null) {
         $b = [];
-        foreach (glob(__DIR__ . '/banco/*.json') as $f) {
+        foreach (glob(data_dir() . '/banco/*.json') as $f) {
             $d = json_decode(file_get_contents($f), true);
             $byId = [];
             foreach ($d['questions'] as $qq) $byId[$qq['id']] = $qq;
             $d['byId'] = $byId;
+            // Varios exámenes completos por especialidad: <esp>.json es el examen 1 y <esp>-lN.json el examen N.
+            $d['spec'] = $d['spec'] ?? preg_replace('/-l\d+$/', '', $d['id']);
+            $d['lot'] = (int)($d['lot'] ?? (preg_match('/-l(\d+)$/', $d['id'], $m) ? $m[1] : 1));
             $b[$d['id']] = $d;
         }
         ksort($b);
     }
     return $b;
 }
+function pdf_path(string $bank, string $kind, string $lang): string { return data_dir() . '/pdf/' . $bank . '-' . $kind . '-' . $lang . '.pdf'; }
 function lang_of($l): string { return $l === 'en' ? 'en' : 'es'; }

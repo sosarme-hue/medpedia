@@ -19,7 +19,7 @@ es: {brandline:"MEDICINA CONECTADA",home:"Inicio",specialties:"Especialidades",l
  subExtend:"Ampliar 12 meses",subTerms:"Acepto las <a href=\"/condiciones/\" target=\"_blank\" style=\"color:var(--gold)\">condiciones de contratación</a>: pago único de 45 € (impuestos incluidos) por 12 meses de acceso, sin renovación automática.",immediate:"Quiero acceder de inmediato y acepto que, una vez empezado el acceso, pierdo el derecho de desistimiento de 14 días (contenido digital).",receipts:"Pagos",receiptLine:"%1 · 45 € · acceso hasta el %2",target:"Objetivo orientativo: 70 % de aciertos.",examSize:"Cada examen tiene 200 preguntas tipo test con 4 opciones. Si el bloque elegido tiene menos, entran todas las disponibles.",resumeT:"Tienes un examen sin terminar:",resumeB:"Continuar examen",nextBlank:"Ir a la siguiente sin responder",autosave:"Tus respuestas se guardan en este navegador mientras haces el examen.",reached:"Objetivo alcanzado.",notReached:"Aún por debajo del objetivo: repasa las fichas de las preguntas falladas.",lockedReview:"Tu suscripción ha caducado. Se conserva tu nota, pero las preguntas y explicaciones son para suscriptores. Renueva para volver a verlas.",version:"Versión del banco",reviewed:"Revisión",
  pay:"Suscribirme por 45 € al año",payVerify:"Confirma tu correo antes de pagar.",payOff:"El pago todavía no está activado en el servidor.",preparing:"Preparando el pago…",
  payOk:"Pago recibido. Estamos activando tu acceso…",payActive:"¡Listo! Tu acceso está activo.",payWait:"Stripe aún no ha confirmado el pago. Si has pagado, se activará en unos minutos; recarga la página.",payCancel:"Has cancelado el pago. No se ha cobrado nada.",
- examsTitle:"Exámenes",examsLead:"Elige especialidad y, si quieres, un bloque. Al terminar verás la corrección y te llegará el resultado por correo.",
+ examsTitle:"Exámenes",lotsLine:"%1 de %2 exámenes completos disponibles",examN:"Examen %1",whichExam:"Examen",soon:"en preparación",pdfT:"Descargar en PDF:",pdfExam:"examen completo",pdfAns:"respuestas",examsLead:"Cada especialidad tiene hasta 5 exámenes completos de 200 preguntas. Elige especialidad, examen y, si quieres, un bloque. También puedes descargar cada examen y sus respuestas en PDF. Al terminar verás la corrección y te llegará el resultado por correo.",
  block:"Bloque",allBlocks:"Todos los bloques",level:"Nivel",allLevels:"Todos los niveles",est:"Estudiantes",pro:"Profesionales",count:"Preguntas",questions:"preguntas",
  start:"Empezar examen",locked:"Los exámenes son para suscriptores.",lockedSub:"Suscríbete por 45 € al año",
  histTitle:"Tus resultados",histNone:"Todavía no has hecho ningún examen.",date:"Fecha",exam:"Examen",result:"Resultado",see:"Ver",
@@ -46,7 +46,7 @@ en: {brandline:"CONNECTED MEDICINE",home:"Home",specialties:"Specialties",logout
  subExtend:"Extend by 12 months",subTerms:"I accept the <a href=\"/condiciones/\" target=\"_blank\" style=\"color:var(--gold)\">purchase terms</a>: a single €45 payment (taxes included) for 12 months of access, with no automatic renewal.",immediate:"I want immediate access and accept that, once access begins, I lose the 14-day right of withdrawal (digital content).",receipts:"Payments",receiptLine:"%1 · €45 · access until %2",target:"Learning target: 70% correct.",examSize:"Each exam has 200 multiple-choice questions with 4 options. If the chosen block has fewer, all available questions are included.",resumeT:"You have an unfinished exam:",resumeB:"Resume exam",nextBlank:"Go to next unanswered",autosave:"Your answers are saved in this browser while you take the exam.",reached:"Target reached.",notReached:"Still below target: review the articles for the questions you missed.",lockedReview:"Your membership has expired. Your score is kept, but questions and explanations are for members. Renew to see them again.",version:"Question bank version",reviewed:"Reviewed by",
  pay:"Subscribe for €45 a year",payVerify:"Confirm your email before paying.",payOff:"Payment is not enabled on the server yet.",preparing:"Preparing payment…",
  payOk:"Payment received. Activating your access…",payActive:"Done! Your access is active.",payWait:"Stripe has not confirmed the payment yet. If you paid, it will activate within minutes; reload the page.",payCancel:"You cancelled the payment. Nothing was charged.",
- examsTitle:"Exams",examsLead:"Choose a specialty and, if you like, a block. When you finish you will see the review and receive your result by email.",
+ examsTitle:"Exams",lotsLine:"%1 of %2 full exams available",examN:"Exam %1",whichExam:"Exam",soon:"coming soon",pdfT:"Download as PDF:",pdfExam:"full exam",pdfAns:"answers",examsLead:"Each specialty has up to 5 full 200-question exams. Choose a specialty, an exam and, if you like, a block. You can also download each exam and its answers as PDF. When you finish you will see the review and receive your result by email.",
  block:"Block",allBlocks:"All blocks",level:"Level",allLevels:"All levels",est:"Students",pro:"Professionals",count:"Questions",questions:"questions",
  start:"Start exam",locked:"Exams are for members.",lockedSub:"Join for €45 a year",
  histTitle:"Your results",histNone:"You have not taken any exams yet.",date:"Date",exam:"Exam",result:"Result",see:"View",
@@ -62,6 +62,7 @@ let lang = "es";
 try { lang = localStorage.getItem("mp_lang") || ((navigator.language || "").slice(0, 2) === "en" ? "en" : "es"); } catch (e) {}
 const params = new URLSearchParams(location.search);
 if (params.get("lang") === "en" || params.get("lang") === "es") lang = params.get("lang");
+const LOTS = 5; // exámenes completos previstos por especialidad
 let S = {csrf: "", user: null, checkout: false, catalog: null, flash: null, view: "home", exam: null, review: null, tab: params.get("comprar") ? "register" : "login"};
 
 const $ = s => document.querySelector(s);
@@ -176,23 +177,35 @@ async function checkout() {
 async function loadCatalog() {
   try { if (!S.catalog) S.catalog = (await api("catalog")).banks; } catch (c) { $("#catalog").textContent = errText(c); return; }
   const li = lang === "es" ? 0 : 1, u = S.user, want = params.get("banco");
+  // Una tarjeta por especialidad, con sus exámenes completos (examen 1 = banco base, examen N = <esp>-lN).
+  const specs = [];
+  S.catalog.forEach(b => { let g = specs.find(x => x.spec === b.spec); if (!g) specs.push(g = {spec: b.spec, lots: []}); g.lots.push(b); });
+  specs.forEach(g => g.lots.sort((a, b) => a.lot - b.lot));
+  const lotsLine = g => fmt(t("lotsLine"), g.lots.length, Math.max(LOTS, g.lots.length));
   if (!u.access) {
-    $("#catalog").innerHTML = S.catalog.map(b => '<div class="bank"><h3>' + esc(b.name[li]) + '</h3><p class="minor" style="margin:0">' + b.total + " " + t("questions") + "</p></div>").join("") +
+    $("#catalog").innerHTML = specs.map(g => '<div class="bank"><h3>' + esc(g.lots[0].name[li]) + '</h3><p class="minor" style="margin:0">' + lotsLine(g) + "</p></div>").join("") +
       '<div class="msg warn">' + t("locked") + ' <a href="#sub" id="golock">' + t("lockedSub") + "</a></div>";
     return;
   }
-  $("#catalog").innerHTML = '<div id="resume"></div><p class="minor" style="margin:0 0 14px">' + t("examSize") + "</p>" + S.catalog.map(b => {
-    const cats = Object.entries(b.cats);
-    return '<form class="bank" data-bank="' + esc(b.id) + '"><h3>' + esc(b.name[li]) + '</h3><p class="minor" style="margin:0 0 14px">' + b.total + " " + t("questions") + (b.reviewer ? " · " + t("reviewed") + ": " + esc(b.reviewer) + " (" + fdate(b.version) + ")" : "") + ' · <a href="' + esc(b.site) + '" target="_blank" rel="noopener">' + esc(b.site.replace("https://", "")) + "</a></p>" +
-      '<div class="row" style="grid-template-columns:1fr"><label class="field">' + t("block") + '<select name="cat"><option value="all">' + t("allBlocks") + "</option>" + cats.map(([k, c]) => '<option value="' + esc(k) + '">' + esc(c.name[li]) + " (" + (c.est + c.pro) + ")</option>").join("") + "</select></label>" +
+  const pdfLinks = b => b.pdf ? '<p class="minor pdfs" style="margin:12px 0 0">' + t("pdfT") + ' <a href="/api/?a=pdf&bank=' + encodeURIComponent(b.id) + '&kind=examen&lang=' + lang + '">' + t("pdfExam") + '</a> · <a href="/api/?a=pdf&bank=' + encodeURIComponent(b.id) + '&kind=respuestas&lang=' + lang + '">' + t("pdfAns") + "</a></p>" : "";
+  const meta = b => b.total + " " + t("questions") + (b.reviewer ? " · " + t("reviewed") + ": " + esc(b.reviewer) + " (" + fdate(b.version) + ")" : "");
+  $("#catalog").innerHTML = '<div id="resume"></div><p class="minor" style="margin:0 0 14px">' + t("examSize") + "</p>" + specs.map(g => {
+    const b = g.lots[0], cats = Object.entries(b.cats);
+    const lotOpts = Array.from({length: Math.max(LOTS, g.lots.length)}, (_, i) => { const l = g.lots[i]; return '<option value="' + (l ? esc(l.id) : "") + '"' + (l ? "" : " disabled") + ">" + fmt(t("examN"), i + 1) + (l ? " · " + l.total + " " + t("questions") : " · " + t("soon")) + "</option>"; }).join("");
+    return '<form class="bank" data-bank="' + esc(b.id) + '"><h3>' + esc(b.name[li]) + '</h3><p class="minor" style="margin:0 0 6px"><b>' + lotsLine(g) + '</b> · <a href="' + esc(b.site) + '" target="_blank" rel="noopener">' + esc(b.site.replace("https://", "")) + '</a></p><p class="minor meta" style="margin:0 0 14px">' + meta(b) + "</p>" +
+      '<div class="row" style="grid-template-columns:1fr 1fr"><label class="field">' + t("whichExam") + '<select name="lot">' + lotOpts + '</select></label><label class="field">' + t("block") + '<select name="cat"><option value="all">' + t("allBlocks") + "</option>" + cats.map(([k, c]) => '<option value="' + esc(k) + '">' + esc(c.name[li]) + "</option>").join("") + "</select></label>" +
       "</div>" +
-      '<button class="btn primary">' + t("start") + '</button><p class="minor fmsg" role="alert"></p></form>';
+      '<button class="btn primary">' + t("start") + '</button><p class="minor fmsg" role="alert"></p><div class="pdfbox">' + pdfLinks(b) + "</div></form>";
   }).join("");
-  document.querySelectorAll("form.bank").forEach(f => f.onsubmit = async e => {
-    e.preventDefault(); const btn = f.querySelector("button"); btn.disabled = true;
-    const fd = Object.fromEntries(new FormData(f));
-    try { openExam(await api("start", {bank: f.dataset.bank, cat: fd.cat, lvl: "all", lang}));
-    } catch (c) { f.querySelector(".fmsg").textContent = errText(c); btn.disabled = false; }
+  document.querySelectorAll("form.bank").forEach(f => {
+    const sel = f.querySelector("select[name=lot]");
+    sel.onchange = () => { const b = S.catalog.find(x => x.id === sel.value); if (!b) return; f.dataset.bank = b.id; f.querySelector(".meta").innerHTML = meta(b); f.querySelector(".pdfbox").innerHTML = pdfLinks(b); };
+    f.onsubmit = async e => {
+      e.preventDefault(); const btn = f.querySelector("button"); btn.disabled = true;
+      const fd = Object.fromEntries(new FormData(f));
+      try { openExam(await api("start", {bank: f.dataset.bank, cat: fd.cat, lvl: "all", lang}));
+      } catch (c) { f.querySelector(".fmsg").textContent = errText(c); btn.disabled = false; }
+    };
   });
   try { const o = (await api("open")).exam;
     if (o && $("#resume")) { const done = loadAns(o).filter(x => x !== null).length;

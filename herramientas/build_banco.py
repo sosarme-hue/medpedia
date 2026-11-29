@@ -43,6 +43,18 @@ for q in qs:
     if q["id"] in retired: q["retired"] = True
 for qid, q in kept.items():  # una pregunta que desaparece del origen queda retirada, no borrada
     if qid not in ids: q["retired"] = True; qs.append(q)
-json.dump({"id": sid, "version": version, "reviewer": reviewer, "name": name.split("|"), "site": dom, "cats": cats, "questions": qs},
+lotm = re.match(r"^(.+)-l(\d+)$", sid)  # examen N de la especialidad: <esp>-lN (el examen 1 es <esp>)
+extra = {"spec": lotm.group(1), "lot": int(lotm.group(2))} if lotm else {"spec": sid, "lot": 1}
+# Ninguna pregunta puede repetirse entre los exámenes de una misma especialidad.
+import glob
+for f in glob.glob(os.path.join(os.path.dirname(os.path.abspath(out)), "*.json")):
+    if os.path.abspath(f) == os.path.abspath(out): continue
+    o = json.load(open(f, encoding="utf-8"))
+    if not isinstance(o, dict) or "questions" not in o or "id" not in o: continue  # p. ej. cats-*.json
+    if o.get("spec", re.sub(r"-l\d+$", "", o["id"])) != extra["spec"]: continue
+    seen = {re.sub(r"\W+", " ", q["es"]["q"].lower()).strip() for q in o["questions"]}
+    dup = [q["es"]["q"] for q in qs if re.sub(r"\W+", " ", q["es"]["q"].lower()).strip() in seen]
+    assert not dup, "preguntas repetidas con %s: %s" % (o["id"], dup[:5])
+json.dump({"id": sid, **extra, "version": version, "reviewer": reviewer, "name": name.split("|"), "site": dom, "cats": cats, "questions": qs},
           open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
 print(out, len(qs))
