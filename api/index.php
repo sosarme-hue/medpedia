@@ -166,7 +166,7 @@ case 'start':
     if (!has_access($u)) fail('access', 402);
     $b = banks()[$in['bank'] ?? ''] ?? null;
     if (!$b) fail('bank');
-    $cat = (string)($in['cat'] ?? 'all'); $lvl = (string)($in['lvl'] ?? 'all');
+    $cat = (string)($in['cat'] ?? 'all'); $lvl = 'all'; // un único nivel para todos los suscriptores
     if ($cat !== 'all' && !isset($b['cats'][$cat])) fail('cat');
     if (!in_array($lvl, ['all', 'est', 'pro'], true)) fail('lvl');
     $n = EXAM_SIZE;
@@ -279,13 +279,12 @@ function mail_result(array $r, array $u): bool {
     $es = $r['lang'] !== 'en';
     $pct = $r['total'] ? round(100 * $r['score'] / $r['total']) : 0;
     $scope = $r['bank'] . ($r['cat'] ? ' · ' . $r['cat'] : '');
-    $lvlName = ['all' => $es ? 'Todos los niveles' : 'All levels', 'est' => $es ? 'Estudiantes' : 'Students', 'pro' => $es ? 'Profesionales' : 'Professionals'][$r['lvl']] ?? '';
     $title = $es ? "Tu resultado: {$r['score']} de {$r['total']} ($pct %)" : "Your result: {$r['score']} out of {$r['total']} ($pct%)";
     $goal = $es ? ('Objetivo orientativo: ' . TARGET_PCT . ' % de aciertos. ' . ($pct >= TARGET_PCT ? 'Objetivo alcanzado.' : 'Aún por debajo del objetivo.'))
                 : ('Learning target: ' . TARGET_PCT . '% correct. ' . ($pct >= TARGET_PCT ? 'Target reached.' : 'Still below target.'));
     $rev = $r['reviewer'] ? ($es ? 'Revisión: ' : 'Reviewed by: ') . $r['reviewer'] . ' · ' . $r['version'] : '';
-    $html = '<p style="font:15px system-ui,sans-serif">' . h($scope) . ' · ' . h($lvlName) . ($rev ? '<br><span style="font-size:13px;color:#506970">' . h($rev) . '</span>' : '') . '</p><p style="font:14px system-ui,sans-serif;color:#506970">' . h($goal) . '</p>';
-    $text = "$title\n$scope · $lvlName\n$goal\n\n";
+    $html = '<p style="font:15px system-ui,sans-serif">' . h($scope) . ($rev ? '<br><span style="font-size:13px;color:#506970">' . h($rev) . '</span>' : '') . '</p><p style="font:14px system-ui,sans-serif;color:#506970">' . h($goal) . '</p>';
+    $text = "$title\n$scope\n$goal\n\n";
     $wrong = array_filter($r['questions'], fn($x) => !$x['ok']);
     if ($wrong) {
         $html .= '<h2 style="font:600 17px Georgia,serif;margin:22px 0 8px">' . ($es ? 'Preguntas para repasar' : 'Questions to review') . '</h2>';
