@@ -2,3 +2,4 @@
 .specialty .examready{font-weight:700;margin-top:6px}
 .specialty a.examready{margin-top:10px;padding-top:0}
 .footer-links a{color:#c5e5d8;font-size:12px}
+.brand{padding-left:46px;background:url(/assets/simbolo.svg) left center/38px no-repeat}footer .brand{background-image:url(/assets/simbolo-claro.svg)}footer .brand span{color:#5fd1c1}@media(max-width:760px){.brand{padding-left:38px;background-size:31px}}
