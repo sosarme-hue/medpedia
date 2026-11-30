@@ -1,0 +1,12 @@
+{
+ "artritis": ["Artritis inflamatorias", "Inflammatory arthritis"],
+ "autoinmunidad": ["Autoinmunidad sistémica y enfermedades raras", "Systemic autoimmunity and rare diseases"],
+ "vasculitis": ["Vasculitis", "Vasculitis"],
+ "hueso-cristales": ["Cristales, hueso y metabolismo", "Crystals, bone and metabolism"],
+ "artrosis-dolor": ["Artrosis, columna, partes blandas y dolor", "Osteoarthritis, spine, soft tissue and pain"],
+ "infancia-organos": ["Infancia y órganos conectados", "Childhood and connected organs"],
+ "diagnostico": ["Síntomas, pruebas y escalas", "Symptoms, tests and scores"],
+ "tratamiento": ["Tratamientos, fármacos y guías", "Treatments, medicines and guidelines"],
+ "vivir": ["Vivir con una enfermedad reumática y novedades", "Living well and advances"],
+ "historia": ["Historia y personajes", "History and people"]
+}
