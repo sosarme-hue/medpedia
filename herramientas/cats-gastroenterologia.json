@@ -1,0 +1,12 @@
+{
+ "esofago": ["Esófago", "Oesophagus"],
+ "estomago": ["Estómago y duodeno", "Stomach and duodenum"],
+ "intestino": ["Intestino delgado", "Small bowel"],
+ "eii": ["Enfermedad inflamatoria intestinal", "Inflammatory bowel disease"],
+ "colon": ["Colon, recto y ano", "Colon, rectum and anus"],
+ "higado": ["Hígado", "Liver"],
+ "pancreas": ["Vesícula, vías biliares y páncreas", "Gallbladder, bile ducts and pancreas"],
+ "pruebas": ["Síntomas, pruebas y valores", "Symptoms, tests and values"],
+ "vivir": ["Nutrición, prevención y poblaciones especiales", "Nutrition, prevention and special populations"],
+ "historia": ["Anatomía, fisiología e historia", "Anatomy, physiology and history"]
+}
