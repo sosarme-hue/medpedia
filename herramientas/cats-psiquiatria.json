@@ -1,0 +1,10 @@
+{
+ "clinica": ["Evaluación y diagnóstico", "Assessment and diagnosis"],
+ "animo": ["Trastornos del ánimo", "Mood disorders"],
+ "ansiedad": ["Ansiedad, TOC y trauma", "Anxiety, OCD and trauma"],
+ "psicosis": ["Psicosis y esquizofrenia", "Psychosis and schizophrenia"],
+ "adicciones": ["Adicciones", "Addictions"],
+ "farmacos": ["Psicofármacos", "Psychotropic drugs"],
+ "otros": ["Alimentación, sueño, neurodesarrollo y personalidad", "Eating, sleep, neurodevelopment and personality"],
+ "urgencias": ["Urgencias, situaciones especiales y otros tratamientos", "Emergencies, special situations and other treatments"]
+}
