@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /cuenta/
+Disallow: /datos/
+Disallow: /privado/
+Disallow: /herramientas/
+Disallow: /instalar.php
+
+Sitemap: https://medpedia.net/sitemap.xml

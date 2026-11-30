@@ -59,7 +59,7 @@ en: {brandline:"CONNECTED MEDICINE",home:"Home",specialties:"Specialties",logout
   csrf:"Your session expired. Reload the page.",net:"No connection to the server. Please try again.",def:"Something went wrong. Please try again."}}
 };
 let lang = "es";
-try { lang = localStorage.getItem("mp_lang") || ((navigator.language || "").slice(0, 2) === "en" ? "en" : "es"); } catch (e) {}
+try { lang = localStorage.getItem("mp_lang") === "en" ? "en" : "es"; } catch (e) {} // mismo idioma que la portada; por defecto, castellano
 const params = new URLSearchParams(location.search);
 if (params.get("lang") === "en" || params.get("lang") === "es") lang = params.get("lang");
 const LOTS = 5; // exámenes completos previstos por especialidad
