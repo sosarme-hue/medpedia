@@ -116,3 +116,10 @@ dialog::backdrop{background:rgba(15,15,15,.55)}
 .msg.ok{background:var(--n-accent-soft);color:var(--n-accent-ink)}
 .msg.err{background:#fcedea;color:#b42d1b}
 .explain{background:var(--n-sunken);border-radius:10px}
+/* Logotipo más grande y legible */
+.brand{font:600 26px/1 var(--sans);letter-spacing:-.025em;padding:4px 0 4px 52px;display:inline-block;white-space:nowrap}
+.brand:before{width:42px;height:42px;margin-top:-21px;border-radius:10px;background:url(/assets/simbolo-nucleo.svg) center/cover no-repeat}
+.brand span{color:var(--n-accent)}
+footer .brand span{color:#8eb0ff}
+.brand small{font-size:10.5px;margin-top:5px}
+@media(max-width:760px){.brand{font-size:22px;padding-left:44px}.brand:before{width:36px;height:36px;margin-top:-18px;border-radius:9px}.brand small{font-size:9px;margin-top:4px}}
