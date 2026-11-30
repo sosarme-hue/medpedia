@@ -156,7 +156,7 @@ case 'catalog':
         foreach ($b['cats'] as $k => $names) $cats[$k] = ['name' => $names, 'est' => 0, 'pro' => 0];
         foreach ($b['questions'] as $qq) if (empty($qq['retired'])) $cats[$qq['cat']][$qq['lvl']]++;
         $list[] = ['id' => $b['id'], 'spec' => $b['spec'], 'lot' => $b['lot'], 'pdf' => is_file(pdf_path($b['id'], 'examen', 'es')), 'name' => $b['name'], 'site' => $b['site'], 'total' => count(array_filter($b['questions'], fn($x) => empty($x['retired']))),
-            'cats' => $cats, 'version' => $b['version'] ?? '', 'reviewer' => $b['reviewer'] ?? ''];
+            'cats' => $cats, 'langs' => $b['langs'] ?? ['es', 'en'], 'version' => $b['version'] ?? '', 'reviewer' => $b['reviewer'] ?? ''];
     }
     out(['banks' => $list]);
 
@@ -166,7 +166,7 @@ case 'pdf': // descarga del examen completo o de sus respuestas en PDF (solo sus
     $b = banks()[$_GET['bank'] ?? ''] ?? null;
     $kind = $_GET['kind'] ?? '';
     if (!$b || !in_array($kind, ['examen', 'respuestas'], true)) fail('bank');
-    $lang = lang_of($_GET['lang'] ?? $u['lang']);
+    $lang = bank_lang($b, $_GET['lang'] ?? $u['lang']);
     $f = pdf_path($b['id'], $kind, $lang);
     if (!is_file($f)) fail('pdf', 404);
     $name = 'medpedia-' . $b['spec'] . '-' . ($lang === 'en' ? 'exam' : 'examen') . $b['lot'] . ($kind === 'respuestas' ? ($lang === 'en' ? '-answers' : '-respuestas') : '') . '-' . $lang . '.pdf';
@@ -188,7 +188,7 @@ case 'start':
     if ($cat !== 'all' && !isset($b['cats'][$cat])) fail('cat');
     if (!in_array($lvl, ['all', 'est', 'pro'], true)) fail('lvl');
     $n = EXAM_SIZE;
-    $lang = lang_of($in['lang'] ?? $u['lang']);
+    $lang = bank_lang($b, $in['lang'] ?? $u['lang']);
     $pool = array_values(array_filter($b['questions'], fn($x) => empty($x['retired']) && ($cat === 'all' || $x['cat'] === $cat) && ($lvl === 'all' || $x['lvl'] === $lvl)));
     if (!$pool) fail('empty');
     shuffle($pool);
@@ -268,6 +268,12 @@ function open_exam(array $at): array {
 }
 
 // Corrección completa de un intento terminado (solo para su dueño).
+// Idioma del examen: el pedido, si el banco lo tiene; si no, el primero del banco (p. ej. Enfermería solo en castellano).
+function bank_lang(array $b, $want): string {
+    $l = lang_of($want); $have = $b['langs'] ?? ['es', 'en'];
+    return in_array($l, $have, true) ? $l : $have[0];
+}
+
 function review(array $at, array $u): array {
     $b = banks()[$at['bank']];
     $L = $at['lang'];

@@ -1,0 +1,13 @@
+{
+ "tecnicas": ["Técnicas y procedimientos", "Techniques and procedures"],
+ "urgencias": ["Urgencias y soporte vital", "Emergencies and life support"],
+ "seguridad": ["Seguridad del paciente y control de infecciones", "Patient safety and infection control"],
+ "farmacos": ["Fármacos", "Drugs"],
+ "escalas": ["Escalas y cálculos", "Scales and calculations"],
+ "proceso": ["Proceso enfermero", "Nursing process"],
+ "cronicos": ["Enfermedades crónicas", "Chronic diseases"],
+ "vacunas": ["Vacunas", "Vaccines"],
+ "etapas": ["Etapas de la vida", "Life stages"],
+ "comunidad": ["Comunitaria y cuidados en casa", "Community and home care"],
+ "profesion": ["Formación, profesión e historia", "Training, profession and history"]
+}

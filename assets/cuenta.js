@@ -187,8 +187,10 @@ async function loadCatalog() {
       '<div class="msg warn">' + t("locked") + ' <a href="#sub" id="golock">' + t("lockedSub") + "</a></div>";
     return;
   }
-  const pdfLinks = b => b.pdf ? '<p class="minor pdfs" style="margin:12px 0 0">' + t("pdfT") + ' <a href="/api/?a=pdf&bank=' + encodeURIComponent(b.id) + '&kind=examen&lang=' + lang + '">' + t("pdfExam") + '</a> · <a href="/api/?a=pdf&bank=' + encodeURIComponent(b.id) + '&kind=respuestas&lang=' + lang + '">' + t("pdfAns") + "</a></p>" : "";
-  const meta = b => b.total + " " + t("questions") + (b.reviewer ? " · " + t("reviewed") + ": " + esc(b.reviewer) + " (" + fdate(b.version) + ")" : "");
+  const bl = b => (b.langs || ["es", "en"]).includes(lang) ? lang : (b.langs || ["es"])[0];
+  const onlyEs = b => bl(b) !== lang ? (lang === "en" ? " · Spanish only" : "") : "";
+  const pdfLinks = b => b.pdf ? '<p class="minor pdfs" style="margin:12px 0 0">' + t("pdfT") + ' <a href="/api/?a=pdf&bank=' + encodeURIComponent(b.id) + '&kind=examen&lang=' + bl(b) + '">' + t("pdfExam") + '</a> · <a href="/api/?a=pdf&bank=' + encodeURIComponent(b.id) + '&kind=respuestas&lang=' + bl(b) + '">' + t("pdfAns") + "</a></p>" : "";
+  const meta = b => b.total + " " + t("questions") + onlyEs(b) + (b.reviewer ? " · " + t("reviewed") + ": " + esc(b.reviewer) + " (" + fdate(b.version) + ")" : "");
   $("#catalog").innerHTML = '<div id="resume"></div><p class="minor" style="margin:0 0 14px">' + t("examSize") + "</p>" + specs.map(g => {
     const b = g.lots[0], cats = Object.entries(b.cats);
     const lotOpts = Array.from({length: Math.max(LOTS, g.lots.length)}, (_, i) => { const l = g.lots[i]; return '<option value="' + (l ? esc(l.id) : "") + '"' + (l ? "" : " disabled") + ">" + fmt(t("examN"), i + 1) + (l ? " · " + l.total + " " + t("questions") : " · " + t("soon")) + "</option>"; }).join("");
