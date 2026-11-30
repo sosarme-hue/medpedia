@@ -156,7 +156,7 @@ footer .brand span{color:#8eb0ff}
 .demo-cta{position:relative;display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
 .demo-cta small{font:500 11px var(--mono);letter-spacing:.04em;color:var(--n-subtle)}
 /* Cinta de especialidades */
-.marquee{margin-top:34px;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee{width:min(1190px,90%);margin:34px auto 0;overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
 .marquee-track{display:flex;gap:10px;width:max-content;animation:marq 48s linear infinite}
 .marquee:hover .marquee-track{animation-play-state:paused}
 .marquee a{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 8px;background:var(--n-surface);border:1px solid var(--n-line);border-radius:999px;color:var(--n-ink);text-decoration:none;font-size:13px;font-weight:500;white-space:nowrap}
