@@ -1,5 +1,5 @@
-# Genera assets/indice.json (buscador de medpedia.net) con los títulos ES/EN de las webs pedia clonadas en /tmp/pedias.
-# Uso: python3 herramientas/build_indice.py assets/indice.json
+# Genera assets/indice.txt (buscador; .json está bloqueado por .htaccess de medpedia.net) con los títulos ES/EN de las webs pedia clonadas en /tmp/pedias.
+# Uso: python3 herramientas/build_indice.py assets/indice.txt
 import subprocess, re, json, html, sys
 SITES=[("cardiolopedia","cardiolopedia.com","origin/claude/project-thread-tmzlkx"),("geneticapedia","geneticapedia.com","origin/main"),("hormonapedia","hormonapedia.com","origin/main"),("microbiolopedia","microbiolopedia.com","origin/main"),("neurolopedia","neurolopedia.com","origin/main"),("oncolopedia","oncolopedia.com","origin/main"),("psycholopedia","psycholopedia.com","origin/main"),("pulmonopedia","pulmonopedia.com","origin/main"),("uronephropedia","uronephropedia.com","origin/main")]
 SKIP=re.compile(r'^(404|aviso-legal|cookies|privacidad|politica|legal|examenes|quiz|buscar|search|quien-esta-detras|enfoque-editorial|google|assets)')
