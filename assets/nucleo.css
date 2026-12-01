@@ -203,3 +203,7 @@ footer .brand span{color:#8eb0ff}
 .real figure:not(.wide) .real-img img{object-fit:cover;object-position:top;height:100%}
 .real figcaption{font:500 12px var(--mono);letter-spacing:.03em;color:var(--n-subtle);margin-top:8px}
 @media(max-width:760px){.real-grid{grid-template-columns:1fr 1fr}.real figure.wide{grid-column:1/-1}}
+.lang a{display:inline-block;border-radius:7px;padding:6px 9px;font-weight:500;font-size:12px;line-height:1.2;color:var(--n-muted);text-decoration:none}
+.lang a[aria-pressed=true]{background:var(--n-sunken);color:var(--n-ink)}
+.area .crumbs{margin-top:26px}
+.specialty h3 a.arealink{color:inherit;text-decoration:none}.specialty h3 a.arealink:hover{text-decoration:underline}
