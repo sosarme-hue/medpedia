@@ -178,6 +178,19 @@ case 'pdf': // descarga del examen completo o de sus respuestas en PDF (solo sus
     readfile($f);
     exit;
 
+case 'muestra': // muestra pública: unas páginas reales de examen y respuestas (sin cuenta)
+    $f = (string)($_GET['f'] ?? '');
+    if (!preg_match('/^[a-z]+-(?:examen-|respuestas-)?(?:es|en)\.(pdf|png)$/', $f, $m)) fail('muestra', 404);
+    $path = data_dir() . '/muestras/' . $f;
+    if (!is_file($path)) fail('muestra', 404);
+    header('Content-Type: ' . ($m[1] === 'pdf' ? 'application/pdf' : 'image/png'));
+    if ($m[1] === 'pdf') header('Content-Disposition: inline; filename="medpedia-muestra-' . $f . '"');
+    header('Content-Length: ' . filesize($path));
+    header('Cache-Control: public, max-age=86400');
+    header('X-Content-Type-Options: nosniff');
+    readfile($path);
+    exit;
+
 case 'start':
     if (!$post) fail('method', 405);
     $u = require_user();
