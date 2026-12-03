@@ -71,7 +71,7 @@ def page(L, path, alt, title, desc, body):
 <html lang="{L}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#143d46">
 <title>{h(title)}</title><meta name="description" content="{h(desc)}">
 <link rel="canonical" href="https://medpedia.net{path}"><link rel="alternate" hreflang="{L}" href="https://medpedia.net{path}"><link rel="alternate" hreflang="{other}" href="https://medpedia.net{alt}"><link rel="alternate" hreflang="x-default" href="https://medpedia.net{path if es else alt}">
-<link rel="stylesheet" href="/assets/medpedia.css?v=7">{FONTS}<link rel="stylesheet" href="/assets/nucleo.css?v=7"><link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">{CSS}
+<link rel="stylesheet" href="/assets/medpedia.css?v=7">{FONTS}<link rel="stylesheet" href="/assets/nucleo.css?v=8"><link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">{CSS}
 </head><body>
 <header><div class="wrap bar"><a class="brand" href="{'/' if es else '/en/'}">med<span>pedia</span></a><nav class="acc-nav"><a href="{'/especialidades/' if es else '/en/specialties/'}">{'Especialidades' if es else 'Specialties'}</a> <a href="/cuenta/">{'Mi cuenta' if es else 'My account'}</a></nav>
 <div class="lang" aria-label="Idioma / Language"><a role="button" href="{path if es else alt}" data-l="es" aria-pressed="{str(es).lower()}">ES</a><a role="button" href="{alt if es else path}" data-l="en" aria-pressed="{str(not es).lower()}">EN</a></div></div></header>
