@@ -15,8 +15,8 @@ s = s.replace(/(<([a-z0-9]+)\b[^>]*\bdata-t="([a-z0-9]+)"[^>]*>)([^<]*)(<\/\2>)/
 });
 // títulos con <br> dentro
 s = s.replace(/(<(h1|h2|h3)\b[^>]*\bdata-t="([a-z0-9]+)"[^>]*>)([^<]*<br>[^<]*)(<\/\2>)/g, (all, o, tag, k, txt, c) => E[k] ? o + esc(E[k]) + c : all);
-const FIX = [['<b id="demoSpec">Cardiología</b>', '<b id="demoSpec">Cardiology</b>'], ['Muestra sin registro · 1 de 17', 'No sign-up sample · 1 of 17'],
-  ['17 especialidades · 85 exámenes · 17.000 preguntas', '17 specialties · 85 exams · 17,000 questions'],
+const FIX = [['<b id="demoSpec">Cardiología</b>', '<b id="demoSpec">Cardiology</b>'], ['Muestra sin registro · 1 de 18', 'No sign-up sample · 1 of 18'],
+  ['18 especialidades · 90 exámenes · 18.000 preguntas', '18 specialties · 90 exams · 18,000 questions'],
   ['alt="Primera página del PDF de un examen de Oncología"', 'alt="First page of an Oncology exam PDF"'], ['alt="Página del PDF de respuestas razonadas"', 'alt="Page of the reasoned answers PDF"'],
   ['alt="Historial de resultados en Mi cuenta"', 'alt="Results history in My account"'], ['oncologia-examen-es.png', 'oncologia-examen-en.png'], ['oncologia-respuestas-es.png', 'oncologia-respuestas-en.png'],
   ['historial-es.png', 'historial-en.png'], [/oncologia-es\.pdf/g, 'oncologia-en.pdf'], ['<noscript><p class="noscript">Activa JavaScript para cambiar de idioma, filtrar el directorio y realizar la muestra. / Enable JavaScript', '<noscript><p class="noscript">Enable JavaScript']];
