@@ -1,0 +1,46 @@
+{
+ "neonatologia": [
+  "Neonatología",
+  "Neonatology"
+ ],
+ "nino-sano-vacunas": [
+  "Niño sano, alimentación, desarrollo y vacunas",
+  "Child health, feeding, development and vaccines"
+ ],
+ "infecciones": [
+  "Infecciones",
+  "Infections"
+ ],
+ "resp-digestivo": [
+  "Respiratorio, alergia, digestivo y nutrición",
+  "Respiratory, allergy, digestive and nutrition"
+ ],
+ "cardio-renal-endo-hemato": [
+  "Corazón, riñón, endocrino, sangre y cáncer",
+  "Heart, kidney, endocrine, blood and cancer"
+ ],
+ "neuro-desarrollo": [
+  "Neurología, desarrollo y salud mental",
+  "Neurology, development and mental health"
+ ],
+ "piel-huesos": [
+  "Piel, huesos, ojos, oídos y otros",
+  "Skin, bones, eyes, ears and others"
+ ],
+ "urgencias": [
+  "Urgencias pediátricas",
+  "Paediatric emergencies"
+ ],
+ "pruebas-tratamientos-farmacos": [
+  "Pruebas, tratamientos y fármacos",
+  "Tests, treatments and drugs"
+ ],
+ "enfermeria-ap": [
+  "Enfermería pediátrica y atención primaria",
+  "Paediatric nursing and primary care"
+ ],
+ "guias-historia": [
+  "Guías, novedades, historia y personajes",
+  "Guidelines, advances, history and people"
+ ]
+}
