@@ -1,0 +1,42 @@
+{
+ "gin-endocrino-utero": [
+  "Menstruación, útero, ovarios y menopausia",
+  "Menstruation, uterus, ovaries and menopause"
+ ],
+ "gin-infecciones-suelo": [
+  "Infecciones, vulva, suelo pélvico y otros temas ginecológicos",
+  "Infections, vulva, pelvic floor and other gynaecology"
+ ],
+ "gin-oncologia": [
+  "Oncología ginecológica, prevención y mama",
+  "Gynaecological oncology, prevention and breast"
+ ],
+ "obs-embarazo-fetal": [
+  "Preconcepción, embarazo normal y medicina fetal",
+  "Preconception, normal pregnancy and fetal medicine"
+ ],
+ "obs-complicaciones": [
+  "Complicaciones del embarazo",
+  "Pregnancy complications"
+ ],
+ "obs-parto-puerperio": [
+  "Parto, puerperio, lactancia y urgencias",
+  "Labour, postpartum, breastfeeding and emergencies"
+ ],
+ "reproduccion": [
+  "Anticoncepción, fertilidad y reproducción asistida",
+  "Contraception, fertility and assisted reproduction"
+ ],
+ "pruebas": [
+  "Pruebas diagnósticas",
+  "Diagnostic tests"
+ ],
+ "tratamientos-farmacos": [
+  "Tratamientos y fármacos",
+  "Treatments and drugs"
+ ],
+ "integral-guias-historia": [
+  "Atención integral, guías, novedades, historia y personajes",
+  "Comprehensive care, guidelines, advances, history and people"
+ ]
+}
