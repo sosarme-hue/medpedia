@@ -1,0 +1,42 @@
+{
+ "metodos": [
+  "Medidas y conceptos",
+  "Measures and concepts"
+ ],
+ "estudios": [
+  "Diseños de estudio, sesgos y pruebas",
+  "Study designs, bias and tests"
+ ],
+ "infecciosas": [
+  "Enfermedades transmisibles",
+  "Communicable diseases"
+ ],
+ "cronicas": [
+  "Enfermedades no transmisibles y lesiones",
+  "Non-communicable diseases and injuries"
+ ],
+ "brotes": [
+  "Brotes y pandemias",
+  "Outbreaks and pandemics"
+ ],
+ "vigilancia": [
+  "Vigilancia y respuesta",
+  "Surveillance and response"
+ ],
+ "vacunas": [
+  "Vacunas",
+  "Vaccines"
+ ],
+ "prevencion": [
+  "Prevención, salud pública y recursos",
+  "Prevention, public health and resources"
+ ],
+ "actualidad": [
+  "Novedades y preguntas frecuentes",
+  "Advances and FAQ"
+ ],
+ "historia": [
+  "Historia y personajes",
+  "History and people"
+ ]
+}
