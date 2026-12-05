@@ -1,6 +1,7 @@
 {
  "urls": [
   "/especialidades/",
+  "/especialidades/atencion-primaria/",
   "/especialidades/cardiologia/",
   "/especialidades/dermatologia/",
   "/especialidades/endocrinologia/",
@@ -18,6 +19,7 @@
   "/especialidades/reumatologia/",
   "/especialidades/uronefrologia/",
   "/en/specialties/",
+  "/en/specialties/primary-care-and-family-medicine/",
   "/en/specialties/cardiology/",
   "/en/specialties/dermatology/",
   "/en/specialties/endocrinology/",
@@ -36,6 +38,7 @@
   "/en/specialties/urology-and-nephrology/"
  ],
  "en": {
+  "atencion-primaria": "/en/specialties/primary-care-and-family-medicine/",
   "cardiologia": "/en/specialties/cardiology/",
   "dermatologia": "/en/specialties/dermatology/",
   "endocrinologia": "/en/specialties/endocrinology/",

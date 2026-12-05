@@ -1,0 +1,42 @@
+{
+ "consulta": [
+  "Consulta de familia y motivos de consulta",
+  "Family consultation and reasons for consultation"
+ ],
+ "cronicos": [
+  "Cronicidad, pruebas y técnicas",
+  "Chronic conditions, tests and procedures"
+ ],
+ "prevencion": [
+  "Prevención, promoción y nutrición",
+  "Prevention, health promotion and nutrition"
+ ],
+ "ciclo-vital": [
+  "Infancia, adolescencia y etapas de la vida",
+  "Childhood, adolescence and life stages"
+ ],
+ "salud-mental": [
+  "Salud mental y bienestar emocional",
+  "Mental health and emotional wellbeing"
+ ],
+ "domicilio": [
+  "Domicilio, cuidadores, función y rehabilitación",
+  "Home care, carers, function and rehabilitation"
+ ],
+ "comunidad": [
+  "Comunidad, equidad y derechos",
+  "Community, equity and rights"
+ ],
+ "enfermeria-seguridad": [
+  "Enfermería familiar, seguridad y coordinación",
+  "Family nursing, safety and coordination"
+ ],
+ "organizacion": [
+  "Organización, acceso y salud digital",
+  "Organisation, access and digital health"
+ ],
+ "calidad-profesion": [
+  "Calidad, evidencia, docencia y profesión",
+  "Quality, evidence, teaching and the profession"
+ ]
+}
