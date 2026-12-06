@@ -1,0 +1,38 @@
+{
+ "ojo-vision-optometria": [
+  "El ojo, la visión y la optometría",
+  "The eye, vision and optometry"
+ ],
+ "cornea-superficie": [
+  "Córnea, superficie ocular y párpados",
+  "Cornea, ocular surface and eyelids"
+ ],
+ "cristalino-glaucoma": [
+  "Catarata y glaucoma",
+  "Cataract and glaucoma"
+ ],
+ "retina-macula": [
+  "Retina, mácula y vítreo",
+  "Retina, macula and vitreous"
+ ],
+ "uveitis-neuro": [
+  "Uveítis, neuroftalmología y órbita",
+  "Uveitis, neuro-ophthalmology and orbit"
+ ],
+ "pediatrica-estrabismo": [
+  "Oftalmología pediátrica y estrabismo",
+  "Paediatric eye care and strabismus"
+ ],
+ "urgencias": [
+  "Síntomas y urgencias oculares",
+  "Eye symptoms and emergencies"
+ ],
+ "pruebas-tratamientos-farmacos": [
+  "Pruebas, tratamientos y fármacos",
+  "Tests, treatments and medicines"
+ ],
+ "guias-historia": [
+  "Guías, novedades, historia y personajes",
+  "Guidelines, advances, history and people"
+ ]
+}
