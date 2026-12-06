@@ -1,0 +1,38 @@
+{
+ "boca-higiene": [
+  "La boca, la higiene bucodental y la prevención",
+  "The mouth, oral hygiene and prevention"
+ ],
+ "caries-pulpa": [
+  "Caries, tejidos duros, pulpa y periápice",
+  "Caries, hard tissues, pulp and periapical disease"
+ ],
+ "periodoncia-implantes": [
+  "Encías, periodonto e implantes",
+  "Gums, periodontium and implants"
+ ],
+ "mucosa-cancer": [
+  "Mucosa oral, glándulas salivales y cáncer oral",
+  "Oral mucosa, salivary glands and oral cancer"
+ ],
+ "cirugia-atm": [
+  "Cirugía oral y maxilofacial, ATM y dolor orofacial",
+  "Oral and maxillofacial surgery, jaw joint and orofacial pain"
+ ],
+ "ortodoncia-infantil": [
+  "Ortodoncia, desarrollo y odontopediatría",
+  "Orthodontics, development and paediatric dentistry"
+ ],
+ "salud-general-urgencias": [
+  "La boca y la salud general, síntomas y urgencias",
+  "The mouth and general health, symptoms and emergencies"
+ ],
+ "pruebas-tratamientos-farmacos": [
+  "Pruebas, tratamientos y fármacos",
+  "Tests, treatments and medicines"
+ ],
+ "guias-historia": [
+  "Guías, novedades, historia y personajes",
+  "Guidelines, advances, history and people"
+ ]
+}
