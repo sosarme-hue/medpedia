@@ -24,6 +24,7 @@
   "/especialidades/psicologia/",
   "/especialidades/psiquiatria/",
   "/especialidades/reumatologia/",
+  "/especialidades/traumatologia/",
   "/especialidades/uronefrologia/",
   "/en/specialties/",
   "/en/specialties/primary-care-and-family-medicine/",
@@ -49,6 +50,7 @@
   "/en/specialties/psychology/",
   "/en/specialties/psychiatry/",
   "/en/specialties/rheumatology/",
+  "/en/specialties/orthopaedics-and-trauma-surgery/",
   "/en/specialties/urology-and-nephrology/"
  ],
  "en": {
@@ -75,6 +77,7 @@
   "psicologia": "/en/specialties/psychology/",
   "psiquiatria": "/en/specialties/psychiatry/",
   "reumatologia": "/en/specialties/rheumatology/",
+  "traumatologia": "/en/specialties/orthopaedics-and-trauma-surgery/",
   "uronefrologia": "/en/specialties/urology-and-nephrology/"
  }
 }
