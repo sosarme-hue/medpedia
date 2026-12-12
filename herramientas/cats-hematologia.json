@@ -1,0 +1,46 @@
+{
+ "anemias": [
+  "Anemias, hierro y hemólisis",
+  "Anaemias, iron and haemolysis"
+ ],
+ "citopenias": [
+  "Citopenias, médula ósea, leucocitos y bazo",
+  "Cytopenias, bone marrow, white cells and spleen"
+ ],
+ "plaquetas": [
+  "Plaquetas y microangiopatías",
+  "Platelets and microangiopathies"
+ ],
+ "hemorragicos": [
+  "Trastornos hemorrágicos y hemofilia",
+  "Bleeding disorders and haemophilia"
+ ],
+ "trombosis": [
+  "Trombosis, trombofilia y anticoagulación",
+  "Thrombosis, thrombophilia and anticoagulation"
+ ],
+ "leucemias": [
+  "Leucemias y neoplasias mieloides",
+  "Leukaemias and myeloid neoplasms"
+ ],
+ "linfomas-mieloma": [
+  "Linfomas, gammapatías y mieloma",
+  "Lymphomas, gammopathies and myeloma"
+ ],
+ "transfusion-trasplante": [
+  "Transfusión, trasplante y terapia celular",
+  "Transfusion, transplantation and cellular therapy"
+ ],
+ "sangre-sintomas-urgencias": [
+  "La sangre, síntomas, resultados y urgencias",
+  "Blood, symptoms, test results and emergencies"
+ ],
+ "pruebas-tratamientos-farmacos": [
+  "Pruebas, tratamientos y fármacos",
+  "Tests, treatments and medicines"
+ ],
+ "guias-historia": [
+  "Guías, novedades, historia y personajes",
+  "Guidelines, advances, history and people"
+ ]
+}

@@ -20,7 +20,7 @@ es: {brandline:"MEDICINA CONECTADA",home:"Inicio",specialties:"Especialidades",l
  pay:"Suscribirme por 45 € al año",payVerify:"Confirma tu correo antes de pagar.",payOff:"El pago todavía no está activado en el servidor.",preparing:"Preparando el pago…",
  payOk:"Pago recibido. Estamos activando tu acceso…",payActive:"¡Listo! Tu acceso está activo.",payWait:"Stripe aún no ha confirmado el pago. Si has pagado, se activará en unos minutos; recarga la página.",payCancel:"Has cancelado el pago. No se ha cobrado nada.",
  examsTitle:"Exámenes",lotsLine:"%1 de %2 exámenes completos disponibles",examN:"Examen %1",whichExam:"Examen",soon:"en preparación",pdfT:"Descargar en PDF:",pdfExam:"examen completo",pdfAns:"respuestas",examsLead:"Cada especialidad tiene hasta 5 exámenes completos de 200 preguntas. Elige especialidad, examen y, si quieres, un bloque, un nivel y un examen rápido de 10, 25 o 50 preguntas. También puedes descargar cada examen y sus respuestas en PDF. Al terminar verás la corrección y te llegará el resultado por correo.",
- block:"Bloque",allBlocks:"Todos los bloques",level:"Nivel",allLevels:"Todos los niveles",est:"Estudiantes",pro:"Profesionales",enf:"Enfermería",opt:"Óptica y optometría",hig:"Higiene bucodental",aud:"Audiología",count:"Preguntas",questions:"preguntas",
+ block:"Bloque",allBlocks:"Todos los bloques",level:"Nivel",allLevels:"Todos los niveles",est:"Estudiantes",pro:"Profesionales",enf:"Enfermería",opt:"Óptica y optometría",hig:"Higiene bucodental",aud:"Audiología",lab:"Laboratorio y enfermería",count:"Preguntas",questions:"preguntas",
  start:"Empezar examen",locked:"Los exámenes son para suscriptores.",lockedSub:"Suscríbete por 45 € al año",
  histTitle:"Tus resultados",histNone:"Todavía no has hecho ningún examen.",date:"Fecha",exam:"Examen",result:"Resultado",see:"Ver",
  qOf:"Pregunta %1 de %2",answered:"%1 de %2 respondidas",submit:"Terminar y corregir",confirmBlank:"Hay preguntas sin responder. Pulsa otra vez para corregir igualmente.",
@@ -47,7 +47,7 @@ en: {brandline:"CONNECTED MEDICINE",home:"Home",specialties:"Specialties",logout
  pay:"Subscribe for €45 a year",payVerify:"Confirm your email before paying.",payOff:"Payment is not enabled on the server yet.",preparing:"Preparing payment…",
  payOk:"Payment received. Activating your access…",payActive:"Done! Your access is active.",payWait:"Stripe has not confirmed the payment yet. If you paid, it will activate within minutes; reload the page.",payCancel:"You cancelled the payment. Nothing was charged.",
  examsTitle:"Exams",lotsLine:"%1 of %2 full exams available",examN:"Exam %1",whichExam:"Exam",soon:"coming soon",pdfT:"Download as PDF:",pdfExam:"full exam",pdfAns:"answers",examsLead:"Each specialty has up to 5 full 200-question exams. Choose a specialty, an exam and, if you like, a block, a level and a quick test of 10, 25 or 50 questions. You can also download each exam and its answers as PDF. When you finish you will see the review and receive your result by email.",
- block:"Block",allBlocks:"All blocks",level:"Level",allLevels:"All levels",est:"Students",pro:"Professionals",enf:"Nursing",opt:"Optics and optometry",hig:"Dental hygiene",aud:"Audiology",count:"Questions",questions:"questions",
+ block:"Block",allBlocks:"All blocks",level:"Level",allLevels:"All levels",est:"Students",pro:"Professionals",enf:"Nursing",opt:"Optics and optometry",hig:"Dental hygiene",aud:"Audiology",lab:"Laboratory and nursing",count:"Questions",questions:"questions",
  start:"Start exam",locked:"Exams are for members.",lockedSub:"Join for €45 a year",
  histTitle:"Your results",histNone:"You have not taken any exams yet.",date:"Date",exam:"Exam",result:"Result",see:"View",
  qOf:"Question %1 of %2",answered:"%1 of %2 answered",submit:"Finish and mark",confirmBlank:"Some questions are unanswered. Press again to mark anyway.",
@@ -191,7 +191,7 @@ async function loadCatalog() {
   const onlyEs = b => bl(b) !== lang ? (lang === "en" ? " · Spanish only" : "") : "";
   const pdfLinks = b => b.pdf ? '<p class="minor pdfs" style="margin:12px 0 0">' + t("pdfT") + ' <a href="/api/?a=pdf&bank=' + encodeURIComponent(b.id) + '&kind=examen&lang=' + bl(b) + '">' + t("pdfExam") + '</a> · <a href="/api/?a=pdf&bank=' + encodeURIComponent(b.id) + '&kind=respuestas&lang=' + bl(b) + '">' + t("pdfAns") + "</a></p>" : "";
   const meta = b => b.total + " " + t("questions") + onlyEs(b) + (b.reviewer ? " · " + t("reviewed") + ": " + esc(b.reviewer) + " (" + fdate(b.version) + ")" : "");
-  const LVLS = ["est", "pro", "enf", "opt", "hig", "aud"];
+  const LVLS = ["est", "pro", "enf", "opt", "hig", "aud", "lab"];
   const lvlCount = (b, cat) => { const n = {}; Object.entries(b.cats).forEach(([k, c]) => { if (cat !== "all" && k !== cat) return; LVLS.forEach(l => { if (c[l]) n[l] = (n[l] || 0) + c[l]; }); }); return n; };
   const lvlOpts = (b, cat, cur) => { const n = lvlCount(b, cat); return '<option value="all">' + t("allLevels") + "</option>" + LVLS.filter(l => n[l]).map(l => '<option value="' + l + '"' + (l === cur ? " selected" : "") + ">" + t(l) + " · " + n[l] + " " + t("questions") + "</option>").join(""); };
   const SIZES = [10, 25, 50, 100, 200];
