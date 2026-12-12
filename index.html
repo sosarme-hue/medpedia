@@ -125,7 +125,7 @@ window.demoRender=()=>{show(state);stats();};
 loadIdx();
 show(null);if(!reduce){cycle();document.addEventListener("visibilitychange",()=>{if(document.hidden)stop();else if(!paused)cycle();});}
 })();
-/* EXAMEN GRATUITO: 10 preguntas por especialidad en /assets/gratis/<id>.json (o[0] es la correcta; se barajan al mostrar).
+/* EXAMEN GRATUITO: 10 preguntas por especialidad en /assets/gratis/<id>.txt (JSON con extensión .txt, porque el .htaccess bloquea los .json, como indice.txt) (o[0] es la correcta; se barajan al mostrar).
    Son preguntas abiertas y distintas de las de los exámenes de pago, por eso pueden corregirse en el navegador. */
 (function(){const CACHE={};
 const T={es:{q:"Pregunta",of:"de",next:"Siguiente pregunta",end:"Ver mi resultado",ok:"Correcta",ko:"Incorrecta. La respuesta correcta es la %1.",read:"Leer en %1",load:"Cargando preguntas…",fail:"No se han podido cargar las preguntas. Inténtalo de nuevo.",res:"Tu resultado en %1",pct:"de aciertos",rev1:"Has identificado un concepto que conviene repasar.",revn:"Has identificado %1 conceptos que conviene repasar.",rev0:"Ningún error. Prueba un examen completo de 200 preguntas.",go:"Continúa tu entrenamiento con 1.000 preguntas de %1 y accede al resto de especialidades.",unlock:"DESBLOQUEAR LAS 23.000 PREGUNTAS",price:"45 € por 12 meses. Sin renovación automática.",again:"Probar otra especialidad"},
@@ -135,7 +135,7 @@ function specs(){const out=[];SITES.forEach(s=>{if(!EXAMS[s[1]])return;[].concat
 function spec(id){return specs().find(x=>x[0]===id)||[id,id,""];}
 function fill(){const sel=$("#fxSpec"),v=sel.value||"cardiologia";sel.innerHTML=specs().map(x=>'<option value="'+x[0]+'">'+esc(x[1])+'</option>').join("");sel.value=v;}
 function shuf(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function get(id){if(!CACHE[id])CACHE[id]=fetch("/assets/gratis/"+id+".json?v=1").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>d.q).catch(e=>{delete CACHE[id];throw e;});return CACHE[id];}
+function get(id){if(!CACHE[id])CACHE[id]=fetch("/assets/gratis/"+id+".txt?v=2").then(r=>{if(!r.ok)throw new Error(r.status);return r.json();}).then(d=>d.q).catch(e=>{delete CACHE[id];throw e;});return CACHE[id];}
 function start(){const id=$("#fxSpec").value,b=$("#fxStart");b.disabled=true;$("#fxNote").textContent=tx("load");
 get(id).then(Q=>{b.disabled=false;$("#fxNote").textContent="";st={id,Q,i:0,ok:0,miss:[],perm:Q.map(()=>shuf(4)),pick:null};$("#fxPick").classList.add("hidden");$("#fxEnd").classList.add("hidden");$("#fxRun").classList.remove("hidden");show();$("#fx").scrollIntoView({behavior:"smooth",block:"start"});}).catch(()=>{b.disabled=false;$("#fxNote").textContent=tx("fail");});}
 function show(){const L=li(),Q=st.Q,q=Q[st.i],P=st.perm[st.i],done=st.pick!==null;$("#fxTitle").textContent=spec(st.id)[1];$("#fxCount").textContent=tx("q")+" "+(st.i+1)+" "+tx("of")+" "+Q.length;$("#fxBar").style.width=((st.i+(done?1:0))/Q.length*100)+"%";$("#fxLvl").textContent=q.lv[L];$("#fxQ").textContent=q.q[L];
