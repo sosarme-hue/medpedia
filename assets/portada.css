@@ -70,3 +70,4 @@
 @media (max-width:900px){.stats-grid{grid-template-columns:repeat(2,1fr)}.stats-grid div:nth-child(3){border-left:0}.stats-grid div{border-top:1px solid var(--n-line);padding:24px 8px}
 .method{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr;gap:26px}.photo{width:180px;height:210px;margin:0 auto}}
 @media (max-width:560px){.fx{padding:20px;border-radius:14px}.method{grid-template-columns:1fr}.cmp th,.cmp td{padding:10px 8px;font-size:13px}.btn.big{width:100%}.hero .actions{flex-direction:column;align-items:stretch}.hero .actions .btn{margin-left:0}.hero .descr{font-size:18px}}
+.about-id{font:500 13px var(--mono);color:var(--n-subtle);margin:-8px 0 16px}.about-id a{color:var(--n-accent)}
