@@ -1,0 +1,4 @@
+# Las preguntas del examen gratuito son públicas: se permite leer los .json de esta carpeta.
+<FilesMatch "\.json$">
+  Require all granted
+</FilesMatch>
