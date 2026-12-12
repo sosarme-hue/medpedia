@@ -196,21 +196,47 @@ case 'start':
     if (!$post) fail('method', 405);
     $u = require_user();
     if (!has_access($u)) fail('access', 402);
-    $b = banks()[$in['bank'] ?? ''] ?? null;
-    if (!$b) fail('bank');
-    $cat = (string)($in['cat'] ?? 'all'); $lvl = 'all'; // un único nivel para todos los suscriptores
-    if ($cat !== 'all' && !isset($b['cats'][$cat])) fail('cat');
+    $lvl = (string)($in['lvl'] ?? 'all'); // nivel elegido por el suscriptor ('all' = todos)
     if (!in_array($lvl, ['all', 'est', 'pro', 'enf', 'opt', 'hig', 'aud'], true)) fail('lvl');
-    $n = EXAM_SIZE;
-    $lang = bank_lang($b, $in['lang'] ?? $u['lang']);
-    $pool = array_values(array_filter($b['questions'], fn($x) => empty($x['retired']) && ($cat === 'all' || $x['cat'] === $cat) && ($lvl === 'all' || $x['lvl'] === $lvl)));
-    if (!$pool) fail('empty');
-    shuffle($pool);
-    $pool = array_slice($pool, 0, $n);
+    $n = (int)($in['n'] ?? EXAM_SIZE); // tamaño elegido: examen rápido de 10, 25 o 50, o completo
+    if (!in_array($n, EXAM_SIZES, true)) fail('n');
     $items = [];
-    foreach ($pool as $x) { $perm = [0, 1, 2, 3]; shuffle($perm); $items[] = [$x['id'], $perm]; }
+    if (($in['bank'] ?? '') === MIX) { // examen aleatorio multidisciplinar: preguntas de varias especialidades
+        $lang = lang_of($in['lang'] ?? $u['lang']);
+        $want = is_array($in['specs'] ?? null) ? array_map('strval', $in['specs']) : [];
+        $by = []; // especialidad => [[banco, pregunta], ...]
+        foreach (banks() as $b) {
+            if (($want && !in_array($b['spec'], $want, true)) || !in_array($lang, $b['langs'] ?? ['es', 'en'], true)) continue;
+            foreach ($b['questions'] as $x) if (empty($x['retired']) && ($lvl === 'all' || $x['lvl'] === $lvl)) $by[$b['spec']][] = [$b['id'], $x['id']];
+        }
+        if (!$by) fail('empty');
+        foreach ($by as &$l) shuffle($l); unset($l);
+        // Reparto equilibrado: una pregunta de cada especialidad por vuelta, en orden aleatorio.
+        while (count($items) < $n && $by) {
+            $keys = array_keys($by); shuffle($keys);
+            foreach ($keys as $k) {
+                if (count($items) >= $n) break;
+                [$bid, $qid] = array_pop($by[$k]);
+                if (!$by[$k]) unset($by[$k]);
+                $perm = [0, 1, 2, 3]; shuffle($perm); $items[] = [$qid, $perm, $bid];
+            }
+        }
+        shuffle($items);
+        $bankId = MIX; $cat = 'all'; $ver = '';
+    } else {
+        $b = banks()[$in['bank'] ?? ''] ?? null;
+        if (!$b) fail('bank');
+        $cat = (string)($in['cat'] ?? 'all');
+        if ($cat !== 'all' && !isset($b['cats'][$cat])) fail('cat');
+        $lang = bank_lang($b, $in['lang'] ?? $u['lang']);
+        $pool = array_values(array_filter($b['questions'], fn($x) => empty($x['retired']) && ($cat === 'all' || $x['cat'] === $cat) && ($lvl === 'all' || $x['lvl'] === $lvl)));
+        if (!$pool) fail('empty');
+        shuffle($pool);
+        foreach (array_slice($pool, 0, $n) as $x) { $perm = [0, 1, 2, 3]; shuffle($perm); $items[] = [$x['id'], $perm]; }
+        $bankId = $b['id']; $ver = (string)($b['version'] ?? '');
+    }
     q('INSERT INTO attempts (user_id, bank, version, cat, lvl, lang, items, total, started_at) VALUES (?,?,?,?,?,?,?,?,?)',
-        [$u['id'], $b['id'], (string)($b['version'] ?? ''), $cat, $lvl, $lang, json_encode($items), count($items), now()]);
+        [$u['id'], $bankId, $ver, $cat, $lvl, $lang, json_encode($items), count($items), now()]);
     $at = one('SELECT * FROM attempts WHERE id = ?', [(int)db()->lastInsertId()]);
     out(open_exam($at));
 
@@ -260,7 +286,7 @@ case 'history':
     foreach ($rows as &$r) {
         $b = $bk[$r['bank']] ?? null;
         $li = $r['lang'] === 'en' ? 1 : 0;
-        $r['bank_name'] = $b['name'][$li] ?? $r['bank'];
+        $r['bank_name'] = $r['bank'] === MIX ? MIX_NAME[$li] : ($b['name'][$li] ?? $r['bank']);
         $r['cat_name'] = $r['cat'] === 'all' ? null : ($b['cats'][$r['cat']][$li] ?? $r['cat']);
     }
     out(['attempts' => $rows]);
@@ -271,14 +297,20 @@ default:
 
 // Preguntas de un intento sin las respuestas correctas (las opciones van en el orden barajado del intento).
 function open_exam(array $at): array {
-    $b = banks()[$at['bank']]; $L = $at['lang']; $li = $L === 'en' ? 1 : 0;
+    $L = $at['lang']; $li = $L === 'en' ? 1 : 0; $mix = $at['bank'] === MIX;
     $qs = [];
-    foreach (json_decode($at['items'], true) as [$qid, $perm]) {
-        $x = $b['byId'][$qid];
-        $qs[] = ['q' => $x[$L]['q'], 'o' => array_map(fn($i) => $x[$L]['o'][$i], $perm), 'cat' => $b['cats'][$x['cat']][$li]];
+    foreach (json_decode($at['items'], true) as $it) {
+        [$b, $x] = item_src($at, $it); if (!$x) continue;
+        $qs[] = ['q' => $x[$L]['q'], 'o' => array_map(fn($i) => $x[$L]['o'][$i], $it[1]), 'cat' => ($mix ? $b['name'][$li] . ' · ' : '') . $b['cats'][$x['cat']][$li]];
     }
-    return ['attempt' => (int)$at['id'], 'bank' => $b['name'][$li], 'cat' => $at['cat'] === 'all' ? null : $b['cats'][$at['cat']][$li],
+    $b0 = $mix ? null : banks()[$at['bank']];
+    return ['attempt' => (int)$at['id'], 'bank' => $mix ? MIX_NAME[$li] : $b0['name'][$li], 'cat' => ($mix || $at['cat'] === 'all') ? null : $b0['cats'][$at['cat']][$li],
         'started_at' => $at['started_at'], 'questions' => $qs];
+}
+// Banco y pregunta de un elemento del intento: [id, permutación] o, en el multidisciplinar, [id, permutación, banco].
+function item_src(array $at, array $it): array {
+    $b = banks()[$it[2] ?? $at['bank']] ?? null;
+    return [$b, $b ? ($b['byId'][$it[0]] ?? null) : null];
 }
 
 // Corrección completa de un intento terminado (solo para su dueño).
@@ -289,16 +321,17 @@ function bank_lang(array $b, $want): string {
 }
 
 function review(array $at, array $u): array {
-    $b = banks()[$at['bank']];
-    $L = $at['lang'];
+    $mix = $at['bank'] === MIX; $b = $mix ? null : banks()[$at['bank']];
+    $L = $at['lang']; $li = $L === 'en' ? 1 : 0;
     $items = json_decode($at['items'], true);
     $ans = json_decode((string)$at['answers'], true) ?: [];
     $qs = [];
-    foreach ($items as $i => [$qid, $perm]) {
-        $x = $b['byId'][$qid] ?? null;
+    foreach ($items as $i => $it) {
+        [$qb, $x] = item_src($at, $it); $perm = $it[1];
         if (!$x) continue;
         $v = $ans[$i] ?? null;
         $qs[] = [
+            'spec' => $mix ? $qb['name'][$li] : null,
             'q' => $x[$L]['q'],
             'o' => array_map(fn($k) => $x[$L]['o'][$k], $perm),
             'correct' => array_search(0, $perm, true),
@@ -307,9 +340,8 @@ function review(array $at, array $u): array {
             'x' => $x[$L]['x'], 'url' => $x[$L]['url'], 't' => $x[$L]['t'],
         ];
     }
-    $li = $L === 'en' ? 1 : 0;
-    return ['attempt' => (int)$at['id'], 'bank' => $b['name'][$li], 'cat' => $at['cat'] === 'all' ? null : $b['cats'][$at['cat']][$li],
-        'lvl' => $at['lvl'], 'lang' => $L, 'version' => $at['version'] ?? '', 'reviewer' => $b['reviewer'] ?? '', 'score' => (int)$at['score'], 'total' => (int)$at['total'],
+    return ['attempt' => (int)$at['id'], 'bank' => $mix ? MIX_NAME[$li] : $b['name'][$li], 'cat' => ($mix || $at['cat'] === 'all') ? null : $b['cats'][$at['cat']][$li],
+        'lvl' => $at['lvl'], 'lang' => $L, 'version' => $at['version'] ?? '', 'reviewer' => $mix ? '' : ($b['reviewer'] ?? ''), 'score' => (int)$at['score'], 'total' => (int)$at['total'],
         'finished_at' => $at['finished_at'], 'mailed' => (bool)$at['mailed_at'], 'email' => $u['email'], 'questions' => $qs];
 }
 
@@ -329,7 +361,7 @@ function mail_result(array $r, array $u): bool {
         $text .= ($es ? "Preguntas para repasar" : "Questions to review") . "\n\n";
         foreach ($wrong as $x) {
             $yours = $x['answer'] === null ? ($es ? 'Sin responder' : 'Not answered') : $x['o'][$x['answer']];
-            $html .= '<div style="border-top:1px solid #e4ddd0;padding:12px 0;font:14px/1.5 system-ui,sans-serif"><p style="margin:0 0 6px;font-weight:600">' . h($x['q']) . '</p>'
+            $html .= '<div style="border-top:1px solid #e4ddd0;padding:12px 0;font:14px/1.5 system-ui,sans-serif"><p style="margin:0 0 6px;font-weight:600">' . ($x['spec'] ? '<span style="color:#506970;font-weight:400">' . h($x['spec']) . ' · </span>' : '') . h($x['q']) . '</p>'
                 . '<p style="margin:0;color:#9b2c2c">' . ($es ? 'Tu respuesta: ' : 'Your answer: ') . h($yours) . '</p>'
                 . '<p style="margin:0;color:#006f70">' . ($es ? 'Correcta: ' : 'Correct: ') . h($x['o'][$x['correct']]) . '</p>'
                 . '<p style="margin:6px 0">' . h($x['x']) . '</p><p style="margin:0"><a href="' . h($x['url']) . '">' . h($x['t']) . ' →</a></p></div>';

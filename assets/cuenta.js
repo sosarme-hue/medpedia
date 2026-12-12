@@ -16,10 +16,10 @@ es: {brandline:"MEDICINA CONECTADA",home:"Inicio",specialties:"Especialidades",l
  notVerified:"Confirma tu correo para activar la cuenta. Te hemos enviado un enlace a",resend:"Reenviar el correo",resent:"Correo reenviado.",
  accTitle:"Tu cuenta",accEmail:"Correo autorizado",accProfile:"Perfil",accStatus:"Acceso",accActive:"Activo hasta el",accNone:"Sin suscripción",
  subTitle:"Suscripción anual",subLead:"Un único pago de 45 € por 12 meses de acceso a todos los exámenes. Renovación manual, sin cobros automáticos.",
- subExtend:"Ampliar 12 meses",subTerms:"Acepto las <a href=\"/condiciones/\" target=\"_blank\" style=\"color:var(--gold)\">condiciones de contratación</a>: pago único de 45 € (impuestos incluidos) por 12 meses de acceso, sin renovación automática.",immediate:"Quiero acceder de inmediato y acepto que, una vez empezado el acceso, pierdo el derecho de desistimiento de 14 días (contenido digital).",receipts:"Pagos",receiptLine:"%1 · 45 € · acceso hasta el %2",target:"Objetivo orientativo: 70 % de aciertos.",examSize:"Cada examen tiene 200 preguntas tipo test con 4 opciones. Si el bloque elegido tiene menos, entran todas las disponibles.",resumeT:"Tienes un examen sin terminar:",resumeB:"Continuar examen",nextBlank:"Ir a la siguiente sin responder",autosave:"Tus respuestas se guardan en este navegador mientras haces el examen.",reached:"Objetivo alcanzado.",notReached:"Aún por debajo del objetivo: repasa las fichas de las preguntas falladas.",lockedReview:"Tu suscripción ha caducado. Se conserva tu nota, pero las preguntas y explicaciones son para suscriptores. Renueva para volver a verlas.",version:"Versión del banco",reviewed:"Revisión",
+ subExtend:"Ampliar 12 meses",subTerms:"Acepto las <a href=\"/condiciones/\" target=\"_blank\" style=\"color:var(--gold)\">condiciones de contratación</a>: pago único de 45 € (impuestos incluidos) por 12 meses de acceso, sin renovación automática.",immediate:"Quiero acceder de inmediato y acepto que, una vez empezado el acceso, pierdo el derecho de desistimiento de 14 días (contenido digital).",receipts:"Pagos",receiptLine:"%1 · 45 € · acceso hasta el %2",target:"Objetivo orientativo: 70 % de aciertos.",examSize:"Elige el tamaño: examen rápido de 10, 25 o 50 preguntas, o completo de 200. Si el bloque o el nivel elegidos tienen menos, entran todas las disponibles.",size:"Preguntas",sizeN:"%1 preguntas",sizeFull:"Completo · 200",mixT:"Examen multidisciplinar",mixL:"Preguntas al azar de varias especialidades, repartidas por igual. Ideal para repasar o simular un examen general.",mixSpecs:"Especialidades",mixAll:"Todas",mixNone:"Ninguna",mixPick:"Marca al menos una especialidad.",mixStart:"Empezar examen mixto",resumeT:"Tienes un examen sin terminar:",resumeB:"Continuar examen",nextBlank:"Ir a la siguiente sin responder",autosave:"Tus respuestas se guardan en este navegador mientras haces el examen.",reached:"Objetivo alcanzado.",notReached:"Aún por debajo del objetivo: repasa las fichas de las preguntas falladas.",lockedReview:"Tu suscripción ha caducado. Se conserva tu nota, pero las preguntas y explicaciones son para suscriptores. Renueva para volver a verlas.",version:"Versión del banco",reviewed:"Revisión",
  pay:"Suscribirme por 45 € al año",payVerify:"Confirma tu correo antes de pagar.",payOff:"El pago todavía no está activado en el servidor.",preparing:"Preparando el pago…",
  payOk:"Pago recibido. Estamos activando tu acceso…",payActive:"¡Listo! Tu acceso está activo.",payWait:"Stripe aún no ha confirmado el pago. Si has pagado, se activará en unos minutos; recarga la página.",payCancel:"Has cancelado el pago. No se ha cobrado nada.",
- examsTitle:"Exámenes",lotsLine:"%1 de %2 exámenes completos disponibles",examN:"Examen %1",whichExam:"Examen",soon:"en preparación",pdfT:"Descargar en PDF:",pdfExam:"examen completo",pdfAns:"respuestas",examsLead:"Cada especialidad tiene hasta 5 exámenes completos de 200 preguntas. Elige especialidad, examen y, si quieres, un bloque. También puedes descargar cada examen y sus respuestas en PDF. Al terminar verás la corrección y te llegará el resultado por correo.",
+ examsTitle:"Exámenes",lotsLine:"%1 de %2 exámenes completos disponibles",examN:"Examen %1",whichExam:"Examen",soon:"en preparación",pdfT:"Descargar en PDF:",pdfExam:"examen completo",pdfAns:"respuestas",examsLead:"Cada especialidad tiene hasta 5 exámenes completos de 200 preguntas. Elige especialidad, examen y, si quieres, un bloque, un nivel y un examen rápido de 10, 25 o 50 preguntas. También puedes descargar cada examen y sus respuestas en PDF. Al terminar verás la corrección y te llegará el resultado por correo.",
  block:"Bloque",allBlocks:"Todos los bloques",level:"Nivel",allLevels:"Todos los niveles",est:"Estudiantes",pro:"Profesionales",enf:"Enfermería",opt:"Óptica y optometría",hig:"Higiene bucodental",aud:"Audiología",count:"Preguntas",questions:"preguntas",
  start:"Empezar examen",locked:"Los exámenes son para suscriptores.",lockedSub:"Suscríbete por 45 € al año",
  histTitle:"Tus resultados",histNone:"Todavía no has hecho ningún examen.",date:"Fecha",exam:"Examen",result:"Resultado",see:"Ver",
@@ -43,10 +43,10 @@ en: {brandline:"CONNECTED MEDICINE",home:"Home",specialties:"Specialties",logout
  notVerified:"Confirm your email to activate your account. We sent a link to",resend:"Resend email",resent:"Email sent again.",
  accTitle:"Your account",accEmail:"Authorised email",accProfile:"Profile",accStatus:"Access",accActive:"Active until",accNone:"No membership",
  subTitle:"Annual membership",subLead:"A single €45 payment for 12 months of access to every exam. Manual renewal, no automatic charges.",
- subExtend:"Extend by 12 months",subTerms:"I accept the <a href=\"/condiciones/\" target=\"_blank\" style=\"color:var(--gold)\">purchase terms</a>: a single €45 payment (taxes included) for 12 months of access, with no automatic renewal.",immediate:"I want immediate access and accept that, once access begins, I lose the 14-day right of withdrawal (digital content).",receipts:"Payments",receiptLine:"%1 · €45 · access until %2",target:"Learning target: 70% correct.",examSize:"Each exam has 200 multiple-choice questions with 4 options. If the chosen block has fewer, all available questions are included.",resumeT:"You have an unfinished exam:",resumeB:"Resume exam",nextBlank:"Go to next unanswered",autosave:"Your answers are saved in this browser while you take the exam.",reached:"Target reached.",notReached:"Still below target: review the articles for the questions you missed.",lockedReview:"Your membership has expired. Your score is kept, but questions and explanations are for members. Renew to see them again.",version:"Question bank version",reviewed:"Reviewed by",
+ subExtend:"Extend by 12 months",subTerms:"I accept the <a href=\"/condiciones/\" target=\"_blank\" style=\"color:var(--gold)\">purchase terms</a>: a single €45 payment (taxes included) for 12 months of access, with no automatic renewal.",immediate:"I want immediate access and accept that, once access begins, I lose the 14-day right of withdrawal (digital content).",receipts:"Payments",receiptLine:"%1 · €45 · access until %2",target:"Learning target: 70% correct.",examSize:"Choose the length: a quick test of 10, 25 or 50 questions, or the full 200. If the chosen block or level has fewer, all available questions are included.",size:"Questions",sizeN:"%1 questions",sizeFull:"Full · 200",mixT:"Multidisciplinary exam",mixL:"Random questions from several specialties, evenly mixed. Ideal for revision or a general mock exam.",mixSpecs:"Specialties",mixAll:"All",mixNone:"None",mixPick:"Tick at least one specialty.",mixStart:"Start mixed exam",resumeT:"You have an unfinished exam:",resumeB:"Resume exam",nextBlank:"Go to next unanswered",autosave:"Your answers are saved in this browser while you take the exam.",reached:"Target reached.",notReached:"Still below target: review the articles for the questions you missed.",lockedReview:"Your membership has expired. Your score is kept, but questions and explanations are for members. Renew to see them again.",version:"Question bank version",reviewed:"Reviewed by",
  pay:"Subscribe for €45 a year",payVerify:"Confirm your email before paying.",payOff:"Payment is not enabled on the server yet.",preparing:"Preparing payment…",
  payOk:"Payment received. Activating your access…",payActive:"Done! Your access is active.",payWait:"Stripe has not confirmed the payment yet. If you paid, it will activate within minutes; reload the page.",payCancel:"You cancelled the payment. Nothing was charged.",
- examsTitle:"Exams",lotsLine:"%1 of %2 full exams available",examN:"Exam %1",whichExam:"Exam",soon:"coming soon",pdfT:"Download as PDF:",pdfExam:"full exam",pdfAns:"answers",examsLead:"Each specialty has up to 5 full 200-question exams. Choose a specialty, an exam and, if you like, a block. You can also download each exam and its answers as PDF. When you finish you will see the review and receive your result by email.",
+ examsTitle:"Exams",lotsLine:"%1 of %2 full exams available",examN:"Exam %1",whichExam:"Exam",soon:"coming soon",pdfT:"Download as PDF:",pdfExam:"full exam",pdfAns:"answers",examsLead:"Each specialty has up to 5 full 200-question exams. Choose a specialty, an exam and, if you like, a block, a level and a quick test of 10, 25 or 50 questions. You can also download each exam and its answers as PDF. When you finish you will see the review and receive your result by email.",
  block:"Block",allBlocks:"All blocks",level:"Level",allLevels:"All levels",est:"Students",pro:"Professionals",enf:"Nursing",opt:"Optics and optometry",hig:"Dental hygiene",aud:"Audiology",count:"Questions",questions:"questions",
  start:"Start exam",locked:"Exams are for members.",lockedSub:"Join for €45 a year",
  histTitle:"Your results",histNone:"You have not taken any exams yet.",date:"Date",exam:"Exam",result:"Result",see:"View",
@@ -191,24 +191,50 @@ async function loadCatalog() {
   const onlyEs = b => bl(b) !== lang ? (lang === "en" ? " · Spanish only" : "") : "";
   const pdfLinks = b => b.pdf ? '<p class="minor pdfs" style="margin:12px 0 0">' + t("pdfT") + ' <a href="/api/?a=pdf&bank=' + encodeURIComponent(b.id) + '&kind=examen&lang=' + bl(b) + '">' + t("pdfExam") + '</a> · <a href="/api/?a=pdf&bank=' + encodeURIComponent(b.id) + '&kind=respuestas&lang=' + bl(b) + '">' + t("pdfAns") + "</a></p>" : "";
   const meta = b => b.total + " " + t("questions") + onlyEs(b) + (b.reviewer ? " · " + t("reviewed") + ": " + esc(b.reviewer) + " (" + fdate(b.version) + ")" : "");
-  $("#catalog").innerHTML = '<div id="resume"></div><p class="minor" style="margin:0 0 14px">' + t("examSize") + "</p>" + specs.map(g => {
+  const LVLS = ["est", "pro", "enf", "opt", "hig", "aud"];
+  const lvlCount = (b, cat) => { const n = {}; Object.entries(b.cats).forEach(([k, c]) => { if (cat !== "all" && k !== cat) return; LVLS.forEach(l => { if (c[l]) n[l] = (n[l] || 0) + c[l]; }); }); return n; };
+  const lvlOpts = (b, cat, cur) => { const n = lvlCount(b, cat); return '<option value="all">' + t("allLevels") + "</option>" + LVLS.filter(l => n[l]).map(l => '<option value="' + l + '"' + (l === cur ? " selected" : "") + ">" + t(l) + " · " + n[l] + " " + t("questions") + "</option>").join(""); };
+  const SIZES = [10, 25, 50, 100, 200];
+  const sizeOpts = def => SIZES.map(n => '<option value="' + n + '"' + (n === def ? " selected" : "") + ">" + (n === 200 ? t("sizeFull") : fmt(t("sizeN"), n)) + "</option>").join("");
+  const mixLv = ["est", "pro"].map(l => '<option value="' + l + '">' + t(l) + "</option>").join("");
+  const mix = '<form class="bank mix" id="mixF"><h3>' + t("mixT") + '</h3><p class="minor" style="margin:0 0 14px">' + t("mixL") + "</p>" +
+    '<fieldset class="specs"><legend>' + t("mixSpecs") + ' <button type="button" class="linkbtn" data-all="1">' + t("mixAll") + '</button> · <button type="button" class="linkbtn" data-all="0">' + t("mixNone") + "</button></legend>" +
+    specs.map(g => '<label><input type="checkbox" name="spec" value="' + esc(g.spec) + '" checked> ' + esc(g.lots[0].name[li]) + "</label>").join("") + "</fieldset>" +
+    '<div class="row"><label class="field">' + t("level") + '<select name="lvl"><option value="all">' + t("allLevels") + "</option>" + mixLv + '</select></label><label class="field">' + t("size") + '<select name="n">' + sizeOpts(25) + "</select></label></div>" +
+    '<button class="btn primary">' + t("mixStart") + '</button><p class="minor fmsg" role="alert"></p></form>';
+  $("#catalog").innerHTML = '<div id="resume"></div><p class="minor" style="margin:0 0 14px">' + t("examSize") + "</p>" + mix + specs.map(g => {
     const b = g.lots[0], cats = Object.entries(b.cats);
     const lotOpts = Array.from({length: Math.max(LOTS, g.lots.length)}, (_, i) => { const l = g.lots[i]; return '<option value="' + (l ? esc(l.id) : "") + '"' + (l ? "" : " disabled") + ">" + fmt(t("examN"), i + 1) + (l ? " · " + l.total + " " + t("questions") : " · " + t("soon")) + "</option>"; }).join("");
     return '<form class="bank" data-bank="' + esc(b.id) + '"><h3>' + esc(b.name[li]) + '</h3><p class="minor" style="margin:0 0 6px"><b>' + lotsLine(g) + '</b> · <a href="' + esc(b.site) + '" target="_blank" rel="noopener">' + esc(b.site.replace("https://", "")) + '</a></p><p class="minor meta" style="margin:0 0 14px">' + meta(b) + "</p>" +
-      '<div class="row" style="grid-template-columns:1fr 1fr"><label class="field">' + t("whichExam") + '<select name="lot">' + lotOpts + '</select></label><label class="field">' + t("block") + '<select name="cat"><option value="all">' + t("allBlocks") + "</option>" + cats.map(([k, c]) => '<option value="' + esc(k) + '">' + esc(c.name[li]) + "</option>").join("") + "</select></label>" +
+      '<div class="row r4"><label class="field">' + t("whichExam") + '<select name="lot">' + lotOpts + '</select></label><label class="field">' + t("block") + '<select name="cat"><option value="all">' + t("allBlocks") + "</option>" + cats.map(([k, c]) => '<option value="' + esc(k) + '">' + esc(c.name[li]) + "</option>").join("") + "</select></label>" +
+      '<label class="field">' + t("level") + '<select name="lvl">' + lvlOpts(b, "all") + "</select></label>" +
+      '<label class="field">' + t("size") + '<select name="n">' + sizeOpts(200) + "</select></label>" +
       "</div>" +
       '<button class="btn primary">' + t("start") + '</button><p class="minor fmsg" role="alert"></p><div class="pdfbox">' + pdfLinks(b) + "</div></form>";
   }).join("");
-  document.querySelectorAll("form.bank").forEach(f => {
+  document.querySelectorAll("form.bank:not(.mix)").forEach(f => {
     const sel = f.querySelector("select[name=lot]");
-    sel.onchange = () => { const b = S.catalog.find(x => x.id === sel.value); if (!b) return; f.dataset.bank = b.id; f.querySelector(".meta").innerHTML = meta(b); f.querySelector(".pdfbox").innerHTML = pdfLinks(b); };
+    const lv = f.querySelector("select[name=lvl]"), cs = f.querySelector("select[name=cat]");
+    const relvl = () => { const b = S.catalog.find(x => x.id === f.dataset.bank); if (b) lv.innerHTML = lvlOpts(b, cs.value, lv.value); };
+    cs.onchange = relvl;
+    sel.onchange = () => { const b = S.catalog.find(x => x.id === sel.value); if (!b) return; f.dataset.bank = b.id; f.querySelector(".meta").innerHTML = meta(b); f.querySelector(".pdfbox").innerHTML = pdfLinks(b); relvl(); };
     f.onsubmit = async e => {
       e.preventDefault(); const btn = f.querySelector("button"); btn.disabled = true;
       const fd = Object.fromEntries(new FormData(f));
-      try { openExam(await api("start", {bank: f.dataset.bank, cat: fd.cat, lvl: "all", lang}));
+      try { openExam(await api("start", {bank: f.dataset.bank, cat: fd.cat, lvl: fd.lvl || "all", n: +fd.n || 200, lang}));
       } catch (c) { f.querySelector(".fmsg").textContent = errText(c); btn.disabled = false; }
     };
   });
+  const mf = $("#mixF");
+  mf.querySelectorAll("[data-all]").forEach(b => b.onclick = () => mf.querySelectorAll("input[name=spec]").forEach(c => { c.checked = b.dataset.all === "1"; }));
+  mf.onsubmit = async e => {
+    e.preventDefault(); const btn = mf.querySelector("button.primary"), msg = mf.querySelector(".fmsg");
+    const sp = [...mf.querySelectorAll("input[name=spec]:checked")].map(c => c.value);
+    if (!sp.length) { msg.textContent = t("mixPick"); return; }
+    btn.disabled = true;
+    try { openExam(await api("start", {bank: "mix", specs: sp.length === specs.length ? [] : sp, lvl: mf.lvl.value, n: +mf.n.value, lang}));
+    } catch (c) { msg.textContent = errText(c); btn.disabled = false; }
+  };
   try { const o = (await api("open")).exam;
     if (o && $("#resume")) { const done = loadAns(o).filter(x => x !== null).length;
       $("#resume").innerHTML = '<div class="msg warn">' + t("resumeT") + " " + esc(o.bank) + (o.cat ? " · " + esc(o.cat) : "") + " (" + fmt(t("answered"), done, o.questions.length) + '). <button class="btn primary" id="resumeB" style="margin-left:8px">' + t("resumeB") + "</button></div>";
@@ -224,7 +250,7 @@ async function loadHistory() {
   let rows; try { rows = (await api("history")).attempts; } catch (c) { $("#hist").textContent = errText(c); return; }
   if (!rows.length) { $("#hist").innerHTML = '<p class="minor">' + t("histNone") + "</p>"; return; }
   $("#hist").innerHTML = '<table class="hist"><thead><tr><th>' + t("date") + "</th><th>" + t("exam") + "</th><th>" + t("result") + "</th><th></th></tr></thead><tbody>" +
-    rows.map(r => "<tr><td>" + fdate(r.finished_at) + "</td><td>" + esc(r.bank_name) + (r.cat_name ? " · " + esc(r.cat_name) : "") + "</td><td><b>" + r.score + "/" + r.total + "</b> (" + Math.round(100 * r.score / r.total) + " %)</td><td><button class='linkbtn' data-att='" + r.id + "'>" + t("see") + "</button></td></tr>").join("") + "</tbody></table>";
+    rows.map(r => "<tr><td>" + fdate(r.finished_at) + "</td><td>" + esc(r.bank_name) + (r.cat_name ? " · " + esc(r.cat_name) : "") + (r.lvl && r.lvl !== "all" && T[lang][r.lvl] ? " · " + t(r.lvl) : "") + "</td><td><b>" + r.score + "/" + r.total + "</b> (" + Math.round(100 * r.score / r.total) + " %)</td><td><button class='linkbtn' data-att='" + r.id + "'>" + t("see") + "</button></td></tr>").join("") + "</tbody></table>";
   document.querySelectorAll("[data-att]").forEach(b => b.onclick = () => openAttempt(b.dataset.att));
 }
 async function openAttempt(id) {
@@ -256,10 +282,10 @@ window.addEventListener("beforeunload", e => { if (S.view === "exam" && S.exam &
 function renderReview() {
   const R = S.review, pct = R.total ? Math.round(100 * R.score / R.total) : 0;
   const list = R.questions.map((q, i) => [q, i]).filter(([q]) => !S.onlyWrong || !q.ok);
-  app('<button class="linkbtn" id="back">← ' + t("back") + '</button><p class="eyebrow" style="margin-top:20px">' + esc(R.bank) + (R.cat ? " · " + esc(R.cat) : "") + "</p>" +
+  app('<button class="linkbtn" id="back">← ' + t("back") + '</button><p class="eyebrow" style="margin-top:20px">' + esc(R.bank) + (R.cat ? " · " + esc(R.cat) : "") + (R.lvl && R.lvl !== "all" && T[lang][R.lvl] ? " · " + t(R.lvl) : "") + "</p>" +
     '<div class="card"><p class="minor" style="margin:0">' + t("yourScore") + '</p><div class="score">' + R.score + " / " + R.total + ' <small style="font-size:28px">(' + pct + " %)</small></div>" +
     '<p class="minor">' + t("target") + " <b>" + (pct >= 70 ? t("reached") : t("notReached")) + '</b></p><p class="minor">' + (R.locked ? t("lockedReview") + "</p><p class=\"minor\">" : "") + (R.mailed ? t("mailed") + " <b>" + esc(R.email) + "</b>." : t("notMailed")) + "</p>" + (R.version ? '<p class="minor">' + (R.reviewer ? t("reviewed") + ": " + esc(R.reviewer) + " · " : "") + t("version") + ": " + fdate(R.version) + "</p>" : "") + (R.locked ? "" : '<button class="btn" id="filter">' + (S.onlyWrong ? t("showAll") : t("onlyWrong")) + "</button>") + "</div>" +
-    list.map(([q, i]) => '<div class="exam-q"><p class="qn">' + fmt(t("qOf"), i + 1, R.total) + "</p><h3>" + esc(q.q) + "</h3>" +
+    list.map(([q, i]) => '<div class="exam-q"><p class="qn">' + fmt(t("qOf"), i + 1, R.total) + (q.spec ? " · " + esc(q.spec) : "") + "</p><h3>" + esc(q.q) + "</h3>" +
       q.o.map((o, k) => '<div class="answer' + (k === q.correct ? " right" : (k === q.answer ? " wrong" : "")) + '"><span>' + (k === q.correct ? "✓ " : (k === q.answer ? "✗ " : "")) + esc(o) + "</span></div>").join("") +
       (q.answer === null ? '<p class="minor">' + t("blank") + "</p>" : "") +
       '<div class="explain">' + esc(q.x) + '<br><a href="' + esc(q.url) + '" target="_blank" rel="noopener">' + t("read") + " " + esc(q.t) + " →</a></div></div>").join(""));
