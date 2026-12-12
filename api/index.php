@@ -153,7 +153,7 @@ case 'catalog':
     $list = [];
     foreach (banks() as $b) {
         $cats = [];
-        foreach ($b['cats'] as $k => $names) $cats[$k] = ['name' => $names, 'est' => 0, 'pro' => 0]; // + 'enf' (Pediatría), 'opt' (Oftalmología) o 'hig' (Odontología) si el banco los usa
+        foreach ($b['cats'] as $k => $names) $cats[$k] = ['name' => $names, 'est' => 0, 'pro' => 0]; // + 'enf' (Pediatría), 'opt' (Oftalmología), 'hig' (Odontología) o 'aud' (Otorrinolaringología) si el banco los usa
         foreach ($b['questions'] as $qq) if (empty($qq['retired']) && !isset($cats[$qq['cat']][$qq['lvl']])) $cats[$qq['cat']][$qq['lvl']] = 0;
         foreach ($b['questions'] as $qq) if (empty($qq['retired'])) $cats[$qq['cat']][$qq['lvl']]++;
         $list[] = ['id' => $b['id'], 'spec' => $b['spec'], 'lot' => $b['lot'], 'pdf' => is_file(pdf_path($b['id'], 'examen', 'es')), 'name' => $b['name'], 'site' => $b['site'], 'total' => count(array_filter($b['questions'], fn($x) => empty($x['retired']))),
@@ -200,7 +200,7 @@ case 'start':
     if (!$b) fail('bank');
     $cat = (string)($in['cat'] ?? 'all'); $lvl = 'all'; // un único nivel para todos los suscriptores
     if ($cat !== 'all' && !isset($b['cats'][$cat])) fail('cat');
-    if (!in_array($lvl, ['all', 'est', 'pro', 'enf', 'opt', 'hig'], true)) fail('lvl');
+    if (!in_array($lvl, ['all', 'est', 'pro', 'enf', 'opt', 'hig', 'aud'], true)) fail('lvl');
     $n = EXAM_SIZE;
     $lang = bank_lang($b, $in['lang'] ?? $u['lang']);
     $pool = array_values(array_filter($b['questions'], fn($x) => empty($x['retired']) && ($cat === 'all' || $x['cat'] === $cat) && ($lvl === 'all' || $x['lvl'] === $lvl)));

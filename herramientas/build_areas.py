@@ -51,7 +51,7 @@ for s, banks in specs.items():
                 urls=urls, qs=qs, langs=langs, sample=sample,
                 reviewer=b0.get('reviewer', ''), version=max(b.get('version', '') for b in banks))
 order = sorted(A, key=lambda s: A[s]['b0']['name'][0])
-SLUG_EN = {s: re.sub(r'[^a-z]+', '-', A[s]['b0']['name'][1].lower()).strip('-') for s in order}
+SLUG_EN = {s: re.sub(r'[^a-z]+', '-', re.sub(r'\s*\(.*?\)', '', A[s]['b0']['name'][1]).lower()).strip('-') for s in order}  # «Otolaryngology (ENT)» → otolaryngology
 
 FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">'
 CSS = '''<style>.area h1{font:400 clamp(34px,5vw,52px)/1.08 var(--serif,Georgia,serif);letter-spacing:-.02em;margin:0 0 12px}.area .lead{max-width:760px}
