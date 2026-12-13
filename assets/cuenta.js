@@ -111,6 +111,21 @@ function render() {
   renderHome();
 }
 
+// Si se llega con ?banco=<especialidad> (desde una pedia), se recuerda qué exámenes acaba de ver anunciados.
+async function bankPromo() {
+  const want = params.get("banco"); if (!want) return;
+  try { if (!S.catalog) S.catalog = (await api("catalog")).banks; } catch (c) { return; }
+  const box = $("#bankPromo"); if (!box) return;
+  const base = S.catalog.find(b => b.id === want) || S.catalog.find(b => b.spec === want); if (!base) return;
+  const lots = S.catalog.filter(b => b.spec === base.spec), li = lang === "es" ? 0 : 1, n = lots.length, q = base.total;
+  const name = base.name[li];
+  const nums = lang === "es" ? ["", "un", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez"] : ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+  const nw = nums[n] || String(n);
+  box.innerHTML = '<div class="card bank-promo"><h2>' + (lang === "es" ? "Exámenes de " : "") + esc(name) + (lang === "es" ? "" : " exams") + '</h2><p>' +
+    (lang === "es" ? "Accede a " + nw + (n === 1 ? " examen" : " exámenes") + " de " + q + " preguntas, con explicaciones y fichas para repasar. La suscripción anual de 45 € incluye también los exámenes de las demás especialidades de Medpedia."
+                   : "Get access to " + nw + (n === 1 ? " exam" : " exams") + " of " + q + " questions, with explanations and articles to revise. The 45 € annual subscription also includes the exams for every other Medpedia specialty.") + "</p></div>";
+}
+
 // ---------- Entrar / crear cuenta ----------
 function renderAuth() {
   const tab = S.tab;
@@ -118,11 +133,12 @@ function renderAuth() {
   if (tab === "login") form = '<form id="f"><label class="field">' + t("email") + '<input name="email" type="email" autocomplete="email" required></label><label class="field">' + t("password") + '<input name="password" type="password" autocomplete="current-password" required></label><button class="btn primary">' + t("doLogin") + "</button></form>";
   if (tab === "register") form = '<form id="f"><label class="field">' + t("name") + '<input name="name" autocomplete="name" maxlength="120"></label><label class="field">' + t("email") + '<input name="email" type="email" autocomplete="email" required></label><label class="field">' + t("password8") + '<input name="password" type="password" autocomplete="new-password" minlength="8" required></label><label class="field">' + t("profile") + '<select name="profile"><option value="medico">' + t("pMedico") + '</option><option value="estudiante" selected>' + t("pEst") + '</option><option value="otro">' + t("pOtro") + '</option></select></label><label class="check"><input type="checkbox" name="terms" required><span>' + t("terms") + '</span></label><button class="btn primary">' + t("doRegister") + "</button></form>";
   if (tab === "forgot") form = '<form id="f"><label class="field">' + t("email") + '<input name="email" type="email" autocomplete="email" required></label><button class="btn primary">' + t("doForgot") + "</button></form>";
-  app('<p class="eyebrow">MEDPEDIA.NET</p><h1>' + t("title") + '</h1><p class="acc-lead">' + t("authLead") + '</p>' + flashHTML() +
+  app('<p class="eyebrow">MEDPEDIA.NET</p><h1>' + t("title") + '</h1><p class="acc-lead">' + t("authLead") + '</p><div id="bankPromo"></div>' + flashHTML() +
     '<div class="acc-grid"><div class="card"><div class="tabs" role="tablist">' +
     ["login", "register", "forgot"].map(k => '<button role="tab" data-tab="' + k + '" aria-selected="' + (k === tab) + '">' + t({login: "tabLogin", register: "tabRegister", forgot: "tabForgot"}[k]) + "</button>").join("") +
     '</div><div id="fmsg"></div>' + form + "</div>" + priceCard(false) + "</div>");
   document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => { S.tab = b.dataset.tab; render(); });
+  bankPromo();
   $("#f").onsubmit = async e => {
     e.preventDefault();
     const fd = Object.fromEntries(new FormData(e.target)); fd.lang = lang; fd.terms = !!fd.terms;

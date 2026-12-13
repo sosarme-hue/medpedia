@@ -47,3 +47,4 @@ table.hist th{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:v
 .sticky-bar #cnt{margin-right:auto!important}
 @media(max-width:600px){.sticky-bar{flex-wrap:wrap}.sticky-bar .btn{flex:1;padding:10px}}
 .footer-links a{color:#c5e5d8;font-size:12px}
+.bank-promo{margin:0 0 22px;border-left:4px solid var(--gold)}.bank-promo h2{margin:0 0 8px;font-size:1.35rem}.bank-promo p{margin:0;color:var(--muted)}
