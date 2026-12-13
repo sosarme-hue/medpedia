@@ -22,8 +22,8 @@ const FIX = [['<b id="demoSpec">Cardiología</b>', '<b id="demoSpec">Cardiology<
   ['historial-es.png', 'historial-en.png'], [/oncologia-es\.pdf/g, 'oncologia-en.pdf'], ['<noscript><p class="noscript">Activa JavaScript para cambiar de idioma, filtrar el directorio y realizar la muestra. / Enable JavaScript', '<noscript><p class="noscript">Enable JavaScript']];
 for (const [x, y] of FIX) { if (typeof x === 'string' && !s.includes(x)) miss.push(x.slice(0, 30)); s = s.replace(x, y); }
 s = s.replace('<html lang="es">', '<html lang="en">');
-s = s.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="Medpedia: medical encyclopedias and self-assessment for doctors and medical students. One membership for €45 a year.">');
-s = s.replace(/<title>[^<]*<\/title>/, '<title>Medpedia · Connected medical knowledge</title>');
+s = s.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="Test your knowledge with 25,000 multiple-choice questions across 25 medical specialties, with explanations and linked encyclopedias. Free practice test, no sign-up.">');
+s = s.replace(/<title>[^<]*<\/title>/, '<title>Medicine quiz: 25,000 questions across 25 specialties · Medpedia</title>');
 s = s.replace('<link rel="canonical" href="https://medpedia.net/">', '<link rel="canonical" href="https://medpedia.net/en/">');
 s = s.replace('<button id="es" aria-pressed="true">ES</button><button id="en" aria-pressed="false">EN</button>', '<button id="es" aria-pressed="false">ES</button><button id="en" aria-pressed="true">EN</button>');
 s = s.replace('placeholder="Busca una enfermedad, prueba, fármaco o especialidad…"', 'placeholder="Search a condition, test, drug or specialty…"');

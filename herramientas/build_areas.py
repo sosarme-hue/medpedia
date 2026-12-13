@@ -53,7 +53,7 @@ for s, banks in specs.items():
 order = sorted(A, key=lambda s: A[s]['b0']['name'][0])
 SLUG_EN = {s: re.sub(r'[^a-z]+', '-', re.sub(r'\s*\(.*?\)', '', A[s]['b0']['name'][1]).lower()).strip('-') for s in order}  # «Otolaryngology (ENT)» → otolaryngology
 
-FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">'
+FONTS = '<link rel="stylesheet" href="/assets/fonts/fonts.css">'
 CSS = '''<style>.area h1{font:400 clamp(34px,5vw,52px)/1.08 var(--serif,Georgia,serif);letter-spacing:-.02em;margin:0 0 12px}.area .lead{max-width:760px}
 .crumbs{font:500 12px var(--mono,monospace);letter-spacing:.04em;color:var(--n-subtle,#777);margin:0 0 18px}.crumbs a{color:inherit}
 .facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0}.facts div{background:#fff;border:1px solid var(--n-line,#e5e5e5);border-radius:12px;padding:14px 16px}.facts b{display:block;font:400 26px var(--serif,Georgia,serif)}.facts span{font:500 11px var(--mono,monospace);letter-spacing:.05em;text-transform:uppercase;color:var(--n-subtle,#777)}

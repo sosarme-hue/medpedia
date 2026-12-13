@@ -48,3 +48,35 @@ CREATE TABLE IF NOT EXISTS throttle (
   at CHAR(19) NOT NULL,
   INDEX (k, at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Analítica propia sin cookies: no guarda IP ni navegador, y vh es un resumen que cambia cada día (visitantes únicos del día).
+CREATE TABLE IF NOT EXISTS stats (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  day CHAR(10) NOT NULL,
+  ev VARCHAR(20) NOT NULL,
+  path VARCHAR(120) NOT NULL DEFAULT '',
+  src VARCHAR(80) NOT NULL DEFAULT '',
+  lang CHAR(2) NOT NULL DEFAULT '',
+  dev CHAR(1) NOT NULL DEFAULT '',
+  vh CHAR(16) NOT NULL DEFAULT '',
+  at CHAR(19) NOT NULL,
+  INDEX (day, ev)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+-- Correos del examen gratuito (con consentimiento expreso y confirmación por correo).
+CREATE TABLE IF NOT EXISTS leads (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  email VARCHAR(190) NOT NULL UNIQUE,
+  lang CHAR(2) NOT NULL DEFAULT 'es',
+  spec VARCHAR(40) NOT NULL DEFAULT '',
+  score INT NULL,
+  total INT NULL,
+  src VARCHAR(80) NOT NULL DEFAULT '',
+  consent_text VARCHAR(255) NOT NULL,
+  consent_at CHAR(19) NOT NULL,
+  confirm_hash CHAR(64) NULL,
+  confirmed_at CHAR(19) NULL,
+  unsub_token CHAR(48) NOT NULL,
+  unsubscribed_at CHAR(19) NULL,
+  created_at CHAR(19) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

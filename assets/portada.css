@@ -55,7 +55,7 @@
 .cmp tbody th{text-align:left;font-weight:500}
 .cmp thead th{font:500 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--n-subtle);background:var(--n-sunken)}
 .cmp .sub{background:var(--n-accent-soft)}.cmp thead th.sub{background:var(--n-accent);color:#fff}
-.cmp td.y{color:#15803d;font-weight:600}.cmp td.n{color:#a3a3a0}
+.cmp td.y{color:#166534;font-weight:600}.cmp td.n{color:#a3a3a0}
 .cmp tfoot td{border-bottom:0;padding:18px}.cmp tfoot .btn{margin-left:0}
 /* Acerca de */
 .about-sec{background:#fff}
@@ -71,3 +71,10 @@
 .method{grid-template-columns:1fr 1fr}.about{grid-template-columns:1fr;gap:26px}.photo{width:180px;height:210px;margin:0 auto}}
 @media (max-width:560px){.fx{padding:20px;border-radius:14px}.method{grid-template-columns:1fr}.cmp th,.cmp td{padding:10px 8px;font-size:13px}.btn.big{width:100%}.hero .actions{flex-direction:column;align-items:stretch}.hero .actions .btn{margin-left:0}.hero .descr{font-size:18px}}
 .about-id{font:500 13px var(--mono);color:var(--n-subtle);margin:-8px 0 16px}.about-id a{color:var(--n-accent)}
+.pricing .price-card .eyebrow{color:#5f5f5c}
+.demo-cta{display:none}.dirmore,.cmp-both{display:none}
+@media(max-width:760px){.directory.short>:nth-child(n+9){display:none}.dirmore:not([hidden]){display:flex;width:100%;justify-content:center;margin:4px 0 18px}.cmp tr.both{display:none}.cmp-both{display:block;font-size:14px;color:#506970;margin:10px 0 0}}
+.fx-lead{margin-top:22px;padding:18px;border:1px solid #dcdcd8;border-radius:12px;background:#fafaf9}.fx-lead-t{font-weight:600;margin:0 0 4px}.fx-lead .fx-row{display:flex;gap:8px;margin:12px 0 10px}.fx-lead input[type=email]{flex:1;min-width:0;height:44px;border:1px solid #dcdcd8;border-radius:10px;padding:0 12px;font:inherit}
+.fx-consent{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#3d3d3a;line-height:1.45}.fx-consent input{margin-top:3px}.fx-lead-msg{color:#b91c1c;font-size:14px;margin:8px 0 0}.fx-lead-msg:empty{display:none}.fx-lead-ok{margin-top:18px;padding:14px 16px;border-radius:10px;background:#ecfdf3;color:#14532d;font-weight:500}
+@media(max-width:560px){.fx-lead .fx-row{flex-direction:column}.fx-lead input[type=email]{flex:none;width:100%}}
+.fx-lead{text-align:left}

@@ -53,6 +53,7 @@ case 'register':
     $u = one('SELECT * FROM users WHERE email = ?', [$email]);
     session_regenerate_id(true); $_SESSION['uid'] = (int)$u['id'];
     send_verify($u);
+    track('signup', '', '', $u['lang']);
     out(['ok' => true, 'user' => public_user($u)]);
 
 case 'resend':
@@ -147,6 +148,7 @@ case 'checkout':
     $res = json_decode((string)curl_exec($ch), true);
     $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     if ($code !== 200 || empty($res['url'])) { error_log('Medpedia checkout: ' . json_encode($res)); fail('stripe', 502); }
+    track('checkout', '', '', $u['lang']);
     out(['url' => $res['url']]);
 
 case 'catalog':

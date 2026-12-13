@@ -28,3 +28,5 @@ Sin `stripe.secret` el botón de pago queda desactivado y la web funciona igual.
 python3 herramientas/build_banco.py <carpeta-q> <web-clonada> https://cardiolopedia.com cardiologia "Cardiología|Cardiology" cats.json privado/banco/cardiologia.json
 ```
 y añadir el dominio a `EXAMS` en `index.html`.
+
+Vista previa al compartir y datos estructurados: después de build_en.js o de regenerar páginas, ejecutar `python3 herramientas/meta_social.py`.
