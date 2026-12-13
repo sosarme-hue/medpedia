@@ -34,7 +34,7 @@ for s, banks in sorted(specs.items(), key=lambda kv: kv[1][0]['name'][0]):
             for q in qs:
                 urls[q['es'].get('url') or ''] += 1
                 titles.setdefault(q['es'].get('url') or '', q[L if L in langs else 'es'].get('t') or '')
-            lis.append('<tr><td>' + (f'Examen {b.get("lot",1)}' if es else f'Exam {b.get("lot",1)}') + f'</td><td>{n}</td><td>{h(b.get("reviewer",""))}</td><td>{h(fdate(b.get("version",""), es))}</td></tr>')
+            lis.append('<tr><td>' + (f'Examen {b.get("lot",1)}' if es else f'Exam {b.get("lot",1)}') + f'</td><td>{n}</td><td>{'IA (Claude) · supervisión: Dr. Rosàs Navarro' if es else 'AI (Claude) · oversight: Dr. Rosàs Navarro'}</td><td>{h(fdate(b.get("version",""), es))}</td></tr>')
         cats = collections.Counter(q['cat'] for b in banks for q in b['questions'] if not q.get('retired'))
         catli = ', '.join(f'{h(b0["cats"][k][i])} ({c})' for k, c in cats.most_common() if k in b0['cats'])
         ex = [u for u, _ in urls.most_common() if u][:3]
@@ -65,7 +65,8 @@ page = f'''<!doctype html>
 <li><b>Cuatro opciones, una correcta.</b> Tres distractores plausibles, sin «todas las anteriores», con una explicación breve de la respuesta correcta.</li>
 <li><b>Sin repeticiones.</b> Las 1.000 preguntas de una especialidad son distintas entre sus 5 exámenes; una comprobación automática lo verifica al generar cada banco.</li>
 <li><b>Enlaces comprobados.</b> Antes de publicar, se comprueba que cada enlace lleva a una ficha que existe.</li>
-<li><b>Revisión identificable.</b> Cada banco lleva el nombre de quien lo ha revisado y la fecha de su versión, que verás también al hacer el examen y en los PDF.</li>
+<li><b>Uso de inteligencia artificial.</b> Las preguntas, las explicaciones y su revisión se elaboran con IA (Claude, de Anthropic) a partir de las fichas de cada enciclopedia, con comprobaciones automáticas. El Dr. Alejandro Rosàs Navarro, médico de atención primaria, supervisa el proyecto, decide qué se publica y corrige los errores que se comunican. No hay un comité de especialistas revisando cada pregunta.</li>
+<li><b>Versión identificable.</b> Cada banco indica cómo se ha revisado y la fecha de su versión, que verás también al hacer el examen.</li>
 <li><b>Correcciones.</b> Si encuentras un error, escribe a <a href="mailto:info@medpedia.net">info@medpedia.net</a>; se corrige y se publica una versión nueva del banco.</li></ul>
 <p>Es autoevaluación educativa: no da créditos oficiales ni sustituye la valoración médica individual.</p>
 <h2 style="margin-top:30px">Ficha de revisión de cada banco</h2>
@@ -77,7 +78,8 @@ page = f'''<!doctype html>
 <li><b>Four options, one correct.</b> Three plausible distractors, no «all of the above», and a short explanation of the correct answer.</li>
 <li><b>No repeats.</b> A specialty's 1,000 questions are all different across its 5 exams; an automatic check verifies this when each bank is built.</li>
 <li><b>Checked links.</b> Before publishing, every link is checked to lead to an existing article.</li>
-<li><b>Identifiable review.</b> Each bank carries the reviewer's name and its version date, also shown during the exam and in the PDFs.</li>
+<li><b>Use of artificial intelligence.</b> Questions, explanations and their review are produced with AI (Claude, by Anthropic) from each encyclopedia\'s articles, with automated checks. Dr. Alejandro Rosàs Navarro, a primary care physician, oversees the project, decides what is published and corrects reported errors. There is no panel of specialists reviewing each question.</li>
+<li><b>Identifiable version.</b> Each bank states how it was reviewed and its version date, also shown during the exam.</li>
 <li><b>Corrections.</b> If you find a mistake, write to <a href="mailto:info@medpedia.net">info@medpedia.net</a>; it is fixed and a new bank version is published.</li></ul>
 <p>This is educational self-assessment: it gives no official credits and does not replace individual medical judgement.</p>
 <h2 style="margin-top:30px">Review record for each bank</h2>

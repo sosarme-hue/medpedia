@@ -352,7 +352,7 @@ function mail_result(array $r, array $u): bool {
     $title = $es ? "Tu resultado: {$r['score']} de {$r['total']} ($pct %)" : "Your result: {$r['score']} out of {$r['total']} ($pct%)";
     $goal = $es ? ('Objetivo orientativo: ' . TARGET_PCT . ' % de aciertos. ' . ($pct >= TARGET_PCT ? 'Objetivo alcanzado.' : 'Aún por debajo del objetivo.'))
                 : ('Learning target: ' . TARGET_PCT . '% correct. ' . ($pct >= TARGET_PCT ? 'Target reached.' : 'Still below target.'));
-    $rev = $r['reviewer'] ? ($es ? 'Revisión: ' : 'Reviewed by: ') . $r['reviewer'] . ' · ' . $r['version'] : '';
+    $rev = $r['reviewer'] ? ($es ? 'Revisión: ' : 'Review: ') . REVIEWER[$es ? 0 : 1] . ' · ' . $r['version'] : '';
     $html = '<p style="font:15px system-ui,sans-serif">' . h($scope) . ($rev ? '<br><span style="font-size:13px;color:#506970">' . h($rev) . '</span>' : '') . '</p><p style="font:14px system-ui,sans-serif;color:#506970">' . h($goal) . '</p>';
     $text = "$title\n$scope\n$goal\n\n";
     $wrong = array_filter($r['questions'], fn($x) => !$x['ok']);

@@ -7,6 +7,7 @@ const ACCESS_MONTHS = 12;
 const EXAM_SIZES = [10, 25, 50, 100, 200]; // tamaños que puede elegir el suscriptor
 const MIX = 'mix'; const MIX_NAME = ['Examen multidisciplinar', 'Multidisciplinary exam']; // examen con preguntas de varias especialidades
 const EXAM_SIZE = 200;   // preguntas por examen (o todas las disponibles si el bloque tiene menos)
+const REVIEWER = ['IA (Claude, de Anthropic) con supervisión editorial del Dr. Alejandro Rosàs Navarro', 'AI (Claude, by Anthropic) with editorial oversight by Dr. Alejandro Rosàs Navarro']; // cómo se revisan los bancos (se muestra en lugar del campo reviewer de los datos)
 const TARGET_PCT = 70;   // objetivo orientativo de aciertos
 
 function cfg(?string $key = null) {
