@@ -11,6 +11,7 @@
   "/especialidades/gastroenterologia/",
   "/especialidades/genetica/",
   "/especialidades/ginecologia/",
+  "/especialidades/hematologia/",
   "/especialidades/historia/",
   "/especialidades/microbiologia/",
   "/especialidades/neumologia/",
@@ -23,6 +24,7 @@
   "/especialidades/psicologia/",
   "/especialidades/psiquiatria/",
   "/especialidades/reumatologia/",
+  "/especialidades/traumatologia/",
   "/especialidades/uronefrologia/",
   "/en/specialties/",
   "/en/specialties/primary-care-and-family-medicine/",
@@ -35,6 +37,7 @@
   "/en/specialties/gastroenterology/",
   "/en/specialties/genetics/",
   "/en/specialties/obstetrics-and-gynaecology/",
+  "/en/specialties/haematology-and-transfusion-medicine/",
   "/en/specialties/history-of-medicine/",
   "/en/specialties/microbiology-and-infections/",
   "/en/specialties/respiratory-medicine/",
@@ -47,6 +50,7 @@
   "/en/specialties/psychology/",
   "/en/specialties/psychiatry/",
   "/en/specialties/rheumatology/",
+  "/en/specialties/orthopaedics-and-trauma-surgery/",
   "/en/specialties/urology-and-nephrology/"
  ],
  "en": {
@@ -60,6 +64,7 @@
   "gastroenterologia": "/en/specialties/gastroenterology/",
   "genetica": "/en/specialties/genetics/",
   "ginecologia": "/en/specialties/obstetrics-and-gynaecology/",
+  "hematologia": "/en/specialties/haematology-and-transfusion-medicine/",
   "historia": "/en/specialties/history-of-medicine/",
   "microbiologia": "/en/specialties/microbiology-and-infections/",
   "neumologia": "/en/specialties/respiratory-medicine/",
@@ -72,6 +77,7 @@
   "psicologia": "/en/specialties/psychology/",
   "psiquiatria": "/en/specialties/psychiatry/",
   "reumatologia": "/en/specialties/rheumatology/",
+  "traumatologia": "/en/specialties/orthopaedics-and-trauma-surgery/",
   "uronefrologia": "/en/specialties/urology-and-nephrology/"
  }
 }
