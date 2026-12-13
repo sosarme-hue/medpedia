@@ -78,3 +78,5 @@
 .fx-consent{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:#3d3d3a;line-height:1.45}.fx-consent input{margin-top:3px}.fx-lead-msg{color:#b91c1c;font-size:14px;margin:8px 0 0}.fx-lead-msg:empty{display:none}.fx-lead-ok{margin-top:18px;padding:14px 16px;border-radius:10px;background:#ecfdf3;color:#14532d;font-weight:500}
 @media(max-width:560px){.fx-lead .fx-row{flex-direction:column}.fx-lead input[type=email]{flex:none;width:100%}}
 .fx-lead{text-align:left}
+.photo-img{display:block;width:200px;height:auto;aspect-ratio:600/852;object-fit:cover;border-radius:18px;margin:0 auto;box-shadow:0 8px 24px rgba(15,15,15,.10)}
+@media(max-width:760px){.photo-img{width:150px}}
