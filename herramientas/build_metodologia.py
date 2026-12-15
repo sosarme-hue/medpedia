@@ -86,7 +86,7 @@ page = f'''<!doctype html>
 <ul class="toc">{"".join(f'<li><a href="#{h(s)}-en">{h(b[0]["name"][1])}</a></li>' for s,b in sorted(specs.items(), key=lambda kv: kv[1][0]["name"][0]))}</ul>
 {"".join(r.replace('<section class="bankcard" id="', '<section class="bankcard" id="', 1).replace('" ><h2>', '"><h2>') for r in [re.sub(r'id="([^"]+)"', r'id="\1-en"', x, count=1) for x in rows["en"]])}</div>
 </div></main>
-<footer><div class="wrap"><div class="footer-bar"><a class="brand" href="/">med<span>pedia</span></a><div class="footer-links"><a href="/aviso-legal/">Aviso legal</a><a href="/condiciones/">Condiciones</a><a href="/privacidad/">Privacidad</a></div></div></div></footer>
+<footer><div class="wrap"><div class="footer-bar"><a class="brand" href="/">med<span>pedia</span></a><div class="footer-links"><a href="/aviso-legal/">Aviso legal</a><a href="/condiciones/">Condiciones</a><a href="/privacidad/">Privacidad</a></div></div><div class="footer-bottom">© 2026 Alejandro Rosàs Navarro · Todos los derechos reservados</div></div></footer>
 <script>(function(){{var l="es";try{{l=localStorage.getItem("mp_lang")==="en"?"en":"es"}}catch(e){{}}
 function set(x){{l=x;try{{localStorage.setItem("mp_lang",x)}}catch(e){{}}document.documentElement.lang=x;document.getElementById("es").setAttribute("aria-pressed",x==="es");document.getElementById("en").setAttribute("aria-pressed",x==="en");document.getElementById("acc").textContent=x==="es"?"Mi cuenta":"My account";document.title=(x==="es"?"Metodología y revisión":"Methodology and review")+" · Medpedia";}}
 document.getElementById("es").onclick=function(){{set("es")}};document.getElementById("en").onclick=function(){{set("en")}};set(l);}})();</script>
