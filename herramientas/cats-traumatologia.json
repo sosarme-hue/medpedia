@@ -1,0 +1,46 @@
+{
+ "anatomia-exploracion": [
+  "Anatomía y exploración del aparato locomotor",
+  "Musculoskeletal anatomy and examination"
+ ],
+ "hombro-codo-mano": [
+  "Hombro, codo, muñeca y mano",
+  "Shoulder, elbow, wrist and hand"
+ ],
+ "columna": [
+  "Columna vertebral",
+  "Spine"
+ ],
+ "cadera-rodilla": [
+  "Pelvis, cadera y rodilla",
+  "Pelvis, hip and knee"
+ ],
+ "tobillo-pie": [
+  "Tobillo y pie",
+  "Ankle and foot"
+ ],
+ "fracturas-urgencias": [
+  "Fracturas, síntomas y urgencias",
+  "Fractures, symptoms and emergencies"
+ ],
+ "infantil-deporte": [
+  "Ortopedia infantil y medicina deportiva",
+  "Paediatric orthopaedics and sports medicine"
+ ],
+ "hueso-infeccion-tumores": [
+  "Hueso, infecciones, tumores y dolor crónico",
+  "Bone, infection, tumours and chronic pain"
+ ],
+ "fisioterapia-rehabilitacion-ortopedia": [
+  "Fisioterapia, rehabilitación y ortopedia técnica",
+  "Physiotherapy, rehabilitation and orthotics"
+ ],
+ "pruebas-tratamientos-farmacos": [
+  "Pruebas, tratamientos y fármacos",
+  "Tests, treatments and medicines"
+ ],
+ "guias-historia": [
+  "Guías, novedades, historia y personajes",
+  "Guidelines, advances, history and people"
+ ]
+}

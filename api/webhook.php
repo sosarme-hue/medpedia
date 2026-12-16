@@ -36,6 +36,7 @@ if (in_array($type, ['checkout.session.completed', 'checkout.session.async_payme
             [$s['id'], $uid, $amount, $cur, $until, now()]);
         q('UPDATE users SET access_until = ? WHERE id = ?', [$until, $uid]);
         $pdo->commit();
+        track('paid', '', '', (string)$u['lang']);
     } catch (Throwable $e) {
         $pdo->rollBack();
         if (one('SELECT id FROM payments WHERE stripe_session = ?', [$s['id']])) exit('duplicate'); // carrera entre reintentos

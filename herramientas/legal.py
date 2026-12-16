@@ -8,14 +8,14 @@ PAGES = {
 <p><b>Titular:</b> {name} · <b>NIF:</b> {nif} · <b>Domicilio:</b> {addr} · <b>Correo:</b> <a href="mailto:{mail}">{mail}</a></p>
 <p>Medpedia.net es un portal que reúne las enciclopedias médicas de la red «pedia» y ofrece, mediante suscripción, exámenes de autoevaluación para médicos, estudiantes de Medicina y otros profesionales sanitarios.</p>
 <p>Los contenidos son educativos e informativos. No sustituyen la valoración médica individual ni constituyen acreditación profesional ni créditos oficiales de formación.</p>
-<p>Los textos, preguntas y explicaciones son obra de su titular, salvo que se indique otra cosa. Las enciclopedias enlazadas tienen sus propias condiciones editoriales.</p>
+<h2>Propiedad intelectual</h2><p>Medpedia y todos sus contenidos (textos, preguntas, explicaciones, fotografías e ilustraciones propias, diseño, estructura, bases de datos y código) son obra de Alejandro Rosàs Navarro, que es su autor y titular de todos los derechos de propiedad intelectual. © 2026 Alejandro Rosàs Navarro. Todos los derechos reservados.</p><p>Queda prohibida la reproducción, distribución, comunicación pública o transformación, total o parcial, de estos contenidos por cualquier medio sin la autorización previa y por escrito del titular, salvo las citas breves con indicación de la fuente y enlace, en los términos del artículo 32 de la Ley de Propiedad Intelectual. Las imágenes o textos de terceros se identifican con su autor y licencia y pertenecen a sus titulares.</p><p>El nombre «Medpedia», su logotipo y el dominio medpedia.net pertenecen a su titular. Las enciclopedias enlazadas tienen sus propias condiciones editoriales.</p>
 <p>Ver también: <a href="/condiciones/">Condiciones de contratación</a> · <a href="/privacidad/">Privacidad y cookies</a>.</p>
 <p class="minor">Última actualización: {date}.</p>
 """, """
 <p><b>Owner:</b> {name} · <b>Tax ID (NIF):</b> {nif} · <b>Address:</b> {addr_en} · <b>Email:</b> <a href="mailto:{mail}">{mail}</a></p>
 <p>Medpedia.net brings together the medical encyclopedias of the «pedia» network and offers, by membership, self-assessment exams for doctors, medical students and other health professionals.</p>
 <p>Content is educational and informative. It does not replace individual medical assessment, nor does it provide professional accreditation or official training credits.</p>
-<p>Texts, questions and explanations belong to their owner unless stated otherwise. The linked encyclopedias have their own editorial terms.</p>
+<h2>Intellectual property</h2><p>Medpedia and all its content (texts, questions, explanations, original photographs and illustrations, design, structure, databases and code) are the work of Alejandro Rosàs Navarro, who is their author and owns all intellectual property rights. © 2026 Alejandro Rosàs Navarro. All rights reserved.</p><p>Reproduction, distribution, public communication or transformation of this content, in whole or in part, by any means, is prohibited without the owner's prior written permission, except for short quotations with credit and a link, as allowed by article 32 of the Spanish Intellectual Property Law. Third-party images or texts are credited with their author and licence and belong to their owners.</p><p>The name “Medpedia”, its logo and the medpedia.net domain belong to their owner. The linked encyclopedias have their own editorial terms.</p>
 <p>See also: <a href="/condiciones/">Terms of purchase</a> · <a href="/privacidad/">Privacy and cookies</a>.</p>
 <p class="minor">Last updated: {date_en}.</p>
 """),
@@ -109,7 +109,7 @@ TPL = """<!doctype html>
 <div lang="es"><p class="eyebrow">MEDPEDIA.NET</p><h1>{t_es}</h1>{body_es}</div>
 <div lang="en"><p class="eyebrow">MEDPEDIA.NET</p><h1>{t_en}</h1>{body_en}</div>
 </div></main>
-<footer><div class="wrap"><div class="footer-bar"><a class="brand" href="/">med<span>pedia</span></a><div class="footer-links"><a href="/aviso-legal/">Aviso legal</a><a href="/condiciones/">Condiciones</a><a href="/privacidad/">Privacidad</a></div></div></div></footer>
+<footer><div class="wrap"><div class="footer-bar"><a class="brand" href="/">med<span>pedia</span></a><div class="footer-links"><a href="/aviso-legal/">Aviso legal</a><a href="/condiciones/">Condiciones</a><a href="/privacidad/">Privacidad</a></div></div><div class="footer-bottom">© 2026 Alejandro Rosàs Navarro · Todos los derechos reservados</div></div></footer>
 <script>(function(){{var l="es";try{{l=localStorage.getItem("mp_lang")||l}}catch(e){{}}
 function set(x){{l=x;document.documentElement.lang=x;document.getElementById("es").setAttribute("aria-pressed",x==="es");document.getElementById("en").setAttribute("aria-pressed",x==="en");document.getElementById("acc").textContent=x==="es"?"Mi cuenta":"My account";document.title=(x==="es"?{tj_es}:{tj_en})+" · Medpedia";try{{localStorage.setItem("mp_lang",x)}}catch(e){{}}}}
 document.getElementById("es").onclick=function(){{set("es")}};document.getElementById("en").onclick=function(){{set("en")}};set(l);}})();</script>

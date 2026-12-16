@@ -4,7 +4,10 @@
 declare(strict_types=1);
 
 const ACCESS_MONTHS = 12;
+const EXAM_SIZES = [10, 25, 50, 100, 200]; // tamaños que puede elegir el suscriptor
+const MIX = 'mix'; const MIX_NAME = ['Examen multidisciplinar', 'Multidisciplinary exam']; // examen con preguntas de varias especialidades
 const EXAM_SIZE = 200;   // preguntas por examen (o todas las disponibles si el bloque tiene menos)
+const REVIEWER = ['IA (Claude, de Anthropic) con supervisión editorial del Dr. Alejandro Rosàs Navarro', 'AI (Claude, by Anthropic) with editorial oversight by Dr. Alejandro Rosàs Navarro']; // cómo se revisan los bancos (se muestra en lugar del campo reviewer de los datos)
 const TARGET_PCT = 70;   // objetivo orientativo de aciertos
 
 function cfg(?string $key = null) {
@@ -88,6 +91,39 @@ function hit(string $key): void {
     if (random_int(1, 50) === 1) q('DELETE FROM throttle WHERE at < ?', [gmdate('Y-m-d H:i:s', time() - 86400)]);
 }
 function ip(): string { return substr($_SERVER['REMOTE_ADDR'] ?? '0', 0, 64); }
+
+// ---------- Analítica propia y correos del examen gratuito ----------
+// Las tablas stats y leads se crean solas la primera vez (no hace falta volver a ejecutar instalar.php).
+function ensure_table(string $name): void {
+    static $done = [];
+    if (isset($done[$name])) return;
+    $done[$name] = true;
+    foreach (explode(';', file_get_contents(__DIR__ . '/schema-mysql.sql')) as $sql) {
+        if (!preg_match('/CREATE TABLE IF NOT EXISTS ' . preg_quote($name, '/') . '\b/', $sql)) continue;
+        $sql = preg_replace('/^--.*$/m', '', $sql);
+        if (db()->getAttribute(PDO::ATTR_DRIVER_NAME) === 'sqlite') { // solo para pruebas locales
+            $sql = preg_replace(['/INT UNSIGNED AUTO_INCREMENT PRIMARY KEY/', '/\) ENGINE=.*$/s', '/,\s*INDEX \([^)]*\)/'], ['INTEGER PRIMARY KEY AUTOINCREMENT', ')', ''], $sql);
+        }
+        db()->exec($sql);
+    }
+}
+function visitor_hash(): string { // cambia cada día; no permite seguir a nadie de un día para otro
+    $salt = (string)(cfg('stats_salt') ?? '') . (string)(cfg('db')['pass'] ?? '') . 'medpedia';
+    return substr(hash_hmac('sha256', ip() . '|' . ($_SERVER['HTTP_USER_AGENT'] ?? '') . '|' . gmdate('Y-m-d'), $salt), 0, 16);
+}
+function track(string $ev, string $path = '', string $src = '', string $lang = ''): void {
+    try {
+        ensure_table('stats');
+        $ua = (string)($_SERVER['HTTP_USER_AGENT'] ?? '');
+        q('INSERT INTO stats (day, ev, path, src, lang, dev, vh, at) VALUES (?,?,?,?,?,?,?,?)',
+            [gmdate('Y-m-d'), substr($ev, 0, 20), mb_substr($path, 0, 120), mb_substr($src, 0, 80), substr($lang, 0, 2), preg_match('/Mobi|Android|iPhone/i', $ua) ? 'm' : 'd', visitor_hash(), now()]);
+    } catch (Throwable $e) { error_log('Medpedia stats: ' . $e->getMessage()); }
+}
+function is_admin(?array $u): bool {
+    if (!$u || !$u['verified_at']) return false;
+    $list = cfg('admin_emails') ?? cfg('free_emails') ?? [];
+    return in_array(strtolower($u['email']), array_map('strtolower', $list), true);
+}
 
 // ---------- Tokens ----------
 function new_token(): array { $t = bin2hex(random_bytes(24)); return [$t, hash('sha256', $t)]; }

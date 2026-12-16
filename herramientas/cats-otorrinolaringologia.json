@@ -1,0 +1,38 @@
+{
+ "oido": [
+  "Oído externo y medio, audición y acúfenos",
+  "Outer and middle ear, hearing and tinnitus"
+ ],
+ "equilibrio": [
+  "Equilibrio, vértigo y nervio facial",
+  "Balance, vertigo and the facial nerve"
+ ],
+ "nariz": [
+  "Nariz, senos paranasales y olfato",
+  "Nose, paranasal sinuses and smell"
+ ],
+ "garganta-voz": [
+  "Faringe, laringe, voz y deglución",
+  "Pharynx, larynx, voice and swallowing"
+ ],
+ "cabeza-cuello": [
+  "Cabeza y cuello, ORL infantil y sueño",
+  "Head and neck, paediatric ENT and sleep"
+ ],
+ "audiologia": [
+  "Audiología y rehabilitación",
+  "Audiology and rehabilitation"
+ ],
+ "urgencias-sintomas": [
+  "Cómo funcionan, síntomas y urgencias",
+  "How they work, symptoms and emergencies"
+ ],
+ "pruebas-tratamientos-farmacos": [
+  "Pruebas, tratamientos y fármacos",
+  "Tests, treatments and medicines"
+ ],
+ "guias-historia": [
+  "Guías, novedades, historia y personajes",
+  "Guidelines, advances, history and people"
+ ]
+}
