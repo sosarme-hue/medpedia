@@ -49,7 +49,7 @@ for path in sorted(glob.glob('**/index.html', recursive=True)):
     t = re.search(r'<title>(.*?)</title>', s, re.S)
     c = re.search(r'<link rel="canonical" href="([^"]+)"', s)
     if not t or not c:
-        s = s.replace('</head>', '<!--social--><script src="/assets/hit.js?v=1" defer></script><!--/social-->\n</head>', 1)
+        s = s.replace('</head>', '<!--social--><script src="/assets/hit.js?v=1" defer></script><script src="/assets/consent.js?v=1" defer></script><!--/social-->\n</head>', 1)
         open(path, 'w', encoding='utf-8').write(s); n += 1
         continue
     title = html.unescape(t.group(1).strip()); url = c.group(1)
@@ -62,7 +62,7 @@ for path in sorted(glob.glob('**/index.html', recursive=True)):
              f'<meta property="og:url" content="{e(url)}"><meta property="og:image" content="{IMG[lang]}">'
              '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
              f'<meta property="og:image:alt" content="{e(ALT[lang])}"><meta name="twitter:card" content="summary_large_image">'
-             f'<script type="application/ld+json">{ld(path, lang, url, title, desc)}</script><script src="/assets/hit.js?v=1" defer></script><!--/social-->')
+             f'<script type="application/ld+json">{ld(path, lang, url, title, desc)}</script><script src="/assets/hit.js?v=1" defer></script><script src="/assets/consent.js?v=1" defer></script><!--/social-->')
     s = s.replace('</head>', block + '\n</head>', 1)
     open(path, 'w', encoding='utf-8').write(s)
     n += 1
