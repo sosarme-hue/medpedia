@@ -61,7 +61,7 @@ $p1 = ($en ? 'Free practice test' : 'Examen gratuito') . ($specName ? ' · ' . $
 $p2 = $en ? 'To receive one Medpedia question a week, confirm your email. If you did not request this, ignore this message and we will not write to you again.'
           : 'Para recibir una pregunta de Medpedia a la semana, confirma tu correo. Si no lo has pedido tú, ignora este mensaje y no volveremos a escribirte.';
 $btn = $en ? 'Confirm my email' : 'Confirmar mi correo';
-$more = $en ? 'Keep training with 25,000 questions across 25 specialties: ' : 'Sigue entrenando con 25.000 preguntas de 25 especialidades: ';
+$more = $en ? 'Keep training with 26,000 questions across 26 specialties: ' : 'Sigue entrenando con 26.000 preguntas de 26 especialidades: ';
 send_mail($email, 'Medpedia · ' . $title, mail_layout($title, '<p style="font:15px system-ui,sans-serif">' . h($p1) . '</p><p style="font:14px system-ui,sans-serif">' . h($p2) . '</p><p><a href="' . h($link) . '" style="display:inline-block;background:#1f4fc4;color:#fff;padding:12px 18px;border-radius:6px;text-decoration:none;font-family:system-ui,sans-serif">' . h($btn) . '</a></p><p style="font:14px system-ui,sans-serif">' . h($more) . '<a href="' . h(site_url($en ? 'en/' : '')) . '">medpedia.net</a></p>'),
     "$title\n$p1\n\n$p2\n\n$link\n\n$more" . site_url($en ? 'en/' : '') . "\n");
 out(['ok' => true]);

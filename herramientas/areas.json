@@ -1,6 +1,7 @@
 {
  "urls": [
   "/especialidades/",
+  "/especialidades/anatomia/",
   "/especialidades/atencion-primaria/",
   "/especialidades/cardiologia/",
   "/especialidades/dermatologia/",
@@ -27,6 +28,7 @@
   "/especialidades/traumatologia/",
   "/especialidades/uronefrologia/",
   "/en/specialties/",
+  "/en/specialties/anatomy/",
   "/en/specialties/primary-care-and-family-medicine/",
   "/en/specialties/cardiology/",
   "/en/specialties/dermatology/",
@@ -54,6 +56,7 @@
   "/en/specialties/urology-and-nephrology/"
  ],
  "en": {
+  "anatomia": "/en/specialties/anatomy/",
   "atencion-primaria": "/en/specialties/primary-care-and-family-medicine/",
   "cardiologia": "/en/specialties/cardiology/",
   "dermatologia": "/en/specialties/dermatology/",

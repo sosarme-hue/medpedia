@@ -6,8 +6,8 @@ import glob, html, json, re
 
 SITE = 'https://medpedia.net'
 IMG = {'es': SITE + '/assets/og/medpedia-es.jpg', 'en': SITE + '/assets/og/medpedia-en.jpg'}
-ALT = {'es': 'Medpedia: ¿Cuánto sabes de Medicina? 25.000 preguntas de 25 especialidades',
-       'en': 'Medpedia: how much medicine do you really know? 25,000 questions across 25 specialties'}
+ALT = {'es': 'Medpedia: ¿Cuánto sabes de Medicina? 26.000 preguntas de 26 especialidades',
+       'en': 'Medpedia: how much medicine do you really know? 26,000 questions across 26 specialties'}
 ORG = {'@type': 'Organization', '@id': SITE + '/#org', 'name': 'Medpedia', 'url': SITE + '/', 'logo': SITE + '/assets/favicon.svg',
        'email': 'info@medpedia.net', 'founder': {'@type': 'Person', 'name': 'Alejandro Rosàs Navarro', 'jobTitle': 'Médico de Atención Primaria',
        'sameAs': ['https://www.linkedin.com/in/ros%C3%A1s-navarro-alejandro-645ab9b5/']}}

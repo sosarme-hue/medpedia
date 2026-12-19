@@ -15,15 +15,15 @@ s = s.replace(/(<([a-z0-9]+)\b[^>]*\bdata-t="([a-z0-9]+)"[^>]*>)([^<]*)(<\/\2>)/
 });
 // títulos con <br> dentro
 s = s.replace(/(<(h1|h2|h3)\b[^>]*\bdata-t="([a-z0-9]+)"[^>]*>)([^<]*<br>[^<]*)(<\/\2>)/g, (all, o, tag, k, txt, c) => E[k] ? o + esc(E[k]) + c : all);
-const FIX = [['<b id="demoSpec">Cardiología</b>', '<b id="demoSpec">Cardiology</b>'], ['Muestra sin registro · 1 de 25', 'No sign-up sample · 1 of 25'],
-  ['25 especialidades · 125 exámenes · 25.000 preguntas', '25 specialties · 125 exams · 25,000 questions'],
+const FIX = [['<b id="demoSpec">Cardiología</b>', '<b id="demoSpec">Cardiology</b>'], ['Muestra sin registro · 1 de 26', 'No sign-up sample · 1 of 26'],
+  ['26 especialidades · 130 exámenes · 26.000 preguntas', '26 specialties · 130 exams · 26,000 questions'],
   ['alt="Primera página del PDF de un examen de Oncología"', 'alt="First page of an Oncology exam PDF"'], ['alt="Página del PDF de respuestas razonadas"', 'alt="Page of the reasoned answers PDF"'],
   ['alt="Historial de resultados en Mi cuenta"', 'alt="Results history in My account"'], ['oncologia-examen-es.png', 'oncologia-examen-en.png'], ['oncologia-respuestas-es.png', 'oncologia-respuestas-en.png'],
   ['historial-es.png', 'historial-en.png'], [/oncologia-es\.pdf/g, 'oncologia-en.pdf'], ['<noscript><p class="noscript">Activa JavaScript para cambiar de idioma, filtrar el directorio y realizar la muestra. / Enable JavaScript', '<noscript><p class="noscript">Enable JavaScript']];
 for (const [x, y] of FIX) { if (typeof x === 'string' && !s.includes(x)) miss.push(x.slice(0, 30)); s = s.replace(x, y); }
 s = s.replace('<html lang="es">', '<html lang="en">');
-s = s.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="Test your knowledge with 25,000 multiple-choice questions across 25 medical specialties, with explanations and linked encyclopedias. Free practice test, no sign-up.">');
-s = s.replace(/<title>[^<]*<\/title>/, '<title>Medicine quiz: 25,000 questions across 25 specialties · Medpedia</title>');
+s = s.replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="Test your knowledge with 26,000 multiple-choice questions across 26 medical specialties, with explanations and linked encyclopedias. Free practice test, no sign-up.">');
+s = s.replace(/<title>[^<]*<\/title>/, '<title>Medicine quiz: 26,000 questions across 26 specialties · Medpedia</title>');
 s = s.replace('<link rel="canonical" href="https://medpedia.net/">', '<link rel="canonical" href="https://medpedia.net/en/">');
 s = s.replace('<button id="es" aria-pressed="true">ES</button><button id="en" aria-pressed="false">EN</button>', '<button id="es" aria-pressed="false">ES</button><button id="en" aria-pressed="true">EN</button>');
 s = s.replace('placeholder="Busca una enfermedad, prueba, fármaco o especialidad…"', 'placeholder="Search a condition, test, drug or specialty…"');
