@@ -18,7 +18,12 @@ retired = {q["id"] for q in old["questions"] if q.get("retired")}
 kept = {q["id"]: q for q in old["questions"]}
 cats = json.load(open(cats_f, encoding="utf-8"))
 
+# <web-clonada> puede ser también un .json {ref: ["Título ES", "Title EN"]} para webs de una sola página
+# (p. ej. Anatomypedia, cuyas láminas son anclas #lamina-<id> con la misma URL en los dos idiomas).
+titles = json.load(open(site, encoding="utf-8")) if site.endswith(".json") else None
+
 def page(rel):
+    if titles is not None: return None, None
     p = os.path.join(site, rel, "index.html")
     if not os.path.exists(p): return None, None
     s = open(p, encoding="utf-8").read()
@@ -30,6 +35,8 @@ qs = []
 for q in load(src):
     t_es, en = page(q["ref"])
     t_en = page(en)[0] if en else None
+    if titles is not None:
+        t_es, t_en = titles[q["ref"]]
     qid = hashlib.sha1((sid + q["es"]["q"]).encode()).hexdigest()[:10]
     item = {"id": qid, "cat": q["cat"], "lvl": q["lvl"]}
     for L in ("es", "en"):

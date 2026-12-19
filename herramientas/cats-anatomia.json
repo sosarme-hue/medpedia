@@ -1,0 +1,46 @@
+{
+ "generalidades": [
+  "Generalidades, terminología e histología básica",
+  "General anatomy, terminology and basic histology"
+ ],
+ "cabeza-cuello": [
+  "Cabeza y cuello",
+  "Head and neck"
+ ],
+ "neuroanatomia": [
+  "Neuroanatomía y pares craneales",
+  "Neuroanatomy and cranial nerves"
+ ],
+ "torax": [
+  "Tórax: pared, mediastino, corazón y pulmones",
+  "Thorax: wall, mediastinum, heart and lungs"
+ ],
+ "abdomen": [
+  "Abdomen y retroperitoneo",
+  "Abdomen and retroperitoneum"
+ ],
+ "pelvis-perine": [
+  "Pelvis y periné",
+  "Pelvis and perineum"
+ ],
+ "columna-espalda": [
+  "Columna vertebral, espalda y médula espinal",
+  "Vertebral column, back and spinal cord"
+ ],
+ "miembro-superior": [
+  "Miembro superior",
+  "Upper limb"
+ ],
+ "miembro-inferior": [
+  "Miembro inferior",
+  "Lower limb"
+ ],
+ "anatomia-clinica": [
+  "Anatomía radiológica, de superficie y clínica",
+  "Radiological, surface and clinical anatomy"
+ ],
+ "embriologia": [
+  "Embriología y desarrollo",
+  "Embryology and development"
+ ]
+}

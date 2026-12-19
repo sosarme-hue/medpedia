@@ -1,0 +1,58 @@
+{
+ "#lamina-corazon": [
+  "Lámina 3D: Corazón y grandes vasos",
+  "3D plate: Heart and great vessels"
+ ],
+ "#lamina-encefalo": [
+  "Lámina 3D: Encéfalo",
+  "3D plate: Brain"
+ ],
+ "#lamina-craneo": [
+  "Lámina 3D: Cráneo",
+  "3D plate: Skull"
+ ],
+ "#lamina-pulmones": [
+  "Lámina 3D: Pulmones y vía aérea",
+  "3D plate: Lungs and airway"
+ ],
+ "#lamina-brazo": [
+  "Lámina 3D: Hombro y brazo",
+  "3D plate: Shoulder and arm"
+ ],
+ "#lamina-rinones": [
+  "Lámina 3D: Riñones y vías urinarias",
+  "3D plate: Kidneys and urinary tract"
+ ],
+ "#lamina-digestivo": [
+  "Lámina 3D: Aparato digestivo",
+  "3D plate: Digestive system"
+ ],
+ "#lamina-columna": [
+  "Lámina 3D: Columna y caja torácica",
+  "3D plate: Spine and rib cage"
+ ],
+ "#lamina-pierna": [
+  "Lámina 3D: Cadera y pierna",
+  "3D plate: Hip and leg"
+ ],
+ "#lamina-cuello": [
+  "Lámina 3D: Cuello y garganta",
+  "3D plate: Neck and throat"
+ ],
+ "#lamina-circulacion": [
+  "Lámina 3D: Sistema circulatorio",
+  "3D plate: Circulatory system"
+ ],
+ "#lamina-masculino": [
+  "Lámina 3D: Aparato reproductor masculino",
+  "3D plate: Male reproductive system"
+ ],
+ "#lamina-femenino": [
+  "Lámina 3D: Aparato reproductor femenino",
+  "3D plate: Female reproductive system"
+ ],
+ "#lamina-cuerpo": [
+  "Lámina 3D: Cuerpo completo",
+  "3D plate: Whole body"
+ ]
+}
